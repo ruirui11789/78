@@ -1,0 +1,2462 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenClaw 使用指南 - 完整教程</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #667eea;
+            --primary-dark: #5a67d8;
+            --secondary: #764ba2;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --bg-dark: #0f0f23;
+            --bg-card: #1a1a2e;
+            --text-primary: #ffffff;
+            --text-secondary: #a0aec0;
+            --border-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        /* 导航栏 */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: rgba(15, 15, 35, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            z-index: 1000;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .navbar-brand .logo {
+            font-size: 28px;
+        }
+
+        .navbar-brand .name {
+            font-size: 18px;
+            font-weight: 600;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .navbar-links {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .navbar-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        /* 语言选择器 */
+        .lang-select {
+            padding: 6px 30px 6px 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: rgba(15, 15, 35, 0.8);
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.3s;
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23888' d='M6 8L2 4h8z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+            min-width: 120px;
+        }
+
+        .lang-select:hover {
+            border-color: var(--primary);
+            background-color: rgba(102, 126, 234, 0.2);
+        }
+
+        .lang-select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.2);
+        }
+            transition: all 0.2s;
+        }
+        
+        .navbar-links a:hover {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .navbar-links a.active {
+            color: var(--primary);
+            background: rgba(102, 126, 234, 0.15);
+        }
+        
+        /* 主容器 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 100px 40px 60px;
+        }
+        
+        /* 英雄区 */
+        .hero {
+            text-align: center;
+            padding: 60px 0 80px;
+        }
+        
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2));
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 14px;
+            color: var(--primary);
+            margin-bottom: 24px;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #fff 0%, #a5b4fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero p {
+            font-size: 18px;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+        
+        /* 快速入门卡片 */
+        .quick-start {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 80px;
+        }
+        
+        .quick-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 32px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .quick-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.2);
+        }
+        
+        .quick-card .icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+        
+        .quick-card h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+        
+        .quick-card p {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+        
+        /* 内容区块 */
+        .section {
+            margin-bottom: 80px;
+        }
+        
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+        
+        .section-header .num {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 700;
+        }
+        
+        .section-header h2 {
+            font-size: 28px;
+        }
+        
+        /* 功能卡片网格 */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+        
+        .feature-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 28px;
+            display: flex;
+            gap: 20px;
+        }
+        
+        .feature-card .icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2));
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            flex-shrink: 0;
+        }
+        
+        .feature-card h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+        
+        .feature-card p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        
+        /* 教程步骤 */
+        .tutorial-steps {
+            counter-reset: step;
+        }
+        
+        .tutorial-step {
+            display: flex;
+            gap: 32px;
+            margin-bottom: 40px;
+            padding: 32px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+        }
+        
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        
+        .step-content {
+            flex: 1;
+        }
+        
+        .step-content h3 {
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+        
+        .step-content p {
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+        }
+        
+        .step-content ul {
+            list-style: none;
+        }
+        
+        .step-content li {
+            padding: 10px 0;
+            padding-left: 28px;
+            position: relative;
+            color: var(--text-secondary);
+        }
+        
+        .step-content li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: 600;
+        }
+        
+        .code-block {
+            background: #0d0d1a;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 16px;
+            overflow-x: auto;
+        }
+        
+        .code-block code {
+            font-family: 'Fira Code', 'Consolas', monospace;
+            font-size: 14px;
+            color: #a5b4fc;
+        }
+        
+        .code-block .comment {
+            color: #6b7280;
+        }
+        
+        .code-block .keyword {
+            color: #c084fc;
+        }
+        
+        .code-block .string {
+            color: #34d399;
+        }
+        
+        /* 快捷键表 */
+        .shortcuts-table {
+            width: 100%;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        
+        .shortcuts-table th,
+        .shortcuts-table td {
+            padding: 16px 24px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .shortcuts-table th {
+            background: rgba(102, 126, 234, 0.1);
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--primary);
+        }
+        
+        .shortcuts-table td {
+            font-size: 14px;
+        }
+        
+        .shortcuts-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .kbd {
+            display: inline-block;
+            padding: 4px 10px;
+            background: #0d0d1a;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-family: 'Fira Code', monospace;
+            font-size: 12px;
+            color: #a5b4fc;
+        }
+        
+        /* 场景卡片 */
+        .scenario-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        
+        .scenario-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 28px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .scenario-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+        }
+        
+        .scenario-card .icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+        
+        .scenario-card h3 {
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+        
+        .scenario-card p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+        }
+        
+        .scenario-card .example {
+            background: #0d0d1a;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 13px;
+            color: #a5b4fc;
+            font-family: 'Fira Code', monospace;
+        }
+        
+        /* 提示框 */
+        .tip-box {
+            background: rgba(102, 126, 234, 0.1);
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin: 24px 0;
+            display: flex;
+            gap: 16px;
+        }
+        
+        .tip-box.warning {
+            background: rgba(245, 158, 11, 0.1);
+            border-color: rgba(245, 158, 11, 0.3);
+        }
+        
+        .tip-box.danger {
+            background: rgba(239, 68, 68, 0.1);
+            border-color: rgba(239, 68, 68, 0.3);
+        }
+        
+        .tip-box.success {
+            background: rgba(16, 185, 129, 0.1);
+            border-color: rgba(16, 185, 129, 0.3);
+        }
+        
+        .tip-box .icon {
+            font-size: 24px;
+        }
+        
+        .tip-box .content h4 {
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+        
+        .tip-box .content p {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+        
+        /* 对话示例 */
+        .chat-example {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 24px;
+            margin: 24px 0;
+        }
+        
+        .chat-message {
+            margin-bottom: 20px;
+        }
+        
+        .chat-message.user {
+            text-align: right;
+        }
+        
+        .chat-message .bubble {
+            display: inline-block;
+            max-width: 80%;
+            padding: 14px 18px;
+            border-radius: 16px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        .chat-message.ai .bubble {
+            background: rgba(102, 126, 234, 0.2);
+            border-bottom-left-radius: 4px;
+        }
+        
+        .chat-message.user .bubble {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-bottom-right-radius: 4px;
+            text-align: left;
+        }
+        
+        .chat-message .label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+        
+        .chat-message.ai .label {
+            text-align: left;
+        }
+        
+        /* 常见问题 */
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        
+        /* 指令推荐卡片 */
+        .command-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 24px;
+        }
+        
+        .command-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 24px;
+            transition: all 0.3s;
+        }
+        
+        .command-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+        
+        .command-card h4 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+            font-size: 16px;
+        }
+        
+        .command-card h4 .tag {
+            font-size: 11px;
+            padding: 3px 10px;
+            background: rgba(102, 126, 234, 0.2);
+            color: var(--primary);
+            border-radius: 12px;
+            font-weight: 500;
+        }
+        
+        .command-card h4 .tag.hot {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+        }
+        
+        .command-card ul {
+            list-style: none;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+        
+        .command-card li {
+            padding: 6px 0;
+            padding-left: 18px;
+            position: relative;
+        }
+        
+        .command-card li::before {
+            content: '›';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        /* 终端示例 */
+        .terminal-demo {
+            background: #0d0d1a;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        
+        .terminal-header {
+            background: #1e1e2e;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .terminal-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        
+        .terminal-dot.red { background: #ff5f57; }
+        .terminal-dot.yellow { background: #febc2e; }
+        .terminal-dot.green { background: #28c840; }
+        
+        .terminal-title {
+            margin-left: 8px;
+            color: var(--text-secondary);
+            font-size: 12px;
+        }
+        
+        .terminal-body {
+            padding: 16px 20px;
+            font-family: 'Fira Code', 'Consolas', monospace;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+        
+        .terminal-line {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .terminal-prompt {
+            color: var(--success);
+            user-select: none;
+        }
+        
+        .terminal-cmd {
+            color: #a5b4fc;
+        }
+        
+        .terminal-output {
+            color: var(--text-secondary);
+            padding-left: 24px;
+        }
+        
+        .terminal-error {
+            color: #f87171;
+        }
+        
+        /* 指令格式 */
+        .cmd-format {
+            background: rgba(102, 126, 234, 0.1);
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin: 16px 0;
+            font-family: 'Fira Code', monospace;
+            font-size: 14px;
+        }
+        
+        .cmd-format .cmd {
+            color: #a5b4fc;
+        }
+        
+        .cmd-format .param {
+            color: #f59e0b;
+        }
+        
+        .cmd-format .desc {
+            color: var(--text-secondary);
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+        
+        .faq-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .faq-item summary {
+            padding: 20px 24px;
+            cursor: pointer;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .faq-item summary::-webkit-details-marker {
+            display: none;
+        }
+        
+        .faq-item summary::before {
+            content: '▼';
+            font-size: 12px;
+            color: var(--text-secondary);
+            transition: transform 0.2s;
+        }
+        
+        .faq-item[open] summary::before {
+            transform: rotate(-90deg);
+        }
+        
+        .faq-item .answer {
+            padding: 0 24px 20px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border-color);
+            padding-top: 16px;
+        }
+        
+        /* 页脚 */
+        .footer {
+            text-align: center;
+            padding: 60px 40px;
+            border-top: 1px solid var(--border-color);
+            margin-top: 80px;
+        }
+        
+        .footer p {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+        
+        .footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .footer a:hover {
+            text-decoration: underline;
+        }
+        
+        /* 响应式 */
+        @media (max-width: 900px) {
+            .quick-start,
+            .feature-grid,
+            .scenario-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .navbar {
+                padding: 0 20px;
+            }
+            
+            .navbar-links {
+                display: none;
+            }
+            
+            .container {
+                padding: 80px 20px 40px;
+            }
+            
+            .hero h1 {
+                font-size: 32px;
+            }
+            
+            .tutorial-step {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+        
+        /* 平滑滚动 */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* 动画 */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .section {
+            animation: fadeInUp 0.6s ease-out;
+        }
+        
+        /* 目录导航 */
+        .toc {
+            position: fixed;
+            right: 40px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px;
+            z-index: 100;
+        }
+        
+        .toc a {
+            display: block;
+            padding: 8px 12px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 13px;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+        
+        .toc a:hover {
+            color: var(--primary);
+            background: rgba(102, 126, 234, 0.1);
+        }
+        
+        .toc a.active {
+            color: var(--primary);
+            background: rgba(102, 126, 234, 0.15);
+        }
+        
+        @media (max-width: 1200px) {
+            .toc {
+                display: none;
+            }
+        }
+        
+        /* 返回顶部 */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.3s;
+            z-index: 100;
+        }
+        
+        .back-to-top.visible {
+            opacity: 1;
+        }
+        
+        .back-to-top:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+        
+        /* 彩蛋样式 */
+        .easter-egg-trigger {
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+        
+        .easter-egg-trigger:hover {
+            transform: scale(1.2);
+            filter: drop-shadow(0 0 20px rgba(102, 126, 234, 0.8));
+        }
+        
+        .easter-egg-trigger:active {
+            animation: spin 0.5s ease;
+        }
+        
+        @keyframes spin {
+            0% { transform: scale(1.2) rotate(0deg); }
+            50% { transform: scale(1.2) rotate(180deg); }
+            100% { transform: scale(1.2) rotate(360deg); }
+        }
+        
+        .easter-egg-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.5s;
+        }
+        
+        .easter-egg-container.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .easter-egg-content {
+            text-align: center;
+            animation: bounceIn 0.8s ease;
+        }
+        
+        @keyframes bounceIn {
+            0% { transform: scale(0); opacity: 0; }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .easter-egg-content .mascot {
+            font-size: 120px;
+            animation: float 2s ease-in-out infinite;
+            cursor: pointer;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .easter-egg-content h2 {
+            font-size: 36px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary), #f59e0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 30px 0 20px;
+        }
+        
+        .easter-egg-content p {
+            color: var(--text-secondary);
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+        
+        .easter-egg-content .btn-close {
+            padding: 12px 40px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none;
+            border-radius: 30px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .easter-egg-content .btn-close:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+        
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            top: -10px;
+            animation: fall linear forwards;
+            z-index: 10001;
+        }
+        
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+        
+        /* 代码转换彩蛋按钮 */
+        .code-convert-btn {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .code-convert-btn::after {
+            content: '✨';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            font-size: 24px;
+            opacity: 0;
+            transition: all 0.3s;
+        }
+        
+        .code-convert-btn.activated::after {
+            transform: translate(-50%, -50%) scale(2);
+            opacity: 1;
+            animation: sparkle 0.6s ease forwards;
+        }
+        
+        @keyframes sparkle {
+            0% { transform: translate(-50%, -50%) scale(2); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(3); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <a href="#" class="navbar-brand">
+            <span class="logo">🦞</span>
+            <span class="name" data-i18n="brand">OpenClaw</span>
+        </a>
+        <div class="navbar-links">
+            <a href="#features" data-i18n="nav.features">功能介绍</a>
+            <a href="#tutorial" data-i18n="nav.tutorial">使用教程</a>
+            <a href="#shortcuts" data-i18n="nav.shortcuts">快捷键</a>
+            <a href="#scenarios" data-i18n="nav.scenarios">使用场景</a>
+            <a href="#cli" data-i18n="nav.cli">命令行</a>
+            <a href="#faq" data-i18n="nav.faq">常见问题</a>
+            <select id="langSelector" class="lang-select" onchange="setLang(this.value)">
+                <option value="zh">简体中文</option>
+                <option value="en">English</option>
+                <option value="zh-TW">繁體中文</option>
+                <option value="ja">日本語</option>
+                <option value="ko">한국어</option>
+                <option value="de">Deutsch</option>
+                <option value="fr">Français</option>
+                <option value="es">Español</option>
+                <option value="ru">Русский</option>
+                <option value="ar">العربية</option>
+            </select>
+        </div>
+    </nav>
+
+        <!-- 目录导航 -->
+    <nav class="toc">
+        <a href="#features" data-i18n="nav.features">功能介绍</a>
+        <a href="#tutorial" data-i18n="nav.tutorial">使用教程</a>
+        <a href="#shortcuts" data-i18n="nav.shortcuts">快捷键</a>
+        <a href="#scenarios" data-i18n="nav.scenarios">使用场景</a>
+        <a href="#cli" data-i18n="nav.cli">命令行</a>
+        <a href="#faq" data-i18n="nav.faq">常见问题</a>
+    </nav>
+    
+    <div class="container">
+        <!-- 英雄区 -->
+        <section class="hero">
+            <!-- 点击这个表情会跳转到彩蛋 -->
+            <div class="easter-egg-trigger" onclick="showEasterEgg()" style="font-size: 72px; margin-bottom: 20px;" title="点我有惊喜！">🦞</div>
+            <div class="hero-badge" data-i18n="hero.badge">
+                📚 完整使用指南
+            </div>
+            <h1 data-i18n="hero.title">OpenClaw 使用指南</h1>
+            <p data-i18n="hero.subtitle">掌握 OpenClaw AI 编程助手的全部功能，让 AI 成为你最好的编程伙伴</p>
+        </section>
+
+        <!-- 快速入门 -->
+        <section class="quick-start">
+            <div class="quick-card" onclick="document.getElementById('tutorial').scrollIntoView({behavior:'smooth'})">
+                <div class="icon">🚀</div>
+                <h3 data-i18n="quick.tutorial.title">快速入门</h3>
+                <p data-i18n="quick.tutorial.desc">3分钟了解基本操作</p>
+            </div>
+            <div class="quick-card" onclick="document.getElementById('scenarios').scrollIntoView({behavior:'smooth'})">
+                <div class="icon">💡</div>
+                <h3 data-i18n="quick.scenarios.title">使用场景</h3>
+                <p data-i18n="quick.scenarios.desc">找到最适合你的用法</p>
+            </div>
+            <div class="quick-card" onclick="document.getElementById('shortcuts').scrollIntoView({behavior:'smooth'})">
+                <div class="icon">⌨️</div>
+                <h3 data-i18n="quick.shortcuts.title">快捷键</h3>
+                <p data-i18n="quick.shortcuts.desc">效率提升的秘诀</p>
+            </div>
+            <div class="quick-card" onclick="document.getElementById('cli').scrollIntoView({behavior:'smooth'})">
+                <div class="icon">💻</div>
+                <h3 data-i18n="quick.cli.title">命令行</h3>
+                <p data-i18n="quick.cli.desc">指令推荐与使用</p>
+            </div>
+        </section>
+
+        <!-- 功能介绍 -->
+        <section class="section" id="features">
+            <div class="section-header">
+                <div class="num">1</div>
+                <h2 data-i18n="features.title">核心功能介绍</h2>
+            </div>
+            
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="icon">💬</div>
+                    <div>
+                        <h3 data-i18n="feature.chat.title">智能对话</h3>
+                        <p data-i18n="feature.chat.desc">用自然语言描述你的需求，AI 理解后生成代码。支持中英文提问，可以追问、补充细节。</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">✍️</div>
+                    <div>
+                        <h3 data-i18n="feature.codeGen.title">代码生成</h3>
+                        <p data-i18n="feature.codeGen.desc">根据你的描述自动生成完整的代码文件。支持 Python、JavaScript、TypeScript、Java 等多种语言。</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🔍</div>
+                    <div>
+                        <h3 data-i18n="feature.explain.title">代码解释</h3>
+                        <p data-i18n="feature.explain.desc">选中任意代码，AI 会详细解释其功能、原理和注意事项，帮助理解不熟悉的代码。</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🐛</div>
+                    <div>
+                        <h3 data-i18n="feature.bugfix.title">Bug 修复</h3>
+                        <p data-i18n="feature.bugfix.desc">粘贴报错信息或描述问题，AI 分析原因并提供修复方案，省去大量调试时间。</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🔄</div>
+                    <div>
+                        <h3 data-i18n="feature.refactor.title">代码重构</h3>
+                        <p data-i18n="feature.refactor.desc">让代码更简洁、更高效。AI 会在保持功能不变的情况下优化代码结构和写法。</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">📝</div>
+                    <div>
+                        <h3 data-i18n="feature.comment.title">添加注释</h3>
+                        <p data-i18n="feature.comment.desc">自动为代码添加详细的中文注释，解释每个函数和关键步骤的作用，便于团队协作。</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🧪</div>
+                    <div>
+                        <h3 data-i18n="feature.test.title">编写测试</h3>
+                        <p data-i18n="feature.test.desc">自动生成单元测试和集成测试用例，确保代码质量和稳定性。</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">📄</div>
+                    <div>
+                        <h3 data-i18n="feature.doc.title">文档生成</h3>
+                        <p data-i18n="feature.doc.desc">自动生成 README、API 文档、函数说明等，让代码文档不再是负担。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 使用教程 -->
+        <section class="section" id="tutorial">
+            <div class="section-header">
+                <div class="num">2</div>
+                <h2 data-i18n="tutorial.title">详细使用教程</h2>
+            </div>
+            
+            <div class="tutorial-steps">
+                <!-- 步骤1 -->
+                <div class="tutorial-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3 data-i18n="tutorial.step1.title">打开 OpenClaw</h3>
+                        <p data-i18n="tutorial.step1.desc">首次使用前，请确保已完成 API Key 配置。</p>
+                        <ul>
+                            <li data-i18n="tutorial.step1.li1">在桌面或开始菜单找到 OpenClaw 图标</li>
+                            <li data-i18n="tutorial.step1.li2">双击图标启动应用</li>
+                            <li data-i18n="tutorial.step1.li3">等待连接成功后即可开始使用</li>
+                        </ul>
+                        
+                        <div class="tip-box success">
+                            <div class="icon">✅</div>
+                            <div class="content">
+                                <h4 data-i18n="tutorial.step1.tip.title">连接成功标志</h4>
+                                <p data-i18n="tutorial.step1.tip.desc">状态栏显示"在线"且为绿色，表示已成功连接到 AI 服务</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 步骤2 -->
+                <div class="tutorial-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3 data-i18n="tutorial.step2.title">输入你的问题</h3>
+                        <p data-i18n="tutorial.step2.desc">在底部的输入框中，用自然语言描述你的需求。</p>
+                        
+                        <div class="chat-example">
+                            <div class="chat-message user">
+                                <div class="label" data-i18n="tutorial.step2.you">你</div>
+                                <div class="bubble" data-i18n="tutorial.step2.q1">帮我写一个 Python 函数，计算斐波那契数列第 n 项</div>
+                            </div>
+                            <div class="chat-message ai">
+                                <div class="label">OpenClaw AI</div>
+                                <div class="bubble" data-i18n="tutorial.step2.a1">当然可以！以下是计算斐波那契数列第 n 项的 Python 函数：</div>
+                            </div>
+                        </div>
+                        
+                        <div class="code-block">
+                            <code><span class="keyword">def</span> fibonacci(n):
+    <span class="string">"""计算斐波那契数列第 n 项"""
+    </span>    <span class="keyword">if</span> n <= <span class="string">0</span>:
+        <span class="keyword">return</span> <span class="string">0</span>
+    <span class="keyword">elif</span> n == <span class="string">1</span>:
+        <span class="keyword">return</span> <span class="string">1</span>
+    <span class="keyword">else</span>:
+        a, b = <span class="string">0</span>, <span class="string">1</span>
+        <span class="keyword">for</span> _ <span class="keyword">in</span> range(n - <span class="string">1</span>):
+            a, b = b, a + b
+        <span class="keyword">return</span> b</code>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 步骤3 -->
+                <div class="tutorial-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3 data-i18n="tutorial.step3.title">查看和复制代码</h3>
+                        <p data-i18n="tutorial.step3.desc">AI 生成代码后，你可以：</p>
+                        <ul>
+                            <li data-i18n="tutorial.step3.li1">点击代码区域右上角的"复制"按钮，一键复制全部代码</li>
+                            <li data-i18n="tutorial.step3.li2">选择部分代码后点击"复制选中"只复制选中的部分</li>
+                            <li data-i18n="tutorial.step3.li3">直接在应用内查看运行效果</li>
+                        </ul>
+                        
+                        <div class="tip-box">
+                            <div class="icon">💡</div>
+                            <div class="content">
+                                <h4 data-i18n="tutorial.step3.tip.title">小技巧</h4>
+                                <p data-i18n="tutorial.step3.tip.desc">如果需要修改代码，可以直接让 AI 帮你调整，比如"把这个函数改成递归版本"</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 步骤4 -->
+                <div class="tutorial-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3 data-i18n="tutorial.step4.title">追问和优化</h3>
+                        <p data-i18n="tutorial.step4.desc">如果第一次回答不够满意，可以继续追问：</p>
+                        <ul>
+                            <li data-i18n="tutorial.step4.li1">添加更多细节或约束条件</li>
+                            <li data-i18n="tutorial.step4.li2">要求换一种实现方式</li>
+                            <li data-i18n="tutorial.step4.li3">询问代码的某个部分是什么意思</li>
+                            <li data-i18n="tutorial.step4.li4">要求优化性能或代码风格</li>
+                        </ul>
+                        
+                        <div class="chat-example">
+                            <div class="chat-message user">
+                                <div class="label" data-i18n="tutorial.step4.qlabel">你（追问）</div>
+                                <div class="bubble" data-i18n="tutorial.step4.q2">能加上错误处理吗？如果输入的不是正整数要报错</div>
+                            </div>
+                            <div class="chat-message ai">
+                                <div class="label">OpenClaw AI</div>
+                                <div class="bubble" data-i18n="tutorial.step4.a2">好的，我来添加输入验证：</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 步骤5 -->
+                <div class="tutorial-step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h3 data-i18n="tutorial.step5.title">代码片段操作</h3>
+                        <p data-i18n="tutorial.step5.desc">在编写代码时，可以选中已有代码并让 AI 处理：</p>
+                        <ul>
+                            <li data-i18n="tutorial.step5.li1">选中代码 → 解释这段代码</li>
+                            <li data-i18n="tutorial.step5.li2">选中代码 → 修复 Bug</li>
+                            <li data-i18n="tutorial.step5.li3">选中代码 → 添加注释</li>
+                            <li data-i18n="tutorial.step5.li4">选中代码 → 优化重构</li>
+                        </ul>
+                        
+                        <div class="tip-box warning">
+                            <div class="icon">⚠️</div>
+                            <div class="content">
+                                <h4 data-i18n="tutorial.step5.tip.title">注意</h4>
+                                <p data-i18n="tutorial.step5.tip.desc">AI 会基于选中的代码进行理解和操作，确保选中了正确的代码片段</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 快捷键 -->
+        <section class="section" id="shortcuts">
+            <div class="section-header">
+                <div class="num">3</div>
+                <h2 data-i18n="shortcuts.title">快捷键速查</h2>
+            </div>
+            
+            <table class="shortcuts-table">
+                <thead>
+                    <tr>
+                        <th data-i18n="shortcuts.th1">功能</th>
+                        <th data-i18n="shortcuts.th2">Windows / Linux</th>
+                        <th data-i18n="shortcuts.th3">macOS</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td data-i18n="shortcuts.k1">呼出 OpenClaw</td>
+                        <td><span class="kbd">Ctrl</span> + <span class="kbd">Shift</span> + <span class="kbd">Space</span></td>
+                        <td><span class="kbd">⌘</span> + <span class="kbd">Shift</span> + <span class="kbd">Space</span></td>
+                    </tr>
+                    <tr>
+                        <td data-i18n="shortcuts.k2">发送消息</td>
+                        <td><span class="kbd">Enter</span></td>
+                        <td><span class="kbd">Return</span></td>
+                    </tr>
+                    <tr>
+                        <td data-i18n="shortcuts.k3">换行（多行输入）</td>
+                        <td><span class="kbd">Shift</span> + <span class="kbd">Enter</span></td>
+                        <td><span class="kbd">Shift</span> + <span class="kbd">Return</span></td>
+                    </tr>
+                    <tr>
+                        <td data-i18n="shortcuts.k4">清空对话</td>
+                        <td><span class="kbd">Ctrl</span> + <span class="kbd">L</span></td>
+                        <td><span class="kbd">⌘</span> + <span class="kbd">L</span></td>
+                    </tr>
+                    <tr>
+                        <td data-i18n="shortcuts.k5">复制代码</td>
+                        <td><span class="kbd">Ctrl</span> + <span class="kbd">C</span></td>
+                        <td><span class="kbd">⌘</span> + <span class="kbd">C</span></td>
+                    </tr>
+                    <tr>
+                        <td data-i18n="shortcuts.k6">关闭浮窗</td>
+                        <td><span class="kbd">Esc</span></td>
+                        <td><span class="kbd">Esc</span></td>
+                    </tr>
+                    <tr>
+                        <td data-i18n="shortcuts.k7">查看历史</td>
+                        <td><span class="kbd">Ctrl</span> + <span class="kbd">H</span></td>
+                        <td><span class="kbd">⌘</span> + <span class="kbd">H</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        
+        <!-- 使用场景 -->
+        <section class="section" id="scenarios">
+            <div class="section-header">
+                <div class="num">4</div>
+                <h2 data-i18n="scenarios.title">使用场景示例</h2>
+            </div>
+            
+            <div class="scenario-grid">
+                <div class="scenario-card">
+                    <div class="icon">🎓</div>
+                    <h3 data-i18n="scenarios.learn.title">编程学习</h3>
+                    <p data-i18n="scenarios.learn.desc">学习新语言或新框架时，快速获取示例代码和解释</p>
+                    <div class="example" data-i18n="scenarios.learn.example">"帮我解释一下 Python 装饰器的原理"</div>
+                </div>
+                <div class="scenario-card">
+                    <div class="icon">🐛</div>
+                    <h3 data-i18n="scenarios.debug.title">Bug 调试</h3>
+                    <p data-i18n="scenarios.debug.desc">遇到报错时，粘贴错误信息获取解决方案</p>
+                    <div class="example" data-i18n="scenarios.debug.example">"这个报错是什么原因？TypeError: 'NoneType'..."</div>
+                </div>
+                <div class="scenario-card">
+                    <div class="icon">🚀</div>
+                    <h3 data-i18n="scenarios.dev.title">快速开发</h3>
+                    <p data-i18n="scenarios.dev.desc">使用模板快速搭建项目骨架，专注于业务逻辑</p>
+                    <div class="example" data-i18n="scenarios.dev.example">"帮我创建一个 Express.js REST API 模板"</div>
+                </div>
+                <div class="scenario-card">
+                    <div class="icon">📖</div>
+                    <h3 data-i18n="scenarios.review.title">代码审查</h3>
+                    <p data-i18n="scenarios.review.desc">让 AI 检查代码潜在问题，提供优化建议</p>
+                    <div class="example" data-i18n="scenarios.review.example">"帮我检查这个函数有什么安全隐患"</div>
+                </div>
+                <div class="scenario-card code-convert-btn" onclick="triggerConvertEasterEgg(this)">
+                    <div class="icon">🔄</div>
+                    <h3 data-i18n="scenarios.convert.title">代码转换</h3>
+                    <p data-i18n="scenarios.convert.desc">将一种语言的代码转换为另一种语言</p>
+                    <div class="example" data-i18n="scenarios.convert.example">"把这个 Python 代码转成 JavaScript"</div>
+                </div>
+                <div class="scenario-card">
+                    <div class="icon">📚</div>
+                    <h3 data-i18n="scenarios.explain.title">技术解释</h3>
+                    <p data-i18n="scenarios.explain.desc">理解复杂的技术概念和算法原理</p>
+                    <div class="example" data-i18n="scenarios.explain.example">"什么是 React 的 useEffect 钩子？"</div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 命令行使用与指令推荐 -->
+        <section class="section" id="cli">
+            <div class="section-header">
+                <div class="num">5</div>
+                <h2>命令行使用与指令推荐</h2>
+            </div>
+            
+            <div class="tip-box" style="margin-bottom: 30px;">
+                <div class="icon">📌</div>
+                <div class="content">
+                    <h4>关于命令行使用</h4>
+                    <p>虽然 OpenClaw 主要通过图形界面使用，但在实际开发中，命令行是非常重要的场景。本节介绍常见的命令行使用方式和实用指令推荐。</p>
+                </div>
+            </div>
+            
+            <!-- 终端示例 -->
+            <h3 style="margin: 30px 0 20px; font-size: 20px;">🔧 常见终端操作示例</h3>
+            
+            <div class="terminal-demo">
+                <div class="terminal-header">
+                    <span class="terminal-dot red"></span>
+                    <span class="terminal-dot yellow"></span>
+                    <span class="terminal-dot green"></span>
+                    <span class="terminal-title">Terminal - bash</span>
+                </div>
+                <div class="terminal-body">
+                    <div class="terminal-line">
+                        <span class="terminal-prompt">$</span>
+                        <span class="terminal-cmd">openclaw --help</span>
+                    </div>
+                    <div class="terminal-output" style="color: #a5b4fc;">
+                        OpenClaw CLI v1.2.0<br>
+                        <span style="color: #6b7280;">Usage: openclaw [command] [options]</span>
+                    </div>
+                    <br>
+                    <div class="terminal-line">
+                        <span class="terminal-prompt">$</span>
+                        <span class="terminal-cmd">openclaw ask "帮我解释这段代码"</span>
+                    </div>
+                    <div class="terminal-output">
+                        ✓ 正在分析代码...<br>
+                        ✓ 分析完成！
+                    </div>
+                    <br>
+                    <div class="terminal-line">
+                        <span class="terminal-prompt">$</span>
+                        <span class="terminal-cmd">openclaw init my-project --template react</span>
+                    </div>
+                    <div class="terminal-output">
+                        ✓ 项目模板已创建: my-project<br>
+                        ✓ 进入目录: cd my-project
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 指令推荐 -->
+            <h3 style="margin: 40px 0 20px; font-size: 20px;">💡 常用指令推荐</h3>
+            
+            <div class="command-cards">
+                <div class="command-card">
+                    <h4>🔍 代码查询与分析 <span class="tag hot">高频</span></h4>
+                    <ul>
+                        <li>openclaw explain [文件名] - 解释代码功能</li>
+                        <li>openclaw find [关键词] - 在代码中搜索关键词</li>
+                        <li>openclaw deps [文件名] - 分析依赖关系</li>
+                        <li>openclaw trace [函数名] - 追踪函数调用链</li>
+                    </ul>
+                </div>
+                <div class="command-card">
+                    <h4>✨ 代码生成与优化 <span class="tag hot">高频</span></h4>
+                    <ul>
+                        <li>openclaw generate [模板] - 根据模板生成代码</li>
+                        <li>openclaw refactor [文件名] - 重构优化代码</li>
+                        <li>openclaw test [文件名] - 生成单元测试</li>
+                        <li>openclaw doc [文件名] - 生成代码文档</li>
+                    </ul>
+                </div>
+                <div class="command-card">
+                    <h4>🐛 调试与修复</h4>
+                    <ul>
+                        <li>openclaw debug [错误信息] - 分析并修复错误</li>
+                        <li>openclaw lint [文件名] - 代码质量检查</li>
+                        <li>openclaw fix [文件名] - 自动修复问题</li>
+                        <li>openclaw audit [文件名] - 安全漏洞扫描</li>
+                    </ul>
+                </div>
+                <div class="command-card">
+                    <h4>🚀 项目初始化</h4>
+                    <ul>
+                        <li>openclaw init [项目名] --template [模板] - 创建新项目</li>
+                        <li>openclaw scaffold [类型] - 脚手架生成</li>
+                        <li>openclaw clone [模板名] - 克隆项目模板</li>
+                        <li>openclaw update - 更新 OpenClaw</li>
+                    </ul>
+                </div>
+                <div class="command-card">
+                    <h4>📦 包管理相关</h4>
+                    <ul>
+                        <li>openclaw pkg list - 列出项目依赖</li>
+                        <li>openclaw pkg outdated - 检查过期依赖</li>
+                        <li>openclaw pkg add [包名] - 添加依赖</li>
+                        <li>openclaw pkg update [包名] - 更新依赖</li>
+                    </ul>
+                </div>
+                <div class="command-card">
+                    <h4>🛠️ 开发辅助</h4>
+                    <ul>
+                        <li>openclaw serve - 启动开发服务器</li>
+                        <li>openclaw build - 构建生产版本</li>
+                        <li>openclaw deploy - 一键部署</li>
+                        <li>openclaw config - 打开配置面板</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- 实用技巧 -->
+            <h3 style="margin: 40px 0 20px; font-size: 20px;">🎯 实用技巧</h3>
+            
+            <div class="feature-grid" style="grid-template-columns: 1fr 1fr;">
+                <div class="feature-card">
+                    <div class="icon">📋</div>
+                    <div>
+                        <h3>管道符组合使用</h3>
+                        <p>将命令输出传递给 OpenClaw 进行分析：</p>
+                        <div class="code-block">
+                            <code>cat error.log | openclaw analyze</code>
+                        </div>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">📝</div>
+                    <div>
+                        <h3>文件直接处理</h3>
+                        <p>直接对文件执行操作：</p>
+                        <div class="code-block">
+                            <code>openclaw explain src/utils.js</code>
+                        </div>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🎯</div>
+                    <div>
+                        <h3>交互模式</h3>
+                        <p>进入交互式对话：</p>
+                        <div class="code-block">
+                            <code>openclaw interactive</code>
+                        </div>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">📊</div>
+                    <div>
+                        <h3>批量处理</h3>
+                        <p>处理多个文件：</p>
+                        <div class="code-block">
+                            <code>openclaw batch "*.test.js" --action refactor</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tip-box warning" style="margin-top: 30px;">
+                <div class="icon">💡</div>
+                <div class="content">
+                    <h4>提示</h4>
+                    <p>使用 <code style="background: rgba(245,158,11,0.2);padding:2px 6px;border-radius:4px;">openclaw --help</code> 查看所有可用命令，使用 <code style="background: rgba(245,158,11,0.2);padding:2px 6px;border-radius:4px;">openclaw [command] --help</code> 查看具体命令的帮助信息。</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 常见问题 -->
+        <section class="section" id="faq">
+            <div class="section-header">
+                <div class="num">5</div>
+                <h2>常见问题解答</h2>
+            </div>
+            
+            <div class="faq-list">
+                <details class="faq-item" open>
+                    <summary>💬 如何更高效地提问？</summary>
+                    <div class="answer">
+                        <p>1. <strong>明确具体</strong>：说清楚你要做什么，而不是只说"帮我写代码"</p>
+                        <p>2. <strong>提供上下文</strong>：如果有相关代码或文件，尽量提供</p>
+                        <p>3. <strong>说明约束</strong>：如果有特殊要求（性能、兼容性等），提前说明</p>
+                        <p>4. <strong>分步提问</strong>：复杂问题可以分成多个小问题逐步解决</p>
+                    </div>
+                </details>
+                
+                <details class="faq-item">
+                    <summary>💰 使用需要付费吗？</summary>
+                    <div class="answer">
+                        OpenClaw 本身免费，但需要配置 API Key 才能使用。API Key 通常需要从 AI 服务提供商（如 OpenAI、Claude 等）获取，可能会有使用费用。具体费用取决于你选择的 AI 服务提供商。
+                    </div>
+                </details>
+                
+                <details class="faq-item">
+                    <summary>🔒 我的代码安全吗？</summary>
+                    <div class="answer">
+                        你的代码会被发送到 AI 服务提供商的服务器进行处理。建议：1) 不要发送包含敏感信息的代码 2) API Key 要妥善保管 3) 重要项目代码可以先做脱敏处理。
+                    </div>
+                </details>
+                
+                <details class="faq-item">
+                    <summary>🌐 支持离线使用吗？</summary>
+                    <div class="answer">
+                        目前不支持。OpenClaw 需要连接云端 AI 服务才能工作，离线状态下无法使用。但你可以在有网络时使用，历史记录会在本地保存。
+                    </div>
+                </details>
+                
+                <details class="faq-item">
+                    <summary>🤝 可以和其他人共享对话吗？</summary>
+                    <div class="answer">
+                        可以。你可以将对话导出为 Markdown 或 PDF 格式，方便与团队成员分享或存档。
+                    </div>
+                </details>
+                
+                <details class="faq-item">
+                    <summary>⚡ 响应速度慢怎么办？</summary>
+                    <div class="answer">
+                        响应速度取决于：1) 网络连接质量 2) AI 服务商的服务器负载 3) 请求的复杂程度。如果持续很慢，可以尝试切换到其他 AI 服务商。
+                    </div>
+                </details>
+                
+                <details class="faq-item">
+                    <summary>🎯 AI 回答不准确怎么办？</summary>
+                    <div class="answer">
+                        1. 重新组织你的问题，换一种表述方式<br>
+                        2. 提供更多的背景信息和约束条件<br>
+                        3. 将复杂问题拆分成多个简单问题<br>
+                        4. 指出 AI 回答中的具体问题，要求重新回答
+                    </div>
+                </details>
+                
+                <details class="faq-item">
+                    <summary>📱 支持手机或平板使用吗？</summary>
+                    <div class="answer">
+                        OpenClaw 主要为桌面端设计，在手机和平板上可能体验不佳。建议在电脑上使用以获得最佳体验。
+                    </div>
+                </details>
+            </div>
+        </section>
+    </div>
+    
+    <!-- 页脚 -->
+    <footer class="footer">
+        <p>
+            🦞 OpenClaw - 让 AI 成为你的编程伙伴<br>
+            <a href="https://openclaw.ai" target="_blank">openclaw.ai</a>
+        </p>
+    </footer>
+    
+    <!-- 返回顶部按钮 -->
+    <button class="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+    
+    <!-- 彩蛋容器 -->
+    <div class="easter-egg-container" id="easterEggContainer">
+        <div class="easter-egg-content">
+            <div class="mascot" onclick="showConfetti()">🦞</div>
+            <h2 data-i18n="easterEggTitle">🎉 恭喜你发现了彩蛋！</h2>
+            <p id="easterEggText" data-i18n="easterEggMessage">OpenClaw 祝你编码愉快！</p>
+            <button class="btn-close" onclick="hideEasterEgg()" data-i18n="easterEggBtn">太棒了！</button>
+        </div>
+    </div>
+    
+    <script>
+        // 多语言支持
+        const translations = {
+            zh: {
+                brand: "OpenClaw",
+                nav: { features: "功能介绍", tutorial: "使用教程", shortcuts: "快捷键", scenarios: "使用场景", cli: "命令行", faq: "常见问题" },
+                hero: { badge: "📚 完整使用指南", title: "OpenClaw 使用指南", subtitle: "掌握 OpenClaw AI 编程助手的全部功能，让 AI 成为你最好的编程伙伴" },
+                quick: {
+                    tutorial: { title: "快速入门", desc: "3分钟了解基本操作" },
+                    scenarios: { title: "使用场景", desc: "找到最适合你的用法" },
+                    shortcuts: { title: "快捷键", desc: "效率提升的秘诀" },
+                    cli: { title: "命令行", desc: "指令推荐与使用" }
+                },
+                features: { title: "核心功能介绍" },
+                feature: {
+                    chat: { title: "智能对话", desc: "用自然语言描述你的需求，AI 理解后生成代码。支持中英文提问，可以追问、补充细节。" },
+                    codeGen: { title: "代码生成", desc: "根据你的描述自动生成完整的代码文件。支持 Python、JavaScript、TypeScript、Java 等多种语言。" },
+                    explain: { title: "代码解释", desc: "选中任意代码，AI 会详细解释其功能、原理和注意事项，帮助理解不熟悉的代码。" },
+                    bugfix: { title: "Bug 修复", desc: "粘贴报错信息或描述问题，AI 分析原因并提供修复方案，省去大量调试时间。" },
+                    refactor: { title: "代码重构", desc: "让代码更简洁、更高效。AI 会在保持功能不变的情况下优化代码结构和写法。" },
+                    comment: { title: "添加注释", desc: "自动为代码添加详细的中文注释，解释每个函数和关键步骤的作用，便于团队协作。" },
+                    test: { title: "编写测试", desc: "自动生成单元测试和集成测试用例，确保代码质量和稳定性。" },
+                    doc: { title: "文档生成", desc: "自动生成 README、API 文档、函数说明等，让代码文档不再是负担。" }
+                },
+                tutorial: {
+                    title: "详细使用教程",
+                    step1: {
+                        title: "打开 OpenClaw",
+                        desc: "首次使用前，请确保已完成 API Key 配置。",
+                        li1: "在桌面或开始菜单找到 OpenClaw 图标",
+                        li2: "双击图标启动应用",
+                        li3: "等待连接成功后即可开始使用",
+                        tip: { title: "连接成功标志", desc: "状态栏显示「在线」且为绿色，表示已成功连接到 AI 服务" }
+                    },
+                    step2: {
+                        title: "输入你的问题",
+                        desc: "在底部的输入框中，用自然语言描述你的需求。",
+                        you: "你",
+                        q1: "帮我写一个 Python 函数，计算斐波那契数列第 n 项",
+                        a1: "当然可以！以下是计算斐波那契数列第 n 项的 Python 函数："
+                    },
+                    step3: {
+                        title: "查看和复制代码",
+                        desc: "AI 生成代码后，你可以：",
+                        li1: "点击代码区域右上角的「复制」按钮，一键复制全部代码",
+                        li2: "选择部分代码后点击「复制选中」只复制选中的部分",
+                        li3: "直接在应用内查看运行效果",
+                        tip: { title: "小技巧", desc: "如果需要修改代码，可以直接让 AI 帮你调整，比如「把这个函数改成递归版本」" }
+                    },
+                    step4: {
+                        title: "追问和优化",
+                        desc: "如果第一次回答不够满意，可以继续追问：",
+                        li1: "添加更多细节或约束条件",
+                        li2: "要求换一种实现方式",
+                        li3: "询问代码的某个部分是什么意思",
+                        li4: "要求优化性能或代码风格",
+                        qlabel: "你（追问）",
+                        q2: "能加上错误处理吗？如果输入的不是正整数要报错",
+                        a2: "好的，我来添加输入验证："
+                    },
+                    step5: {
+                        title: "代码片段操作",
+                        desc: "在编写代码时，可以选中已有代码并让 AI 处理：",
+                        li1: "选中代码 → 解释这段代码",
+                        li2: "选中代码 → 修复 Bug",
+                        li3: "选中代码 → 添加注释",
+                        li4: "选中代码 → 优化重构",
+                        tip: { title: "注意", desc: "AI 会基于选中的代码进行理解和操作，确保选中了正确的代码片段" }
+                    }
+                },
+                shortcuts: {
+                    title: "快捷键速查",
+                    th1: "功能", th2: "Windows / Linux", th3: "macOS",
+                    k1: "呼出 OpenClaw", k2: "发送消息", k3: "换行（多行输入）",
+                    k4: "清空对话", k5: "复制代码", k6: "关闭浮窗", k7: "查看历史"
+                },
+                scenarios: {
+                    title: "使用场景示例",
+                    learn: { title: "编程学习", desc: "学习新语言或新框架时，快速获取示例代码和解释", example: ""帮我解释一下 Python 装饰器的原理"" },
+                    debug: { title: "Bug 调试", desc: "遇到报错时，粘贴错误信息获取解决方案", example: ""这个报错是什么原因？TypeError: 'NoneType'..."" },
+                    dev: { title: "快速开发", desc: "使用模板快速搭建项目骨架，专注于业务逻辑", example: ""帮我创建一个 Express.js REST API 模板"" },
+                    review: { title: "代码审查", desc: "让 AI 检查代码潜在问题，提供优化建议", example: ""帮我检查这个函数有什么安全隐患"" },
+                    convert: { title: "代码转换", desc: "将一种语言的代码转换为另一种语言", example: ""把这个 Python 代码转成 JavaScript"" },
+                    explain: { title: "技术解释", desc: "理解复杂的技术概念和算法原理", example: ""什么是 React 的 useEffect 钩子？"" }
+                },
+                langName: "简体中文",
+                easterEggMessage: "OpenClaw 祝你编码愉快！",
+                easterEggTitle: "🎉 恭喜你发现了彩蛋！",
+                easterEggBtn: "太棒了！"
+            },
+            en: {
+                brand: "OpenClaw",
+                nav: { features: "Features", tutorial: "Tutorial", shortcuts: "Shortcuts", scenarios: "Scenarios", cli: "CLI", faq: "FAQ" },
+                hero: { badge: "📚 Complete User Guide", title: "OpenClaw User Guide", subtitle: "Master all features of OpenClaw AI Programming Assistant and make AI your best coding partner" },
+                quick: {
+                    tutorial: { title: "Quick Start", desc: "Learn basic operations in 3 minutes" },
+                    scenarios: { title: "Use Cases", desc: "Find the best usage for you" },
+                    shortcuts: { title: "Shortcuts", desc: "Secret to efficiency" },
+                    cli: { title: "CLI", desc: "Command recommendations" }
+                },
+                features: { title: "Core Features" },
+                feature: {
+                    chat: { title: "Smart Chat", desc: "Describe your needs in natural language, AI understands and generates code. Supports Chinese and English, allows follow-up questions." },
+                    codeGen: { title: "Code Generation", desc: "Automatically generate complete code files based on your description. Supports Python, JavaScript, TypeScript, Java and more." },
+                    explain: { title: "Code Explanation", desc: "Select any code and AI will explain its functionality, principles, and precautions in detail." },
+                    bugfix: { title: "Bug Fix", desc: "Paste error messages or describe problems, AI analyzes causes and provides fixes." },
+                    refactor: { title: "Code Refactor", desc: "Make code cleaner and more efficient. AI optimizes structure while maintaining functionality." },
+                    comment: { title: "Add Comments", desc: "Automatically add detailed comments to code, explaining each function and key step." },
+                    test: { title: "Write Tests", desc: "Automatically generate unit and integration test cases for code quality." },
+                    doc: { title: "Generate Docs", desc: "Auto-generate README, API docs, function descriptions and more." }
+                },
+                tutorial: {
+                    title: "Detailed Tutorial",
+                    step1: {
+                        title: "Open OpenClaw", desc: "Before first use, ensure API Key is configured.",
+                        li1: "Find OpenClaw icon on desktop or start menu", li2: "Double-click to launch", li3: "Wait for successful connection",
+                        tip: { title: "Connection Success", desc: "Status bar shows 'Online' in green when connected to AI service" }
+                    },
+                    step2: {
+                        title: "Ask Your Question", desc: "Use the input box at the bottom to describe your needs in natural language.",
+                        you: "You", q1: "Write a Python function to calculate the nth Fibonacci number",
+                        a1: "Sure! Here's a Python function to calculate the nth Fibonacci number:"
+                    },
+                    step3: {
+                        title: "View and Copy Code", desc: "After AI generates code, you can:",
+                        li1: "Click 'Copy' button to copy all code", li2: "Select part and click 'Copy Selected'", li3: "Run directly in the app",
+                        tip: { title: "Tip", desc: "You can ask AI to modify the code directly, e.g., 'change this to recursive version'" }
+                    },
+                    step4: {
+                        title: "Follow-up Questions", desc: "If the first answer is unsatisfactory, continue asking:",
+                        li1: "Add more details or constraints", li2: "Request alternative implementation", li3: "Ask what a specific part does", li4: "Request optimization",
+                        qlabel: "You (Follow-up)", q2: "Can you add error handling? Throw an error if input is not a positive integer",
+                        a2: "Sure, I'll add input validation:"
+                    },
+                    step5: {
+                        title: "Code Selection Actions", desc: "Select existing code and let AI handle it:",
+                        li1: "Select code → Explain this code", li2: "Select code → Fix Bug", li3: "Select code → Add Comments", li4: "Select code → Refactor",
+                        tip: { title: "Note", desc: "AI operates based on the selected code, ensure correct selection" }
+                    }
+                },
+                shortcuts: {
+                    title: "Keyboard Shortcuts", th1: "Action", th2: "Windows / Linux", th3: "macOS",
+                    k1: "Summon OpenClaw", k2: "Send Message", k3: "New Line", k4: "Clear Chat", k5: "Copy Code", k6: "Close Panel", k7: "View History"
+                },
+                scenarios: {
+                    title: "Use Cases",
+                    learn: { title: "Learning to Code", desc: "Quickly get example code and explanations when learning new languages", example: ""Explain the principle of Python decorators"" },
+                    debug: { title: "Bug Debugging", desc: "Paste error messages to get solutions", example: ""What's causing this error? TypeError: 'NoneType'..."" },
+                    dev: { title: "Rapid Development", desc: "Use templates to quickly scaffold projects", example: ""Create an Express.js REST API template"" },
+                    review: { title: "Code Review", desc: "Let AI check for potential issues and suggest improvements", example: ""Check this function for security issues"" },
+                    convert: { title: "Code Conversion", desc: "Convert code from one language to another", example: ""Convert this Python to JavaScript"" },
+                    explain: { title: "Tech Explanation", desc: "Understand complex technical concepts and algorithms", example: ""What is React's useEffect hook?" }
+                },
+                langName: "English",
+                easterEggMessage: "Happy coding with OpenClaw!",
+                easterEggTitle: "🎉 You found the Easter egg!",
+                easterEggBtn: "Awesome!"
+            },
+            "zh-TW": {
+                brand: "OpenClaw",
+                nav: { features: "功能介紹", tutorial: "使用教程", shortcuts: "快捷鍵", scenarios: "使用場景", cli: "命令列", faq: "常見問題" },
+                hero: { badge: "📚 完整使用指南", title: "OpenClaw 使用指南", subtitle: "掌握 OpenClaw AI 程式設計助手的全部功能，讓 AI 成為你最好的程式設計夥伴" },
+                quick: {
+                    tutorial: { title: "快速入門", desc: "3分鐘了解基本操作" },
+                    scenarios: { title: "使用場景", desc: "找到最適合你的用法" },
+                    shortcuts: { title: "快捷鍵", desc: "效率提升的祕密" },
+                    cli: { title: "命令列", desc: "指令推薦與使用" }
+                },
+                features: { title: "核心功能介紹" },
+                feature: {
+                    chat: { title: "智慧對話", desc: "用自然語言描述你的需求，AI 理解後生成代碼。支援中英文提問，可以追問、補充細節。" },
+                    codeGen: { title: "代碼生成", desc: "根據你的描述自動生成完整的代碼文件。支援 Python、JavaScript、TypeScript、Java 等多種語言。" },
+                    explain: { title: "代碼解釋", desc: "選中任意代碼，AI 會詳細解釋其功能、原理和注意事項，幫助理解不熟悉的代碼。" },
+                    bugfix: { title: "Bug 修復", desc: "貼上報錯信息或描述問題，AI 分析原因並提供修復方案。" },
+                    refactor: { title: "代碼重構", desc: "讓代碼更簡潔、更高效。AI 在保持功能不變的情況下優化代碼結構和寫法。" },
+                    comment: { title: "添加註釋", desc: "自動為代碼添加詳細的中文註釋，解釋每個函數和關鍵步驟的作用。" },
+                    test: { title: "編寫測試", desc: "自動生成單元測試和整合測試用例，確保代碼品質和穩定性。" },
+                    doc: { title: "文檔生成", desc: "自動生成 README、API 文檔、函數說明等。" }
+                },
+                tutorial: {
+                    title: "詳細使用教程",
+                    step1: { title: "打開 OpenClaw", desc: "首次使用前，請確保已完成 API Key 配置。",
+                        li1: "在桌面或開始選單找到 OpenClaw 圖示", li2: "雙擊圖示啟動應用", li3: "等待連線成功後即可開始使用",
+                        tip: { title: "連線成功標誌", desc: "狀態列顯示「上線」且為綠色，表示已成功連線到 AI 服務" }
+                    },
+                    step2: { title: "輸入你的問題", desc: "在底部的輸入框中，用自然語言描述你的需求。",
+                        you: "你", q1: "幫我寫一個 Python 函數，計算斐波那契數列第 n 項",
+                        a1: "當然可以！以下是計算斐波那契數列第 n 項的 Python 函數："
+                    },
+                    step3: { title: "查看和複製代碼", desc: "AI 生成代碼後，你可以：",
+                        li1: "點擊代碼區域右上角的「複製」按鈕，一鍵複製全部代碼", li2: "選擇部分代碼後點擊「複製選中」", li3: "直接在應用內查看運行效果",
+                        tip: { title: "小技巧", desc: "如果需要修改代碼，可以直接讓 AI 幫你調整" }
+                    },
+                    step4: { title: "追問和優化", desc: "如果第一次回答不夠滿意，可以繼續追問：",
+                        li1: "添加更多細節或約束條件", li2: "要求換一種實現方式", li3: "詢問代碼的某個部分是什麼意思", li4: "要求優化性能或代碼風格",
+                        qlabel: "你（追問）", q2: "能加上錯誤處理嗎？", a2: "好的，我來添加輸入驗證："
+                    },
+                    step5: { title: "代碼片段操作", desc: "在編寫代碼時，可以選中已有代碼並讓 AI 處理：",
+                        li1: "選中代碼 → 解釋這段代碼", li2: "選中代碼 → 修復 Bug", li3: "選中代碼 → 添加註釋", li4: "選中代碼 → 優化重構",
+                        tip: { title: "注意", desc: "AI 會基於選中的代碼進行理解和操作" }
+                    }
+                },
+                shortcuts: {
+                    title: "快捷鍵速查", th1: "功能", th2: "Windows / Linux", th3: "macOS",
+                    k1: "呼出 OpenClaw", k2: "發送消息", k3: "換行", k4: "清空對話", k5: "複製代碼", k6: "關閉浮窗", k7: "查看歷史"
+                },
+                scenarios: {
+                    title: "使用場景示例",
+                    learn: { title: "編程學習", desc: "學習新語言或新框架時，快速獲取示例代碼和解釋", example: ""幫我解釋一下 Python 裝飾器的原理"" },
+                    debug: { title: "Bug 調試", desc: "遇到報錯時，貼上錯誤信息獲取解決方案", example: ""這個報錯是什麼原因？"" },
+                    dev: { title: "快速開發", desc: "使用模板快速搭建項目骨架", example: ""幫我建立一個 Express.js REST API 模板"" },
+                    review: { title: "代碼審查", desc: "讓 AI 檢查代碼潛在問題", example: ""幫我檢查這個函數有什麼安全隱患"" },
+                    convert: { title: "代碼轉換", desc: "將一種語言的代碼轉換為另一種語言", example: ""把這個 Python 代碼轉成 JavaScript"" },
+                    explain: { title: "技術解釋", desc: "理解複雜的技術概念和演算法原理", example: ""什麼是 React 的 useEffect 鉤子？"" }
+                },
+                langName: "繁體中文",
+                easterEggMessage: "OpenClaw 祝你編碼愉快！",
+                easterEggTitle: "🎉 恭喜你發現了彩蛋！",
+                easterEggBtn: "太棒了！"
+            },
+            ja: {
+                brand: "OpenClaw",
+                nav: { features: "機能紹介", tutorial: "使い方", shortcuts: "ショートカット", scenarios: "使用シーン", cli: "コマンド", faq: "よくある質問" },
+                hero: { badge: "📚 完全ユーザーガイド", title: "OpenClaw ユーザーガイド", subtitle: "OpenClaw AI プログラミングアシスタントの全機能を習得し、AI を最高のコーディングパートナーに" },
+                quick: {
+                    tutorial: { title: "クイックスタート", desc: "3分で基本操作を習得" },
+                    scenarios: { title: "使用シーン", desc: "あなたに最適な使い方を見つける" },
+                    shortcuts: { title: "ショートカット", desc: "効率性向上の秘密" },
+                    cli: { title: "コマンド", desc: "コマンド推奨" }
+                },
+                features: { title: "コア機能" },
+                feature: {
+                    chat: { title: "スマートチャット", desc: "自然言語で需求を描述し、AIが理解してコードを生成します。" },
+                    codeGen: { title: "コード生成", desc: "描述に基づいて完全なコードファイルを自動生成。Python、JavaScript等多种言語をサポート。" },
+                    explain: { title: "コード説明", desc: "任意のコードを選択し、AIが詳細に説明。" },
+                    bugfix: { title: "バグ修正", desc: "エラーメッセージを貼り付けて、解決策を取得。" },
+                    refactor: { title: "コードリファクタ", desc: "コードをより簡潔に効率的に。功能を維持しながら最適化。" },
+                    comment: { title: "コメント追加", desc: "コードに詳細なコメントを自動追加。" },
+                    test: { title: "テスト作成", desc: "ユニットテストと統合テストを自動生成。" },
+                    doc: { title: "ドキュメント生成", desc: "README、API docsを自動生成。" }
+                },
+                tutorial: {
+                    title: "詳細な使い方",
+                    step1: { title: "OpenClawを開く", desc: "初めて使用する前に、API Keyの設定が完了していることを確認してください。",
+                        li1: "デスクトップまたはスタートメニューでOpenClawアイコンを見つける", li2: "ダブルクリックして起動", li3: "接続成功後、使用開始",
+                        tip: { title: "接続成功", desc: "ステータスバーが緑色で「オンライン」と表示されると、AIサービスに接続されています" }
+                    },
+                    step2: { title: "質問を入力", desc: "下部の入力ボックスに自然言語で需求を描述してください。",
+                        you: "あなた", q1: "Pythonでn項目のフィボナッチ数を計算する関数を書いてください",
+                        a1: "もちろんです！以下是n項目のフィボナッチ数を計算するPython関数です："
+                    },
+                    step3: { title: "コードの表示とコピー", desc: "AIがコードを生成したら、次のようにできます：",
+                        li1: "コード領域の右上にある「コピー」ボタンをクリックして全部をコピー", li2: "一部分を選択して「選択をコピー」をクリック", li3: "アプリケーション内で直接実行",
+                        tip: { title: "ヒント", desc: "コードの変更が必要な場合は、直接AIに尋ねて調整を依頼できます" }
+                    },
+                    step4: { title: "フォローアップ質問", desc: "最初の回答が満足できない場合は、 продолжать質問できます：",
+                        li1: "より多くの詳細や制約を追加", li2: "別の実装方法を依頼", li3: "特定の部分が何を意味するか質問", li4: "パフォーマンスやコードスタイルの最適化を依頼",
+                        qlabel: "あなた（フォローアップ）", q2: "エラー処理を追加できますか？正整数でない場合はエラーを出すように", a2: "はい、入力検証を追加します："
+                    },
+                    step5: { title: "コード選択操作", desc: "既存のコードを選択してAIに処理を依頼できます：",
+                        li1: "コードを選択 → このコードを説明", li2: "コードを選択 → バグを修正", li3: "コードを選択 → コメントを追加", li4: "コードを選択 → リファクタ",
+                        tip: { title: "注意", desc: "AIは選択したコードに基づいて理解和操作を行います" }
+                    }
+                },
+                shortcuts: {
+                    title: "ショートカット速查", th1: "機能", th2: "Windows / Linux", th3: "macOS",
+                    k1: "OpenClawを呼び出す", k2: "メッセージ送信", k3: "改行", k4: "チャットをクリア", k5: "コードをコピー", k6: "パネルを閉じる", k7: "履歴を表示"
+                },
+                scenarios: {
+                    title: "使用シーンの例",
+                    learn: { title: "コーディング学習", desc: "新しい言語やフレームワークを学ぶとき、サンプルコードと説明素早く取得", example: ""Pythonデコレータの原理を説明してください"" },
+                    debug: { title: "バグデバッグ", desc: "エラーが発生したら、エラーメッセージを貼り付けて解決策を取得", example: ""このエラーの原因は何ですか？"" },
+                    dev: { title: " rapid開発", desc: "テンプレートを使用して素早くプロジェクトの骨組を構築", example: ""Express.js REST APIテンプレートを作成してください"" },
+                    review: { title: "コードレビュー", desc: "AIにコードの潜在的な問題を確認してもらい、最適化の提案を受ける", example: ""この関数のセキュリティ上の問題を確認してください"" },
+                    convert: { title: "コード変換", desc: "ある言語のコードを別の言語に変換", example: ""このPythonコードをJavaScriptに変換してください"" },
+                    explain: { title: "技術説明", desc: "複雑な技術概念やアルゴリズムの原理を理解", example: ""ReactのuseEffectフックとは何ですか？"" }
+                },
+                langName: "日本語",
+                easterEggMessage: "OpenClawで楽しいコーディングを！",
+                easterEggTitle: "🎉 イースターエッグを見つけました！",
+                easterEggBtn: "素晴らしい！"
+            },
+            ko: {
+                brand: "OpenClaw",
+                nav: { features: "기능 소개", tutorial: "사용법", shortcuts: "단축키", scenarios: "사용 시나리오", cli: "명령줄", faq: "자주 묻는 질문" },
+                hero: { badge: "📚 완전한 사용자 가이드", title: "OpenClaw 사용자 가이드", subtitle: "OpenClaw AI 프로그래밍 어시스턴트의 모든 기능을 마스터하고 AI를 최고의 코딩 파트너로 만드세요" },
+                quick: {
+                    tutorial: { title: "빠른 시작", desc: "3분 만에 기본操作 배우기" },
+                    scenarios: { title: "사용 시나리오", desc: "당신에게 가장 적합한 사용법 찾기" },
+                    shortcuts: { title: "단축키", desc: "효율성 향상 비결" },
+                    cli: { title: "명령줄", desc: "명령 추천" }
+                },
+                features: { title: "핵심 기능" },
+                feature: {
+                    chat: { title: "스마트 채팅", desc: "자연어로 요구사항을 설명하면 AI가 이해하고 코드를 생성합니다." },
+                    codeGen: { title: "코드 생성", desc: "설명에 따라 완전한 코드 파일을 자동 생성. Python, JavaScript 등 지원." },
+                    explain: { title: "코드 설명", desc: "코드를 선택하면 AI가 상세히 설명합니다." },
+                    bugfix: { title: "버그 수정", desc: "오류 메시지를 붙여넣으면 솔루션을 제공합니다." },
+                    refactor: { title: "코드 리팩토링", desc: "코드를 더 깔끔하고 효율적으로. 기능 유지しながら 최적화." },
+                    comment: { title: "주석 추가", desc: "코드에 상세한 주석을 자동 추가." },
+                    test: { title: "테스트 작성", desc: "단위 테스트와 통합 테스트를 자동 생성." },
+                    doc: { title: "문서 생성", desc: "README, API 문서를 자동 생성." }
+                },
+                tutorial: {
+                    title: "상세 사용법",
+                    step1: { title: "OpenClaw 열기", desc: "첫 사용 전에 API Key 설정이 완료되었는지 확인하세요.",
+                        li1: "바탕화면 또는 시작 메뉴에서 OpenClaw 아이콘 찾기", li2: "더블클릭하여 앱 실행", li3: "연결 성공 후 사용 시작",
+                        tip: { title: "연결 성공", desc: "상태 표시줄에 '온라인'이 녹색으로 표시되면 AI 서비스에 연결됨" }
+                    },
+                    step2: { title: "질문 입력", desc: "하단의 입력 상자에 자연어로 요구사항을 설명하세요.",
+                        you: "당신", q1: "Python으로 n번째 피보나치 수를 계산하는 함수를 작성하세요",
+                        a1: "물론이죠! n번째 피보나치 수를 계산하는 Python 함수입니다："
+                    },
+                    step3: { title: "코드 보기 및 복사", desc: "AI가 코드를 생성한 후 다음을 할 수 있습니다：",
+                        li1: "'복사' 버튼을 클릭하여 전체 코드 복사", li2: "일부를 선택하고 '선택 복사' 클릭", li3: "앱 내에서 직접 실행",
+                        tip: { title: "팁", desc: "코드 수정이 필요하면 AI에게 직접 요청할 수 있습니다" }
+                    },
+                    step4: { title: "후속 질문", desc: "첫 답변이 만족스럽지 않으면 계속 질문하세요：",
+                        li1: "더 많은 세부사항이나 제약 조건 추가", li2: "다른 구현 방식 요청", li3: "특정 부분의 의미 질문", li4: "성능이나 코드 스타일 최적화 요청",
+                        qlabel: "당신(후속)", q2: "오류 처리를 추가할 수 있나요? 양의 정수가 아니면 오류 발생", a2: "네, 입력 검증 추가하겠습니다："
+                    },
+                    step5: { title: "코드 선택 작업", desc: "기존 코드를 선택하고 AI에게 처리 요청：",
+                        li1: "코드 선택 → 이 코드 설명", li2: "코드 선택 → 버그 수정", li3: "코드 선택 → 주석 추가", li4: "코드 선택 → 리팩토링",
+                        tip: { title: "주의", desc: "AI는 선택한 코드를 기반으로 이해하고 작업합니다" }
+                    }
+                },
+                shortcuts: {
+                    title: "단축키 참조", th1: "기능", th2: "Windows / Linux", th3: "macOS",
+                    k1: "OpenClaw 호출", k2: "메시지 전송", k3: "줄바꿈", k4: "채팅 지우기", k5: "코드 복사", k6: "패널 닫기", k7: "기록 보기"
+                },
+                scenarios: {
+                    title: "사용 시나리오 예시",
+                    learn: { title: "코딩 학습", desc: "새로운 언어나 프레임워크를 배울 때 빠르게 예제 코드와 설명 얻기", example: ""Python 데코레이터의 원리를 설명해주세요"" },
+                    debug: { title: "버그 디버깅", desc: "오류가 발생하면 오류 메시지를 붙여넣어 솔루션 얻기", example: ""이 오류의 원인이 뭐예요？"" },
+                    dev: { title: "빠른 개발", desc: "템플릿을 사용하여 빠르게 프로젝트 구조 생성", example: ""Express.js REST API 템플릿을 만들어주세요"" },
+                    review: { title: "코드 리뷰", desc: "AI에게 코드 잠재적 문제 확인 및 최적화 제안 요청", example: ""이 함수의 보안 문제를 확인해주세요"" },
+                    convert: { title: "코드 변환", desc: "한 언어의 코드를 다른 언어로 변환", example: ""이 Python 코드를 JavaScript로 변환해주세요"" },
+                    explain: { title: "기술 설명", desc: "복잡한 기술 개념과 알고리즘 원리 이해", example: ""React의 useEffect 훅이 뭐예요？"" }
+                },
+                langName: "한국어",
+                easterEggMessage: "OpenClaw와 함께 즐거운 코딩하세요!",
+                easterEggTitle: "🎉 이스터에그를 찾았습니다!",
+                easterEggBtn: "멋져요!"
+            },
+            de: {
+                brand: "OpenClaw",
+                nav: { features: "Funktionen", tutorial: "Anleitung", shortcuts: "Tastenkürzel", scenarios: "Szenarien", cli: "Befehlszeile", faq: "FAQ" },
+                hero: { badge: "📚 Vollständige Anleitung", title: "OpenClaw Benutzerhandbuch", subtitle: "Meistern Sie alle Funktionen des OpenClaw AI Programming Assistant" },
+                quick: {
+                    tutorial: { title: "Schnellstart", desc: "Grundoperationen in 3 Minuten" },
+                    scenarios: { title: "Anwendungsfälle", desc: "Finden Sie die beste Nutzung für Sie" },
+                    shortcuts: { title: "Tastenkürzel", desc: "Geheimnis der Effizienz" },
+                    cli: { title: "CLI", desc: "Befehlsempfehlungen" }
+                },
+                features: { title: "Kernfunktionen" },
+                feature: {
+                    chat: { title: "Intelligentes Chatten", desc: "Beschreiben Sie Ihre Anforderungen in natürlicher Sprache, AI versteht und generiert Code." },
+                    codeGen: { title: "Code-Generierung", desc: "Generiert automatisch vollständige Codedateien basierend auf Ihrer Beschreibung." },
+                    explain: { title: "Code-Erklärung", desc: "Wählen Sie Code aus und AI erklärt ihn detailliert." },
+                    bugfix: { title: "Bug-Behebung", desc: "Fügen Sie Fehlermeldungen ein, um Lösungen zu erhalten." },
+                    refactor: { title: "Code-Refactoring", desc: "Macht Code sauberer und effizienter." },
+                    comment: { title: "Kommentare hinzufügen", desc: "Fügt automatisch detaillierte Kommentare zum Code hinzu." },
+                    test: { title: "Tests schreiben", desc: "Generiert automatisch Unit- und Integrationstests." },
+                    doc: { title: "Dokumentation generieren", desc: "Generiert automatisch README, API-Dokumente." }
+                },
+                tutorial: {
+                    title: "Detailliertes Tutorial",
+                    step1: { title: "OpenClaw öffnen", desc: "Vor der ersten Verwendung API Key konfiguriert haben.",
+                        li1: "OpenClaw-Symbol auf Desktop oder Startmenü finden", li2: "Doppelklick zum Starten", li3: "Nach erfolgreicher Verbindung nutzen",
+                        tip: { title: "Verbindung erfolgreich", desc: "Statusleiste zeigt 'Online' in Grün, wenn mit AI-Dienst verbunden" }
+                    },
+                    step2: { title: "Ihre Frage eingeben", desc: "Beschreiben Sie Ihre Anforderungen im Eingabefeld.",
+                        you: "Sie", q1: "Schreiben Sie eine Python-Funktion zur Berechnung der n-ten Fibonacci-Zahl",
+                        a1: "Natürlich! Hier ist eine Python-Funktion zur Berechnung der n-ten Fibonacci-Zahl："
+                    },
+                    step3: { title: "Code anzeigen und kopieren", desc: "Nach der Code-Generierung können Sie:",
+                        li1: "Auf 'Kopieren' klicken, um den gesamten Code zu kopieren", li2: "Teil auswählen und 'Auswahl kopieren' klicken", li3: "Direkt in der App ausführen",
+                        tip: { title: "Tipp", desc: "Sie können AI bitten, den Code direkt zu ändern" }
+                    },
+                    step4: { title: "Folgefragen", desc: "Wenn die erste Antwort nicht zufriedenstellend ist:",
+                        li1: "Mehr Details oder Einschränkungen hinzufügen", li2: "Alternative Implementierung anfordern", li3: "Fragen, was ein bestimmter Teil bedeutet", li4: "Optimierung anfordern",
+                        qlabel: "Sie (Folge)", q2: "Können Sie Fehlerbehandlung hinzufügen?", a2: "Ja, ich füge Eingabevalidierung hinzu："
+                    },
+                    step5: { title: "Code-Auswahlaktionen", desc: "Wählen Sie vorhandenen Code und lassen Sie AI ihn bearbeiten:",
+                        li1: "Code auswählen → Diesen Code erklären", li2: "Code auswählen → Bug beheben", li3: "Code auswählen → Kommentare hinzufügen", li4: "Code auswählen → Refactoring",
+                        tip: { title: "Hinweis", desc: "AI arbeitet basierend auf dem ausgewählten Code" }
+                    }
+                },
+                shortcuts: {
+                    title: "Tastenkürzel", th1: "Aktion", th2: "Windows / Linux", th3: "macOS",
+                    k1: "OpenClaw aufrufen", k2: "Nachricht senden", k3: "Neue Zeile", k4: "Chat löschen", k5: "Code kopieren", k6: "Panel schließen", k7: "Verlauf anzeigen"
+                },
+                scenarios: {
+                    title: "Anwendungsfälle",
+                    learn: { title: "Programmieren lernen", desc: "Schnell Beispielcode und Erklärungen beim Erlernen neuer Sprachen erhalten", example: ""Erklären Sie das Prinzip von Python-Dekorateuren"" },
+                    debug: { title: "Bug-Debugging", desc: "Fehlermeldungen einfügen, um Lösungen zu erhalten", example: ""Was verursacht diesen Fehler？"" },
+                    dev: { title: "Schnelle Entwicklung", desc: "Projekte schnell mit Vorlagen erstellen", example: ""Erstellen Sie eine Express.js REST API-Vorlage"" },
+                    review: { title: "Code-Review", desc: "AI prüft auf potenzielle Probleme und schlägt Optimierungen vor", example: ""Prüfen Sie diese Funktion auf Sicherheitsprobleme"" },
+                    convert: { title: "Code-Konvertierung", desc: "Code von einer Sprache in eine andere konvertieren", example: ""Konvertieren Sie diesen Python-Code nach JavaScript"" },
+                    explain: { title: "Technische Erklärung", desc: "Komplexe technische Konzepte und Algorithmen verstehen", example: ""Was ist React's useEffect-Hook？"" }
+                },
+                langName: "Deutsch",
+                easterEggMessage: "Viel Spaß beim Programmieren mit OpenClaw!",
+                easterEggTitle: "🎉 Sie haben das Osterei gefunden!",
+                easterEggBtn: "Großartig!"
+            },
+            fr: {
+                brand: "OpenClaw",
+                nav: { features: "Fonctionnalités", tutorial: "Tutoriel", shortcuts: "Raccourcis", scenarios: "Scénarios", cli: "Ligne de commande", faq: "FAQ" },
+                hero: { badge: "📚 Guide complet", title: "Guide utilisateur OpenClaw", subtitle: "Maîtrisez toutes les fonctionnalités d'OpenClaw AI Programming Assistant" },
+                quick: {
+                    tutorial: { title: "Démarrage rapide", desc: "Apprenez les opérations de base en 3 minutes" },
+                    scenarios: { title: "Cas d'utilisation", desc: "Trouvez le meilleur usage pour vous" },
+                    shortcuts: { title: "Raccourcis", desc: "Secret de l'efficacité" },
+                    cli: { title: "CLI", desc: "Recommandations de commandes" }
+                },
+                features: { title: "Fonctionnalités principales" },
+                feature: {
+                    chat: { title: "Chat intelligent", desc: "Décrivez vos besoins en langage naturel, l'IA comprend et génère du code." },
+                    codeGen: { title: "Génération de code", desc: "Génère automatiquement des fichiers code complets selon votre description." },
+                    explain: { title: "Explication de code", desc: "Sélectionnez du code et l'IA l'explique en détail." },
+                    bugfix: { title: "Correction de bugs", desc: "Collez les messages d'erreur pour obtenir des solutions." },
+                    refactor: { title: "Refactoring de code", desc: "Rend le code plus propre et efficace." },
+                    comment: { title: "Ajout de commentaires", desc: "Ajoute automatiquement des commentaires détaillés au code." },
+                    test: { title: "Écriture de tests", desc: "Génère automatiquement des tests unitaires et d'intégration." },
+                    doc: { title: "Génération de docs", desc: "Génère automatiquement README, docs API." }
+                },
+                tutorial: {
+                    title: "Tutoriel détaillé",
+                    step1: { title: "Ouvrir OpenClaw", desc: "Avant la première utilisation, assurezvous que la clé API est configurée.",
+                        li1: "Trouver l'icône OpenClaw sur le bureau", li2: "Double-cliquer pour lancer", li3: "Attendre la connexion réussie",
+                        tip: { title: "Connexion réussie", desc: "La barre d'état affiche 'En ligne' en vert" }
+                    },
+                    step2: { title: "Poser votre question", desc: "Utilisez le champ de saisie en bas pour décrire vos besoins.",
+                        you: "Vous", q1: "Écrivez une fonction Python pour calculer le n-ième nombre de Fibonacci",
+                        a1: "Bien sûr ! Voici une fonction Python pour calculer le n-ième nombre de Fibonacci："
+                    },
+                    step3: { title: "Voir et copier le code", desc: "Après la génération du code par l'IA, vous pouvez:",
+                        li1: "Cliquer sur 'Copier' pour copier tout le code", li2: "Sélectionner une partie et cliquer sur 'Copier la sélection'", li3: "Exécuter directement dans l'app",
+                        tip: { title: "Astuce", desc: "Vous pouvez demander à l'IA de modifier directement le code" }
+                    },
+                    step4: { title: "Questions de suivi", desc: "Si la première réponse n'est pas satisfaisante:",
+                        li1: "Ajouter plus de détails", li2: "Demander une implémentation alternative", li3: "Demander ce que signifie une partie", li4: "Demander une optimisation",
+                        qlabel: "Vous (suivi)", q2: "Pouvez-vous ajouter la gestion d'erreurs?", a2: "Bien, j'ajoute la validation d'entrée："
+                    },
+                    step5: { title: "Actions de sélection de code", desc: "Sélectionnez du code existant et laissez l'IA le traiter:",
+                        li1: "Sélectionner → Expliquer ce code", li2: "Sélectionner → Corriger le bug", li3: "Sélectionner → Ajouter des commentaires", li4: "Sélectionner → Refactoriser",
+                        tip: { title: "Note", desc: "L'IA opère basée sur le code sélectionné" }
+                    }
+                },
+                shortcuts: {
+                    title: "Raccourcis clavier", th1: "Action", th2: "Windows / Linux", th3: "macOS",
+                    k1: "Ouvrir OpenClaw", k2: "Envoyer", k3: "Nouvelle ligne", k4: "Effacer", k5: "Copier", k6: "Fermer", k7: "Historique"
+                },
+                scenarios: {
+                    title: "Cas d'utilisation",
+                    learn: { title: "Apprendre à coder", desc: "Obtenez rapidement du code d'exemple", example: ""Expliquez le principe des décorateurs Python"" },
+                    debug: { title: "Débogage", desc: "Collez les messages d'erreur pour des solutions", example: ""Quelle est la cause de cette erreur？"" },
+                    dev: { title: "Développement rapide", desc: "Créez rapidement des projets avec des modèles", example: ""Créez un modèle API REST Express.js"" },
+                    review: { title: "Revue de code", desc: "Laissez l'IA vérifier les problèmes potentiels", example: ""Vérifiez cette fonction pour les problèmes de sécurité"" },
+                    convert: { title: "Conversion de code", desc: "Convertissez du code d'un langage à un autre", example: ""Convertissez ce code Python en JavaScript"" },
+                    explain: { title: "Explication technique", desc: "Comprenez les concepts techniques complexes", example: ""Qu'est-ce que le hook useEffect de React？"" }
+                },
+                langName: "Français",
+                easterEggMessage: "Bon codage avec OpenClaw!",
+                easterEggTitle: "🎉 Vous avez trouvé l'œuf de pâques !",
+                easterEggBtn: "Super !"
+            },
+            es: {
+                brand: "OpenClaw",
+                nav: { features: "Funciones", tutorial: "Tutorial", shortcuts: "Atajos", scenarios: "Escenarios", cli: "Línea de comandos", faq: "Preguntas frecuentes" },
+                hero: { badge: "📚 Guía completa", title: "Guía de usuario de OpenClaw", subtitle: "Domina todas las funciones del Asistente de Programación AI OpenClaw" },
+                quick: {
+                    tutorial: { title: "Inicio rápido", desc: "Aprende operaciones básicas en 3 minutos" },
+                    scenarios: { title: "Casos de uso", desc: "Encuentra el mejor uso para ti" },
+                    shortcuts: { title: "Atajos", desc: "Secreto de la eficiencia" },
+                    cli: { title: "CLI", desc: "Recomendaciones de comandos" }
+                },
+                features: { title: "Funciones principales" },
+                feature: {
+                    chat: { title: "Chat inteligente", desc: "Describe tus necesidades en lenguaje natural, la IA entiende y genera código." },
+                    codeGen: { title: "Generación de código", desc: "Genera automáticamente archivos de código completos según tu descripción." },
+                    explain: { title: "Explicación de código", desc: "Selecciona código y la IA lo explica en detalle." },
+                    bugfix: { title: "Corrección de bugs", desc: "Pega mensajes de error para obtener soluciones." },
+                    refactor: { title: "Refactorización de código", desc: "Hace el código más limpio y eficiente." },
+                    comment: { title: "Añadir comentarios", desc: "Añade automáticamente comentarios detallados al código." },
+                    test: { title: "Escribir pruebas", desc: "Genera automáticamente pruebas unitarias y de integración." },
+                    doc: { title: "Generar documentación", desc: "Genera automáticamente README, docs de API." }
+                },
+                tutorial: {
+                    title: "Tutorial detallado",
+                    step1: { title: "Abrir OpenClaw", desc: "Antes del primer uso, asegúrate de que la clave API esté configurada.",
+                        li1: "Encuentra el icono de OpenClaw en el escritorio", li2: "Doble clic para iniciar", li3: "Espera la conexión exitosa",
+                        tip: { title: "Conexión exitosa", desc: "La barra de estado muestra 'En línea' en verde" }
+                    },
+                    step2: { title: "Haz tu pregunta", desc: "Usa el campo de entrada en la parte inferior.",
+                        you: "Tú", q1: "Escribe una función Python para calcular el n-ésimo número de Fibonacci",
+                        a1: "¡Por supuesto! Aquí tienes una función Python para calcular el n-ésimo número de Fibonacci："
+                    },
+                    step3: { title: "Ver y copiar código", desc: "Después de que la IA genere código:",
+                        li1: "Clic en 'Copiar' para copiar todo", li2: "Selecciona parte y clic en 'Copiar selección'", li3: "Ejecuta directamente en la app",
+                        tip: { title: "Consejo", desc: "Puedes pedir a la IA que modifique el código directamente" }
+                    },
+                    step4: { title: "Preguntas de seguimiento", desc: "Si la primera respuesta no es satisfactoria:",
+                        li1: "Añadir más detalles", li2: "Solicitar implementación alternativa", li3: "Preguntar qué significa una parte", li4: "Solicitar optimización",
+                        qlabel: "Tú (seguimiento)", q2: "¿Puedes añadir manejo de errores?", a2: "Sí, añado validación de entrada："
+                    },
+                    step5: { title: "Acciones de selección de código", desc: "Selecciona código existente y deja que la IA lo procese:",
+                        li1: "Seleccionar → Explicar este código", li2: "Seleccionar → Corregir bug", li3: "Seleccionar → Añadir comentarios", li4: "Seleccionar → Refactorizar",
+                        tip: { title: "Nota", desc: "La IA opera basándose en el código seleccionado" }
+                    }
+                },
+                shortcuts: {
+                    title: "Atajos de teclado", th1: "Acción", th2: "Windows / Linux", th3: "macOS",
+                    k1: "Abrir OpenClaw", k2: "Enviar", k3: "Nueva línea", k4: "Limpiar", k5: "Copiar", k6: "Cerrar", k7: "Historial"
+                },
+                scenarios: {
+                    title: "Casos de uso",
+                    learn: { title: "Aprender a programar", desc: "Obtén rápidamente código de ejemplo", example: ""Explica el principio de los decoradores Python"" },
+                    debug: { title: "Depuración", desc: "Pega mensajes de error para soluciones", example: ""Cuál es la causa de este error？"" },
+                    dev: { title: "Desarrollo rápido", desc: "Crea proyectos rápidamente con plantillas", example: ""Crea una plantilla API REST Express.js"" },
+                    review: { title: "Revisión de código", desc: "Deja que la IA revise problemas potenciales", example: ""Revisa esta función para problemas de seguridad"" },
+                    convert: { title: "Conversión de código", desc: "Convierte código de un lenguaje a otro", example: ""Convierte este código Python a JavaScript"" },
+                    explain: { title: "Explicación técnica", desc: "Entiende conceptos técnicos complejos", example: ""Qué es el hook useEffect de React？"" }
+                },
+                langName: "Español",
+                easterEggMessage: "¡Feliz programación con OpenClaw!",
+                easterEggTitle: "🎉 ¡Encontraste el huevo de pascua!",
+                easterEggBtn: "¡Genial!"
+            },
+            ru: {
+                brand: "OpenClaw",
+                nav: { features: "Функции", tutorial: "Руководство", shortcuts: "Горячие клавиши", scenarios: "Сценарии", cli: "Командная строка", faq: "FAQ" },
+                hero: { badge: "📚 Полное руководство", title: "Руководство пользователя OpenClaw", subtitle: "Освойте все функции AI-помощника программиста OpenClaw" },
+                quick: {
+                    tutorial: { title: "Быстрый старт", desc: "Изучите базовые операции за 3 минуты" },
+                    scenarios: { title: "Сценарии использования", desc: "Найдите лучший способ использования" },
+                    shortcuts: { title: "Горячие клавиши", desc: "Секрет эффективности" },
+                    cli: { title: "CLI", desc: "Рекомендации по командам" }
+                },
+                features: { title: "Основные функции" },
+                feature: {
+                    chat: { title: "Умный чат", desc: "Опишите свои потребности на естественном языке, ИИ поймёт и сгенерирует код." },
+                    codeGen: { title: "Генерация кода", desc: "Автоматически генерирует полные файлы кода по вашему описанию." },
+                    explain: { title: "Объяснение кода", desc: "Выделите код и ИИ объяснит его подробно." },
+                    bugfix: { title: "Исправление багов", desc: "Вставьте сообщения об ошибках для получения решений." },
+                    refactor: { title: "Рефакторинг кода", desc: "Делает код чище и эффективнее." },
+                    comment: { title: "Добавление комментариев", desc: "Автоматически добавляет подробные комментарии к коду." },
+                    test: { title: "Написание тестов", desc: "Автоматически генерирует юнит-тесты и интеграционные тесты." },
+                    doc: { title: "Генерация документации", desc: "Автоматически генерирует README, docs API." }
+                },
+                tutorial: {
+                    title: "Подробное руководство",
+                    step1: { title: "Открыть OpenClaw", desc: "Перед первым использованием убедитесь, что API ключ настроен.",
+                        li1: "Найдите значок OpenClaw на рабочем столе", li2: "Двойной клик для запуска", li3: "Дождитесь успешного подключения",
+                        tip: { title: "Подключение успешно", desc: "Строка состояния показывает 'Онлайн' зелёным" }
+                    },
+                    step2: { title: "Задайте свой вопрос", desc: "Используйте поле ввода внизу.",
+                        you: "Вы", q1: "Напишите функцию Python для вычисления n-го числа Фибоначчи",
+                        a1: "Конечно! Вот функция Python для вычисления n-го числа Фибоначчи："
+                    },
+                    step3: { title: "Просмотр и копирование кода", desc: "После генерации кода ИИ:",
+                        li1: "Нажмите 'Копировать' для копирования всего кода", li2: "Выделите часть и нажмите 'Копировать выделенное'", li3: "Запустите прямо в приложении",
+                        tip: { title: "Совет", desc: "Вы можете попросить ИИ напрямую изменить код" }
+                    },
+                    step4: { title: "Уточняющие вопросы", desc: "Если первый ответ неудовлетворителен:",
+                        li1: "Добавить больше деталей", li2: "Попросить альтернативную реализацию", li3: "Спросить, что означает часть", li4: "Попросить оптимизацию",
+                        qlabel: "Вы (уточнение)", q2: "Можете добавить обработку ошибок?", a2: "Да, добавлю проверку ввода："
+                    },
+                    step5: { title: "Действия с выделенным кодом", desc: "Выделите существующий код и дайте ИИ его обработать:",
+                        li1: "Выделить → Объяснить этот код", li2: "Выделить → Исправить баг", li3: "Выделить → Добавить комментарии", li4: "Выделить → Рефакторить",
+                        tip: { title: "Примечание", desc: "ИИ работает на основе выделенного кода" }
+                    }
+                },
+                shortcuts: {
+                    title: "Горячие клавиши", th1: "Действие", th2: "Windows / Linux", th3: "macOS",
+                    k1: "Вызвать OpenClaw", k2: "Отправить", k3: "Новая строка", k4: "Очистить", k5: "Копировать", k6: "Закрыть", k7: "История"
+                },
+                scenarios: {
+                    title: "Сценарии использования",
+                    learn: { title: "Обучение программированию", desc: "Быстро получите примеры кода и объяснения", example: ""Объясните принцип декораторов Python"" },
+                    debug: { title: "Отладка багов", desc: "Вставьте сообщения об ошибках для решений", example: ""Какова причина этой ошибки？"" },
+                    dev: { title: "Быстрая разработка", desc: "Быстро создавайте проекты с шаблонами", example: ""Создайте шаблон Express.js REST API"" },
+                    review: { title: "Проверка кода", desc: "Пусть ИИ проверит потенциальные проблемы", example: ""Проверьте эту функцию на проблемы безопасности"" },
+                    convert: { title: "Конвертация кода", desc: "Конвертируйте код из одного языка в другой", example: ""Конвертируйте этот код Python в JavaScript"" },
+                    explain: { title: "Техническое объяснение", desc: "Поймите сложные технические концепции", example: ""Что такое хук useEffect в React？"" }
+                },
+                langName: "Русский",
+                easterEggMessage: "Удачного программирования с OpenClaw!",
+                easterEggTitle: "🎉 Вы нашли пасхалку!",
+                easterEggBtn: "Отлично!"
+            },
+            ar: {
+                brand: "OpenClaw",
+                nav: { features: "الميزات", tutorial: "البرنامج التعليمي", shortcuts: "اختصارات", scenarios: "سيناريوهات", cli: "سطر الأوامر", faq: "الأسئلة الشائعة" },
+                hero: { badge: "📚 الدليل الكامل", title: "دليل مستخدم OpenClaw", subtitle: "أتقن جميع ميزات مساعد البرمجة الذكي OpenClaw" },
+                quick: {
+                    tutorial: { title: "البدء السريع", desc: "تعلم العمليات الأساسية في 3 دقائق" },
+                    scenarios: { title: "حالات الاستخدام", desc: "اعثر على أفضل استخدام لك" },
+                    shortcuts: { title: "اختصارات", desc: "سر الكفاءة" },
+                    cli: { title: "CLI", desc: "توصيات الأوامر" }
+                },
+                features: { title: "الميزات الأساسية" },
+                feature: {
+                    chat: { title: "محادثة ذكية", desc: "صف احتياجاتك باللغة الطبيعية، يفهم الذكاء الاصطناعي وينشئ الكود." },
+                    codeGen: { title: "إنشاء الكود", desc: "ينشئ تلقائيًا ملفات كود كاملة بناءً على وصفك." },
+                    explain: { title: "شرح الكود", desc: "حدد الكود وسيقوم الذكاء الاصطناعي بشرحه بالتفصيل." },
+                    bugfix: { title: "إصلاح الأخطاء", desc: "الصق رسائل الخطأ للحصول على الحلول." },
+                    refactor: { title: "إعادة هيكلة الكود", desc: "يجعل الكود أنظف وأكثر كفاءة." },
+                    comment: { title: "إضافة التعليقات", desc: "يضيف تلقائيًا تعليقات مفصلة للكود." },
+                    test: { title: "كتابة الاختبارات", desc: "ينشئ تلقائيًا اختبارات الوحدة والتكامل." },
+                    doc: { title: "إنشاء الوثائق", desc: "ينشئ تلقائيًا README ووثائق API." }
+                },
+                tutorial: {
+                    title: "البرنامج التعليمي المفصل",
+                    step1: { title: "فتح OpenClaw", desc: "قبل الاستخدام الأول، تأكد من تكوين مفتاح API.",
+                        li1: "ابحث عن أيقونة OpenClaw على سطح المكتب", li2: "انقر نقرًا مزدوجًا للتشغيل", li3: "انتظر الاتصال الناجح",
+                        tip: { title: "الاتصال ناجح", desc: "شريط الحالة يظهر 'متصل' باللون الأخضر" }
+                    },
+                    step2: { title: "اطرح سؤالك", desc: "استخدم حقل الإدخال في الأسفل.",
+                        you: "أنت", q1: "اكتب دالة Python لحساب العدد النوني من فيبوناتشي",
+                        a1: "بالطبع! هذه دالة Python لحساب العدد النوني من فيبوناتشي："
+                    },
+                    step3: { title: "عرض ونسخ الكود", desc: "بعد إنشاء الذكاء الاصطناعي للكود:",
+                        li1: "انقر على 'نسخ' لنسخ كل الكود", li2: "حدد جزءًا وانقر على 'نسخ المحدد'", li3: "نفذ مباشرة في التطبيق",
+                        tip: { title: "نصيحة", desc: "يمكنك طلب تعديل الكود مباشرة من الذكاء الاصطناعي" }
+                    },
+                    step4: { title: "أسئلة المتابعة", desc: "إذا كانت الإجابة الأولى غير مرضية:",
+                        li1: "أضف المزيد من التفاصيل", li2: "اطلب تنفيذًا بديلًا", li3: "اسأل عما تعنيه جزء معين", li4: "اطلب تحسين الأداء",
+                        qlabel: "أنت (متابعة)", q2: "هل يمكنك إضافة معالجة الأخطاء؟", a2: "نعم، سأضيف التحقق من المدخلات："
+                    },
+                    step5: { title: "إجراءات تحديد الكود", desc: "حدد الكود الموجود ودع الذكاء الاصطناعي يعالجه:",
+                        li1: "تحديد → شرح هذا الكود", li2: "تحديد → إصلاح الخطأ", li3: "تحديد → إضافة التعليقات", li4: "تحديد → إعادة الهيكلة",
+                        tip: { title: "ملاحظة", desc: "يعمل الذكاء الاصطناعي بناءً على الكود المحدد" }
+                    }
+                },
+                shortcuts: {
+                    title: "اختصارات لوحة المفاتيح", th1: "الإجراء", th2: "Windows / Linux", th3: "macOS",
+                    k1: "فتح OpenClaw", k2: "إرسال", k3: "سطر جديد", k4: "مسح", k5: "نسخ", k6: "إغلاق", k7: "السجل"
+                },
+                scenarios: {
+                    title: "سيناريوهات الاستخدام",
+                    learn: { title: "تعلم البرمجة", desc: "احصل بسرعة على أمثلة الكود والشروحات", example: ""اشرح مبدأ مُزخرفات Python"" },
+                    debug: { title: "تصحيح الأخطاء", desc: "الصق رسائل الخطأ للحصول على الحلول", example: ""ما سبب هذا الخطأ؟"" },
+                    dev: { title: "التطوير السريع", desc: "أنشئ المشاريع بسرعة باستخدام القوالب", example: ""أنشئ قالب Express.js REST API"" },
+                    review: { title: "مراجعة الكود", desc: "دع الذكاء الاصطناعي يتحقق من المشاكل المحتملة", example: ""تحقق من هذه الدالة للمشاكل الأمنية"" },
+                    convert: { title: "تحويل الكود", desc: "حوّل الكود من لغة إلى أخرى", example: ""حوّل هذا الكود Python إلى JavaScript"" },
+                    explain: { title: "الشرح التقني", desc: "فهم المفاهيم التقنية المعقدة", example: ""ما هو hook useEffect في React؟"" }
+                },
+                langName: "العربية",
+                easterEggMessage: "ترميز سعيد مع OpenClaw!",
+                easterEggTitle: "🎉 وجدت البيضة السرية!",
+                easterEggBtn: "رائع!"
+            }
+        };
+
+        let currentLang = 'zh';
+        
+        // 彩蛋函数
+        function showEasterEgg() {
+            const container = document.getElementById('easterEggContainer');
+            container.classList.add('show');
+            showConfetti();
+            
+            // 根据语言更新彩蛋文本
+            const t = translations[currentLang] || translations['zh'];
+            document.getElementById('easterEggText').textContent = t.easterEggMessage || 'OpenClaw 祝你编码愉快！';
+        }
+        
+        function hideEasterEgg() {
+            const container = document.getElementById('easterEggContainer');
+            container.classList.remove('show');
+        }
+        
+        // 点击彩蛋背景也可关闭
+        document.getElementById('easterEggContainer').addEventListener('click', function(e) {
+            if (e.target === this) hideEasterEgg();
+        });
+        
+        // 彩蛋特效：彩色纸屑
+        function showConfetti() {
+            const colors = ['#667eea', '#764ba2', '#f59e0b', '#10b981', '#ef4444', '#ec4899'];
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                    confetti.style.width = (Math.random() * 10 + 5) + 'px';
+                    confetti.style.height = (Math.random() * 10 + 5) + 'px';
+                    confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    document.body.appendChild(confetti);
+                    setTimeout(() => confetti.remove(), 4000);
+                }, i * 30);
+            }
+        }
+        
+        // 代码转换按钮彩蛋
+        let convertClickCount = 0;
+        function triggerConvertEasterEgg(el) {
+            convertClickCount++;
+            el.classList.add('activated');
+            setTimeout(() => el.classList.remove('activated'), 600);
+            
+            // 连点3次触发特殊效果
+            if (convertClickCount >= 3) {
+                convertClickCount = 0;
+                showEasterEgg();
+            }
+        }
+
+        // 获取嵌套对象值
+        function getNestedValue(obj, key) {
+            if (!obj || !key) return null;
+            return key.split('.').reduce((o, k) => (o && o[k] !== undefined) ? o[k] : null, obj);
+        }
+
+        function setLang(lang) {
+            console.log('🌍 Language switch requested:', lang);
+            alert('语言切换到: ' + lang);
+            currentLang = lang;
+            localStorage.setItem('preferredLang', lang);
+
+            // 更新下拉选择器
+            const selector = document.getElementById('langSelector');
+            if (selector) selector.value = lang;
+
+            const t = translations[lang];
+            if (!t) {
+                console.error('❌ Translation object NOT FOUND for:', lang);
+                alert('❌ 翻译对象未找到: ' + lang);
+                return;
+            }
+            console.log('✅ Translation object found');
+
+            // 更新所有带 data-i18n 属性的元素
+            const elements = document.querySelectorAll('[data-i18n]');
+            console.log(`📝 Found ${elements.length} elements with data-i18n attribute`);
+            alert(`找到 ${elements.length} 个翻译元素`);
+
+            let successCount = 0;
+            let failCount = 0;
+
+            elements.forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                const value = getNestedValue(t, key);
+                
+                if (value !== null && value !== undefined) {
+                    el.textContent = value;
+                    successCount++;
+                } else {
+                    console.warn(`⚠️ Key not found: "${key}"`);
+                    failCount++;
+                }
+            });
+
+            console.log(`✅ Translation complete: ${successCount} success, ${failCount} failed`);
+            alert(`翻译完成: ${successCount} 成功, ${failCount} 失败`);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('preferredLang') || 'zh';
+            setLang(savedLang);
+
+            // 返回顶部按钮显示/隐藏
+            window.addEventListener('scroll', () => {
+                const btn = document.querySelector('.back-to-top');
+                if (window.scrollY > 400) {
+                    btn.classList.add('visible');
+                } else {
+                    btn.classList.remove('visible');
+                }
+            });
+
+            // 目录高亮
+            const sections = document.querySelectorAll('.section');
+            const tocLinks = document.querySelectorAll('.toc a');
+
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - 100;
+                    if (window.scrollY >= sectionTop) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                tocLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === '#' + current) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,2844 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI工具导航 - 小白入门指南</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Microsoft YaHei', -apple-system, sans-serif;
+            background: #0a0a0f;
+            color: #e4e4e4;
+            min-height: 100vh;
+            line-height: 1.8;
+        }
+        
+        /* 背景效果 */
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(168, 85, 247, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(236, 72, 153, 0.1) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        .container { max-width: 1400px; margin: 0 auto; padding: 20px; }
+        
+        /* 导航 */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 12px 30px;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        nav .nav-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        nav .logo {
+            font-size: 20px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #6366f1, #a855f7, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        nav .lang-switch {
+            position: absolute;
+            right: 30px;
+        }
+        nav .lang-select {
+            padding: 6px 30px 6px 12px;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(15, 15, 35, 0.8);
+            color: #a5b4fc;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.3s;
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23888' d='M6 8L2 4h8z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+            min-width: 120px;
+        }
+        nav .lang-select:hover {
+            border-color: #6366f1;
+            background-color: rgba(102, 102, 241, 0.2);
+        }
+        nav .lang-select:focus {
+            outline: none;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+        nav a {
+            color: #888;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+        nav a:hover, nav a.active {
+            background: rgba(99, 102, 241, 0.2);
+            color: #a5b4fc;
+        }
+
+        /* 头部 */
+        header {
+            text-align: center;
+            padding: 120px 20px 60px;
+        }
+        .header-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        h1 {
+            font-size: 56px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #6366f1, #a855f7, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+        .subtitle {
+            font-size: 20px;
+            color: #888;
+            margin-bottom: 30px;
+        }
+        .search-box {
+            max-width: 600px;
+            margin: 30px auto;
+            position: relative;
+        }
+        .search-box input {
+            width: 100%;
+            padding: 18px 25px;
+            border-radius: 50px;
+            border: 2px solid rgba(99, 102, 241, 0.3);
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s;
+        }
+        .search-box input:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 30px rgba(99, 102, 241, 0.3);
+        }
+
+        /* 标签筛选 */
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+        .filter-tab {
+            padding: 10px 24px;
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: transparent;
+            color: #888;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+        .filter-tab:hover, .filter-tab.active {
+            background: linear-gradient(135deg, #6366f1, #a855f7);
+            color: white;
+            border-color: transparent;
+        }
+
+        /* 卡片网格 */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            padding: 20px 0;
+        }
+
+        /* AI卡片 */
+        .ai-card {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 20px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            overflow: hidden;
+        }
+        .ai-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent1), var(--accent2));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .ai-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(99, 102, 241, 0.3);
+            box-shadow: 0 20px 60px rgba(99, 102, 241, 0.15);
+        }
+        .ai-card:hover::before { opacity: 1; }
+        
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            background: linear-gradient(135deg, var(--accent1), var(--accent2));
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .ai-card:hover .card-icon {
+            transform: scale(1.1) rotate(-5deg);
+        }
+        .card-title h3 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+        .card-title .badge {
+            font-size: 11px;
+            padding: 3px 10px;
+            border-radius: 10px;
+            background: var(--badge-bg);
+            color: var(--badge-color);
+        }
+        .card-desc {
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 20px;
+            min-height: 50px;
+        }
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        .tag {
+            font-size: 11px;
+            padding: 4px 10px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.08);
+            color: #666;
+        }
+        .card-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        .btn {
+            flex: 1;
+            padding: 12px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            text-decoration: none;
+            text-align: center;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #6366f1, #a855f7);
+            color: white;
+        }
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.5);
+        }
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.08);
+            color: #888;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        /* 分类标题 */
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 50px 0 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .section-title h2 {
+            font-size: 28px;
+            color: white;
+        }
+        .section-title span {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* 安装指南弹窗 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .modal.active { display: flex; }
+        .modal-content {
+            background: #1a1a2e;
+            border-radius: 25px;
+            max-width: 700px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+            padding: 40px;
+            position: relative;
+            animation: modalAppear 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        @keyframes modalAppear {
+            from { opacity: 0; transform: scale(0.9) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.1);
+            color: #888;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .modal-close:hover { background: #e94560; color: white; transform: rotate(90deg); }
+        .modal h2 {
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        /* 视频演示区域 */
+        .video-demo {
+            margin: 20px 0;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+        }
+        
+        /* 系统切换器 */
+        .demo-system-tabs {
+            display: flex;
+            background: rgba(0,0,0,0.3);
+            padding: 10px 15px;
+            gap: 10px;
+            border-bottom: 1px solid rgba(99, 102, 241, 0.2);
+        }
+        .demo-system-btn {
+            padding: 8px 16px;
+            border-radius: 6px;
+            border: none;
+            background: transparent;
+            color: #888;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .demo-system-btn.active {
+            background: linear-gradient(135deg, #6366f1, #a855f7);
+            color: white;
+        }
+        .demo-system-btn:hover:not(.active) {
+            background: rgba(99, 102, 241, 0.2);
+            color: #a5b4fc;
+        }
+        
+        .video-preview {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        /* ========== Windows 11 真实界面模拟 ========== */
+        .demo-screen {
+            position: relative;
+            width: 100%;
+            height: 380px;
+            overflow: hidden;
+            border: 2px solid rgba(99, 102, 241, 0.3);
+            border-radius: 12px;
+            background: #1a1a2e;
+        }
+        .win-demo-container, .mac-demo-container {
+            height: 100%;
+            padding: 10px;
+            display: none;
+        }
+        .win-demo-container.active, .mac-demo-container.active {
+            display: block;
+        }
+        
+        /* Windows 11 桌面 */
+        .win11-desktop {
+            height: 100%;
+            background: linear-gradient(180deg, #0078d4 0%, #005a9e 100%);
+            border-radius: 0;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* Windows 11 壁纸网格效果 */
+        .win11-wallpaper {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 48px;
+            background: 
+                linear-gradient(135deg, rgba(0,120,212,0.3) 0%, transparent 50%),
+                linear-gradient(225deg, rgba(0,180,216,0.2) 0%, transparent 50%),
+                linear-gradient(180deg, #0078d4 0%, #005a9e 100%);
+        }
+        
+        /* Windows 11 任务栏 */
+        .win11-taskbar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 48px;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            padding: 0 10px;
+            gap: 4px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        /* Windows 11 开始按钮 */
+        .win11-start-btn {
+            width: 48px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.15s;
+            font-size: 22px;
+        }
+        .win11-start-btn:hover {
+            background: rgba(255,255,255,0.1);
+        }
+        .win11-start-btn:active {
+            background: rgba(255,255,255,0.2);
+            transform: scale(0.95);
+        }
+        
+        /* Windows 11 搜索框 */
+        .win11-search-box {
+            flex: 1;
+            max-width: 350px;
+            height: 34px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            padding: 0 14px;
+            gap: 10px;
+            cursor: pointer;
+            margin: 0 10px;
+            transition: all 0.2s;
+        }
+        .win11-search-box:hover {
+            background: rgba(255,255,255,0.1);
+        }
+        .win11-search-box span {
+            color: rgba(255,255,255,0.6);
+            font-size: 14px;
+        }
+        
+        /* Windows 11 任务栏图标 */
+        .win11-taskbar-icons {
+            display: flex;
+            gap: 3px;
+            margin-left: auto;
+        }
+        .win11-taskbar-icon {
+            width: 48px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.15s;
+            font-size: 20px;
+            position: relative;
+        }
+        .win11-taskbar-icon:hover {
+            background: rgba(255,255,255,0.1);
+        }
+        .win11-taskbar-icon.active {
+            background: rgba(255,255,255,0.15);
+        }
+        .win11-taskbar-icon.active::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 24px;
+            height: 3px;
+            background: #0078d4;
+            border-radius: 2px;
+        }
+        
+        /* Windows 11 时间 */
+        .win11-time {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            padding: 0 12px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        .win11-time:hover {
+            background: rgba(255,255,255,0.1);
+        }
+        .win11-time-main {
+            font-size: 14px;
+            color: white;
+        }
+        .win11-time-date {
+            font-size: 12px;
+            color: rgba(255,255,255,0.7);
+        }
+        
+        /* Windows 11 文件资源管理器窗口 */
+        .win11-explorer-window {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 85%;
+            max-width: 550px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+            overflow: hidden;
+            animation: windowAppear 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        @keyframes windowAppear {
+            from { opacity: 0; transform: translateX(-50%) scale(0.8); }
+            to { opacity: 1; transform: translateX(-50%) scale(1); }
+        }
+        
+        .win11-explorer-titlebar {
+            height: 38px;
+            background: #f3f3f3;
+            display: flex;
+            align-items: center;
+            padding: 0 10px;
+            gap: 6px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .win11-explorer-dots {
+            display: flex;
+            gap: 8px;
+        }
+        .win11-explorer-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: filter 0.2s;
+        }
+        .win11-explorer-dot:hover {
+            filter: brightness(0.9);
+        }
+        .win11-explorer-dot.red { background: #ff5f57; }
+        .win11-explorer-dot.yellow { background: #febc2e; }
+        .win11-explorer-dot.green { background: #28c840; }
+        
+        .win11-explorer-breadcrumb {
+            flex: 1;
+            height: 28px;
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            margin: 0 10px;
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+            font-size: 14px;
+            color: #333;
+        }
+        
+        .win11-explorer-content {
+            padding: 20px;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .win11-explorer-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .win11-explorer-item:hover {
+            background: rgba(0,120,212,0.1);
+        }
+        .win11-explorer-item:active {
+            background: rgba(0,120,212,0.2);
+            transform: scale(0.95);
+        }
+        .win11-explorer-item-icon {
+            font-size: 56px;
+            margin-bottom: 8px;
+            transition: transform 0.2s;
+        }
+        .win11-explorer-item:hover .win11-explorer-item-icon {
+            transform: scale(1.15);
+        }
+        .win11-explorer-item-name {
+            font-size: 13px;
+            color: #333;
+            text-align: center;
+        }
+        
+        /* ========== macOS 真实界面模拟 ========== */
+        
+        /* macOS 桌面 */
+        .macos-desktop {
+            height: 100%;
+            background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 100%);
+            border-radius: 0;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* macOS 动态壁纸 */
+        .macos-wallpaper {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 70px;
+            background: 
+                radial-gradient(ellipse at 30% 20%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                linear-gradient(135deg, #1e3a5f 0%, #2d5a87 100%);
+        }
+        
+        /* macOS 菜单栏 */
+        .macos-menubar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 32px;
+            background: rgba(45,45,45,0.85);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            padding: 0 14px;
+            gap: 14px;
+            z-index: 10;
+        }
+        .macos-menubar-left {
+            display: flex;
+            gap: 14px;
+        }
+        .macos-menubar-item {
+            font-size: 13px;
+            color: rgba(255,255,255,0.9);
+            cursor: pointer;
+            padding: 2px 6px;
+            border-radius: 4px;
+            transition: all 0.15s;
+        }
+        .macos-menubar-item:hover {
+            background: rgba(255,255,255,0.1);
+        }
+        .macos-menubar-item.apple {
+            font-size: 15px;
+        }
+        .macos-menubar-center {
+            flex: 1;
+            text-align: center;
+            font-size: 13px;
+            color: rgba(255,255,255,0.9);
+        }
+        .macos-menubar-right {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        .macos-menubar-icon {
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .macos-menubar-time {
+            font-size: 13px;
+            color: rgba(255,255,255,0.9);
+        }
+        
+        /* macOS Dock */
+        .macos-dock {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(12px);
+            padding: 6px 12px;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+        .macos-dock-separator {
+            width: 2px;
+            height: 56px;
+            background: rgba(255,255,255,0.25);
+            margin: 0 6px;
+            align-self: center;
+        }
+        .macos-dock-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+        }
+        .macos-dock-icon:hover {
+            transform: scale(1.25) translateY(-10px);
+        }
+        .macos-dock-icon.bounce {
+            animation: dockBounce 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        @keyframes dockBounce {
+            0% { transform: scale(1.25) translateY(-10px); }
+            40% { transform: scale(1.35) translateY(-16px); }
+            70% { transform: scale(1.2) translateY(-8px); }
+            100% { transform: scale(1) translateY(0); }
+        }
+        
+        /* macOS Finder 窗口 */
+        .macos-finder-window {
+            position: absolute;
+            top: 22px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 82%;
+            max-width: 520px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+            overflow: hidden;
+            animation: windowAppear 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        
+        .macos-finder-titlebar {
+            height: 42px;
+            background: #f6f6f6;
+            display: flex;
+            align-items: center;
+            padding: 0 14px;
+            gap: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        .macos-finder-dots {
+            display: flex;
+            gap: 8px;
+        }
+        .macos-finder-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .macos-finder-dot:hover {
+            transform: scale(1.1);
+        }
+        .macos-finder-dot.red { background: #ff5f57; }
+        .macos-finder-dot.yellow { background: #febc2e; }
+        .macos-finder-dot.green { background: #28c840; }
+        
+        .macos-finder-nav {
+            display: flex;
+            gap: 6px;
+        }
+        .macos-finder-nav-btn {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: #888;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.15s;
+        }
+        .macos-finder-nav-btn:hover {
+            background: #e0e0e0;
+            color: #333;
+        }
+        .macos-finder-nav-btn.disabled {
+            color: #ccc;
+            cursor: default;
+        }
+        .macos-finder-nav-btn.disabled:hover {
+            background: transparent;
+        }
+        
+        .macos-finder-title {
+            flex: 1;
+            text-align: center;
+            font-size: 15px;
+            font-weight: 500;
+            color: #333;
+        }
+        
+        .macos-finder-content {
+            padding: 25px;
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .macos-finder-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .macos-finder-item:hover {
+            background: rgba(0,0,0,0.05);
+        }
+        .macos-finder-item:active {
+            background: rgba(0,0,0,0.1);
+            transform: scale(0.95);
+        }
+        .macos-finder-item-icon {
+            font-size: 64px;
+            margin-bottom: 8px;
+            transition: transform 0.2s;
+        }
+        .macos-finder-item:hover .macos-finder-item-icon {
+            transform: scale(1.1);
+        }
+        .macos-finder-item-name {
+            font-size: 14px;
+            color: #333;
+            text-align: center;
+        }
+        
+        /* ========== 真实光标动画 ========== */
+        .real-cursor {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-left: 12px solid transparent;
+            border-right: 12px solid transparent;
+            border-top: 24px solid #fff;
+            filter: drop-shadow(1px 1px 2px rgba(0,0,0,0.5));
+            z-index: 1000;
+            pointer-events: none;
+            transition: left 0.4s ease-out, top 0.4s ease-out;
+        }
+        .real-cursor::after {
+            content: '';
+            position: absolute;
+            top: -18px;
+            left: -5px;
+            width: 10px;
+            height: 10px;
+            background: #333;
+            border-radius: 50%;
+        }
+        
+        /* 点击涟漪效果 */
+        .click-ripple {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            border: 2px solid rgba(99, 102, 241, 0.8);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999;
+            transform: translate(-50%, -50%);
+            animation: rippleEffect 0.5s ease-out forwards;
+        }
+        @keyframes rippleEffect {
+            0% { transform: translate(-50%, -50%) scale(0); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(1.5); opacity: 0; }
+        }
+        
+        /* 点击高亮 */
+        .click-highlight {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background: rgba(99, 102, 241, 0.3);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 998;
+            transform: translate(-50%, -50%);
+            animation: highlightEffect 0.3s ease-out forwards;
+        }
+        @keyframes highlightEffect {
+            0% { transform: translate(-50%, -50%) scale(0); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+        }
+        
+        /* 动画 */
+        @keyframes cursorMove {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        /* 步骤指示器动画 */
+        .step-indicator-active {
+            animation: stepHighlight 1.5s infinite;
+        }
+        @keyframes stepHighlight {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); box-shadow: 0 0 20px rgba(99,102,241,0.5); }
+        }
+        
+        .play-btn {
+            width: 60px;
+            height: 60px;
+            background: rgba(99, 102, 241, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            z-index: 1;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 5px 25px rgba(99, 102, 241, 0.5);
+            border: none;
+            cursor: pointer;
+        }
+        .play-btn:hover {
+            transform: scale(1.1);
+            background: #6366f1;
+            box-shadow: 0 8px 30px rgba(99, 102, 241, 0.6);
+        }
+        .play-btn:active {
+            transform: scale(0.95);
+        }
+        .video-info {
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .video-info span {
+            color: #888;
+            font-size: 13px;
+        }
+        .video-info .demo-label {
+            background: rgba(99, 102, 241, 0.2);
+            color: #a5b4fc;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+        
+        pre {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 20px;
+            border-radius: 15px;
+            overflow-x: auto;
+            margin: 15px 0;
+            border-left: 4px solid #6366f1;
+        }
+        code {
+            font-family: 'Consolas', monospace;
+            color: #a5b4fc;
+        }
+        .copy-btn {
+            background: #6366f1;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+        .copy-btn:hover { background: #818cf8; transform: scale(1.05); }
+
+        /* 统计 */
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+        .stat {
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 48px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #6366f1, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .stat-label { color: #666; }
+
+        footer {
+            text-align: center;
+            padding: 60px 20px;
+            color: #555;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            margin-top: 60px;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 36px; }
+            nav ul { display: none; }
+            .grid { grid-template-columns: 1fr; }
+            .stats { gap: 30px; }
+            .stat-number { font-size: 36px; }
+            .demo-screen { height: 200px; }
+        }
+        
+        /* 动画效果 */
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* ========== 可点击贴纸特效 - 弹幕滑落效果 ========== */
+        .sticker-container {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            z-index: 999;
+        }
+        .sticker {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            position: relative;
+            animation: stickerFloat 3s ease-in-out infinite;
+        }
+        .sticker:nth-child(2) { animation-delay: 0.5s; }
+        .sticker:nth-child(3) { animation-delay: 1s; }
+        @keyframes stickerFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-5px) rotate(3deg); }
+        }
+        .sticker:hover {
+            transform: scale(1.2) rotate(-5deg);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.5);
+        }
+        .sticker:active {
+            transform: scale(0.9);
+        }
+        .sticker-tooltip {
+            position: absolute;
+            right: 60px;
+            background: rgba(0,0,0,0.9);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s;
+        }
+        .sticker:hover .sticker-tooltip {
+            opacity: 1;
+            right: 65px;
+        }
+        
+        /* 弹幕滑落效果 */
+        .barrage-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            overflow: hidden;
+        }
+        .barrage-item {
+            position: absolute;
+            font-size: 40px;
+            white-space: nowrap;
+            animation: barrageSlide 3s ease-in-out forwards;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+            filter: drop-shadow(0 0 10px rgba(255,255,255,0.5));
+        }
+        @keyframes barrageSlide {
+            0% {
+                transform: translateY(-100px) scale(0.5);
+                opacity: 0;
+            }
+            10% {
+                transform: translateY(20px) scale(1.2);
+                opacity: 1;
+            }
+            20% {
+                transform: translateY(50px) scale(1);
+            }
+            80% {
+                transform: translateY(calc(100vh - 150px)) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(calc(100vh + 50px)) scale(0.8);
+                opacity: 0;
+            }
+        }
+        
+        /* 弹幕轨道 */
+        .barrage-item.lane-0 { left: 10%; animation-delay: 0s; }
+        .barrage-item.lane-1 { left: 25%; animation-delay: 0.3s; }
+        .barrage-item.lane-2 { left: 40%; animation-delay: 0.1s; }
+        .barrage-item.lane-3 { left: 55%; animation-delay: 0.5s; }
+        .barrage-item.lane-4 { left: 70%; animation-delay: 0.2s; }
+        .barrage-item.lane-5 { left: 85%; animation-delay: 0.4s; }
+        
+        /* 彩虹文字特效 */
+        .rainbow-text {
+            background: linear-gradient(90deg, #ff6b6b, #ffd93d, #10b981, #667eea, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: rainbowShift 3s linear infinite;
+        }
+        @keyframes rainbowShift {
+            to { background-position: 200% center; }
+        }
+
+        /* ========== 终端指令教导区域 ========== */
+        .terminal-section {
+            margin: 20px 0;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 2px solid rgba(99, 102, 241, 0.4);
+        }
+        .terminal-header {
+            background: linear-gradient(135deg, #6366f1, #a855f7);
+            padding: 12px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .terminal-title {
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .terminal-dots {
+            display: flex;
+            gap: 6px;
+        }
+        .terminal-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        .terminal-dot.red { background: #ff5f57; }
+        .terminal-dot.yellow { background: #febc2e; }
+        .terminal-dot.green { background: #28c840; }
+        .terminal-body {
+            padding: 20px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            min-height: 150px;
+        }
+        .terminal-line {
+            display: flex;
+            margin: 8px 0;
+            animation: lineAppear 0.3s ease-out forwards;
+            opacity: 0;
+        }
+        @keyframes lineAppear {
+            from { opacity: 0; transform: translateX(-10px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .terminal-prompt {
+            color: #10b981;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        .terminal-command {
+            color: #e4e4e4;
+        }
+        .terminal-output {
+            color: #888;
+            padding-left: 20px;
+            font-size: 13px;
+        }
+        .terminal-success {
+            color: #10b981;
+            padding-left: 20px;
+        }
+        .terminal-cursor {
+            display: inline-block;
+            width: 10px;
+            height: 18px;
+            background: #6366f1;
+            animation: blink 0.8s infinite;
+            vertical-align: middle;
+            margin-left: 2px;
+        }
+
+        /* 命令卡片 */
+        .command-card {
+            background: rgba(0,0,0,0.4);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 10px;
+            padding: 15px 20px;
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .command-card:hover {
+            background: rgba(99, 102, 241, 0.2);
+            border-color: #6366f1;
+            transform: translateX(5px);
+        }
+        .command-icon {
+            font-size: 24px;
+        }
+        .command-info {
+            flex: 1;
+        }
+        .command-title {
+            color: white;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+        .command-desc {
+            color: #888;
+            font-size: 12px;
+        }
+        .command-code {
+            background: rgba(99, 102, 241, 0.3);
+            color: #a5b4fc;
+            padding: 5px 12px;
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: 12px;
+        }
+        .command-copy {
+            background: transparent;
+            border: none;
+            color: #6366f1;
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 5px;
+            transition: all 0.2s;
+        }
+        .command-copy:hover {
+            background: rgba(99, 102, 241, 0.3);
+        }
+
+        /* AI工具安装成功特效 */
+        .install-success-card {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(16, 185, 129, 0.1));
+            border: 2px solid #10b981;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            margin: 20px 0;
+            animation: successPulse 2s ease-in-out infinite;
+        }
+        @keyframes successPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+            50% { box-shadow: 0 0 20px 10px rgba(16, 185, 129, 0); }
+        }
+        .install-success-icon {
+            font-size: 80px;
+            margin-bottom: 15px;
+            animation: iconBounce 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        @keyframes iconBounce {
+            0% { transform: scale(0) rotate(-180deg); }
+            60% { transform: scale(1.2) rotate(10deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+        .install-success-text {
+            color: #10b981;
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .install-success-sub {
+            color: #888;
+            font-size: 14px;
+        }
+
+        /* 指令执行动画 */
+        .exec-animation {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            background: rgba(16,185,129,0.1);
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+        .exec-spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(16,185,129,0.3);
+            border-top-color: #10b981;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .exec-text {
+            color: #10b981;
+            font-size: 14px;
+        }
+
+        /* 工具卡片动画 */
+        .ai-card {
+            animation: cardAppear 0.5s ease-out forwards;
+            opacity: 0;
+        }
+        @keyframes cardAppear {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient"></div>
+    
+    <!-- 弹幕容器 -->
+    <div class="barrage-container" id="barrageContainer"></div>
+    
+    <!-- 可点击贴纸 -->
+    <div class="sticker-container">
+        <div class="sticker" style="background: linear-gradient(135deg, #6366f1, #a855f7);" onclick="triggerEffect('stars')">
+            ⭐
+            <span class="sticker-tooltip">星星弹幕</span>
+        </div>
+        <div class="sticker" style="background: linear-gradient(135deg, #ff6b6b, #ff6b9d);" onclick="triggerEffect('hearts')">
+            💕
+            <span class="sticker-tooltip">爱心弹幕</span>
+        </div>
+        <div class="sticker" style="background: linear-gradient(135deg, #10b981, #059669);" onclick="triggerEffect('confetti')">
+            🎉
+            <span class="sticker-tooltip">彩带弹幕</span>
+        </div>
+    </div>
+    
+    <nav>
+        <div class="nav-content">
+            <div class="logo">🤖 AI导航</div>
+            <ul>
+                <li><a href="#all" class="active" data-i18n="nav.all">全部</a></li>
+                <li><a href="#chatbot" data-i18n="nav.chatbot">聊天AI</a></li>
+                <li><a href="#code" data-i18n="nav.code">编程AI</a></li>
+                <li><a href="#image" data-i18n="nav.image">图片AI</a></li>
+                <li><a href="#video" data-i18n="nav.video">视频AI</a></li>
+                <li><a href="#office" data-i18n="nav.office">办公AI</a></li>
+                <li><a href="#assistant" data-i18n="nav.assistant">助手</a></li>
+            </ul>
+            <div class="lang-switch">
+                <select id="langSelector" class="lang-select" onchange="setLang(this.value)">
+                    <option value="zh">简体中文</option>
+                    <option value="en">English</option>
+                    <option value="zh-TW">繁體中文</option>
+                    <option value="ja">日本語</option>
+                    <option value="ko">한국어</option>
+                    <option value="de">Deutsch</option>
+                    <option value="fr">Français</option>
+                    <option value="es">Español</option>
+                    <option value="ru">Русский</option>
+                    <option value="ar">العربية</option>
+                </select>
+            </div>
+        </div>
+    </nav>
+
+    <header>
+        <div class="header-icon">🚀</div>
+        <h1 data-i18n="title">AI工具导航站</h1>
+        <p class="subtitle" data-i18n="subtitle">收录最全的AI工具，一键安装，小白也能轻松上手</p>
+        <div class="search-box">
+            <input type="text" placeholder="🔍 搜索AI工具..." id="searchInput" oninput="filterCards()" data-i18n="search">
+        </div>
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-number" id="totalCount">0</div>
+                <div class="stat-label" data-i18n="stat.tools">款AI工具</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">6</div>
+                <div class="stat-label" data-i18n="stat.categories">大分类</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number" data-i18n="stat.free">免费</div>
+                <div class="stat-label" data-i18n="stat.available">大部分可用</div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="filter-tabs">
+            <button class="filter-tab active" onclick="setCategory('all')" data-i18n="tab.all">全部</button>
+            <button class="filter-tab" onclick="setCategory('chatbot')" data-i18n="tab.chatbot">聊天AI</button>
+            <button class="filter-tab" onclick="setCategory('code')" data-i18n="tab.code">编程AI</button>
+            <button class="filter-tab" onclick="setCategory('image')" data-i18n="tab.image">图片AI</button>
+            <button class="filter-tab" onclick="setCategory('video')" data-i18n="tab.video">视频AI</button>
+            <button class="filter-tab" onclick="setCategory('office')" data-i18n="tab.office">办公AI</button>
+            <button class="filter-tab" onclick="setCategory('assistant')" data-i18n="tab.assistant">助手</button>
+        </div>
+
+        <div id="cardsContainer"></div>
+
+        <!-- 终端命令教导区域 -->
+        <div class="terminal-section" style="margin-top: 50px;">
+            <div class="terminal-header">
+                <div class="terminal-title">💻 常用AI工具安装命令</div>
+                <div class="terminal-dots">
+                    <span class="terminal-dot red"></span>
+                    <span class="terminal-dot yellow"></span>
+                    <span class="terminal-dot green"></span>
+                </div>
+            </div>
+            <div class="terminal-body" id="aiTerminal">
+                <div class="terminal-line" style="animation-delay: 0s;">
+                    <span class="terminal-prompt">$</span>
+                    <span class="terminal-command"># 安装各种AI工具的命令行方式</span>
+                </div>
+                <div class="terminal-line" style="animation-delay: 0.5s;">
+                    <span class="terminal-prompt">></span>
+                    <span class="terminal-command"># Claude Desktop (macOS/Linux)</span>
+                </div>
+                <div class="terminal-line exec-animation" style="animation-delay: 1s;">
+                    <div class="exec-spinner"></div>
+                    <span class="exec-text">正在下载 Claude...</span>
+                </div>
+                <div class="terminal-line" style="animation-delay: 2s;">
+                    <span class="terminal-success">✓</span>
+                    <span class="terminal-output">brew install anthropic/claude/claude</span>
+                </div>
+                <div class="terminal-line" style="animation-delay: 2.5s;">
+                    <span class="terminal-success">✓</span>
+                    <span class="terminal-output">claude --version 1.0.0</span>
+                </div>
+                <div class="terminal-line" style="animation-delay: 3s;">
+                    <span class="terminal-cursor"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 常用命令卡片 -->
+        <div style="margin: 30px 0;">
+            <h3 style="color: white; margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+                <span>📦</span> 常用安装命令速查
+            </h3>
+            <div class="command-card" onclick="copyCommand('npm install -g cursor')">
+                <span class="command-icon">🎯</span>
+                <div class="command-info">
+                    <div class="command-title">Cursor 编辑器</div>
+                    <div class="command-desc">AI编程编辑器</div>
+                </div>
+                <span class="command-code">npm install</span>
+                <button class="command-copy">📋</button>
+            </div>
+            <div class="command-card" onclick="copyCommand('brew install --cask visual-studio-code')">
+                <span class="command-icon">💻</span>
+                <div class="command-info">
+                    <div class="command-title">VS Code + Copilot</div>
+                    <div class="command-desc">微软代码编辑器</div>
+                </div>
+                <span class="command-code">brew cask</span>
+                <button class="command-copy">📋</button>
+            </div>
+            <div class="command-card" onclick="copyCommand('pip install stable-diffusion-webui')">
+                <span class="command-icon">🌈</span>
+                <div class="command-info">
+                    <div class="command-title">Stable Diffusion WebUI</div>
+                    <div class="command-desc">AI绘图本地部署</div>
+                </div>
+                <span class="command-code">pip install</span>
+                <button class="command-copy">📋</button>
+            </div>
+            <div class="command-card" onclick="copyCommand('curl -fsSL https://ollama.com/install.sh | sh')">
+                <span class="command-icon">🦙</span>
+                <div class="command-info">
+                    <div class="command-title">Ollama 本地大模型</div>
+                    <div class="command-desc">本地运行AI大模型</div>
+                </div>
+                <span class="command-code">curl | sh</span>
+                <button class="command-copy">📋</button>
+            </div>
+        </div>
+
+        <!-- AI工具安装成功演示 -->
+        <div class="install-success-card" id="installSuccessDemo" style="display: none;">
+            <div class="install-success-icon">🎉</div>
+            <div class="install-success-text">安装成功!</div>
+            <div class="install-success-sub">工具已准备就绪，可以开始使用</div>
+        </div>
+
+        <button class="copy-btn" onclick="showInstallSuccess()" style="margin: 20px 0;">
+            🎬 演示安装成功效果
+        </button>
+    </div>
+
+    <!-- 安装指南弹窗 -->
+    <div class="modal" id="installModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <h2 id="modalTitle">安装指南</h2>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p>💡 提示：部分工具需要API Key，请在官网注册获取</p>
+        <p style="margin-top: 10px;">Made with ❤️ | 持续更新中...</p>
+        <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1);">
+            <p style="color: #a5b4fc; margin-bottom: 15px;">📚 相关链接</p>
+            <a href="OpenClaw攻略.html" style="color: #6366f1; text-decoration: none; margin: 0 10px; padding: 8px 16px; background: rgba(99,102,241,0.1); border-radius: 20px; display: inline-block;">📖 OpenClaw攻略</a>
+            <a href="OpenClaw安装教程.html" style="color: #a855f7; text-decoration: none; margin: 0 10px; padding: 8px 16px; background: rgba(168,85,247,0.1); border-radius: 20px; display: inline-block;">🚀 OpenClaw安装教程</a>
+        </div>
+    </footer>
+
+    <script>
+        // 多语言支持
+        const translations = {
+            zh: {
+                title: "AI工具导航",
+                subtitle: "发现最新最火的AI工具",
+                search: "搜索AI工具...",
+                all: "全部",
+                chatbot: "对话AI",
+                code: "编程助手",
+                image: "图像生成",
+                video: "视频创作",
+                audio: "音频处理",
+                office: "办公效率",
+                installGuide: "安装指南",
+                official: "官网",
+                install: "安装",
+                langName: "简体中文",
+                categories: {
+                    chatbot: "对话AI",
+                    code: "编程助手",
+                    image: "图像生成",
+                    video: "视频创作",
+                    audio: "音频处理",
+                    office: "办公效率"
+                }
+            },
+            en: {
+                title: "AI Tools Navigator",
+                subtitle: "Discover the latest and hottest AI tools",
+                search: "Search AI tools...",
+                all: "All",
+                chatbot: "Chat AI",
+                code: "Code Assistant",
+                image: "Image Generation",
+                video: "Video Creation",
+                audio: "Audio Processing",
+                office: "Office Productivity",
+                installGuide: "Install Guide",
+                official: "Official",
+                install: "Install",
+                langName: "English",
+                categories: {
+                    chatbot: "Chat AI",
+                    code: "Code Assistant",
+                    image: "Image Generation",
+                    video: "Video Creation",
+                    audio: "Audio Processing",
+                    office: "Office"
+                }
+            },
+            ja: {
+                title: "AIツールナビゲーター",
+                subtitle: "最新かつ最もホットなAIツールを発見",
+                search: "AIツールを検索...",
+                all: "すべて",
+                chatbot: "チャットAI",
+                code: "コードアシスタント",
+                image: "画像生成",
+                video: "動画作成",
+                audio: "音声処理",
+                office: "オフィス",
+                installGuide: "インストールガイド",
+                official: "公式サイト",
+                install: "インストール",
+                langName: "日本語",
+                categories: {
+                    chatbot: "チャットAI",
+                    code: "コードアシスタント",
+                    image: "画像生成",
+                    video: "動画作成",
+                    audio: "音声処理",
+                    office: "オフィス"
+                }
+            },
+            ko: {
+                title: "AI 도구 네비게이터",
+                subtitle: "최신이자 hottest AI 도구 발견",
+                search: "AI 도구 검색...",
+                all: "전체",
+                chatbot: "챗 AI",
+                code: "코드 어시스턴트",
+                image: "이미지 생성",
+                video: "동영상 제작",
+                audio: "오디오 처리",
+                office: "오피스",
+                installGuide: "설치 가이드",
+                official: "공식 사이트",
+                install: "설치",
+                langName: "한국어",
+                categories: {
+                    chatbot: "챗 AI",
+                    code: "코드 어시스턴트",
+                    image: "이미지 생성",
+                    video: "동영상 제작",
+                    audio: "오디오 처리",
+                    office: "오피스"
+                }
+            },
+            "zh-TW": {
+                title: "AI工具導航",
+                subtitle: "發現最新最火的AI工具",
+                search: "搜索AI工具...",
+                all: "全部",
+                chatbot: "對話AI",
+                code: "編程助手",
+                image: "圖像生成",
+                video: "視頻創作",
+                audio: "音頻處理",
+                office: "辦公效率",
+                installGuide: "安裝指南",
+                official: "官網",
+                install: "安裝",
+                langName: "繁體中文",
+                categories: {
+                    chatbot: "對話AI",
+                    code: "編程助手",
+                    image: "圖像生成",
+                    video: "視頻創作",
+                    audio: "音頻處理",
+                    office: "辦公效率"
+                }
+            },
+            de: {
+                title: "AI-Tools Navigator",
+                subtitle: "Entdecken Sie die neuesten und heißesten AI-Tools",
+                search: "AI-Tools suchen...",
+                all: "Alle",
+                chatbot: "Chat AI",
+                code: "Code-Assistent",
+                image: "Bildgenerierung",
+                video: "Videogestaltung",
+                audio: "Audioverarbeitung",
+                office: "Büro",
+                installGuide: "Installationsanleitung",
+                official: "Offizielle Seite",
+                install: "Installieren",
+                langName: "Deutsch",
+                categories: {
+                    chatbot: "Chat AI",
+                    code: "Code-Assistent",
+                    image: "Bildgenerierung",
+                    video: "Videogestaltung",
+                    audio: "Audioverarbeitung",
+                    office: "Büro"
+                }
+            },
+            fr: {
+                title: "Navigateur d'outils IA",
+                subtitle: "Découvrez les outils IA les plus récents et populaires",
+                search: "Rechercher des outils IA...",
+                all: "Tous",
+                chatbot: "IA de chat",
+                code: "Assistant de code",
+                image: "Génération d'images",
+                video: "Création vidéo",
+                audio: "Traitement audio",
+                office: "Bureau",
+                installGuide: "Guide d'installation",
+                official: "Site officiel",
+                install: "Installer",
+                langName: "Français",
+                categories: {
+                    chatbot: "IA de chat",
+                    code: "Assistant de code",
+                    image: "Génération d'images",
+                    video: "Création vidéo",
+                    audio: "Traitement audio",
+                    office: "Bureau"
+                }
+            },
+            es: {
+                title: "Navegador de herramientas IA",
+                subtitle: "Descubre las herramientas IA más recientes y populares",
+                search: "Buscar herramientas IA...",
+                all: "Todos",
+                chatbot: "IA de chat",
+                code: "Asistente de código",
+                image: "Generación de imágenes",
+                video: "Creación de video",
+                audio: "Procesamiento de audio",
+                office: "Oficina",
+                installGuide: "Guía de instalación",
+                official: "Sitio oficial",
+                install: "Instalar",
+                langName: "Español",
+                categories: {
+                    chatbot: "IA de chat",
+                    code: "Asistente de código",
+                    image: "Generación de imágenes",
+                    video: "Creación de video",
+                    audio: "Procesamiento de audio",
+                    office: "Oficina"
+                }
+            },
+            ru: {
+                title: "Навигатор ИИ-инструментов",
+                subtitle: "Откройте новейшие и самые популярные ИИ-инструменты",
+                search: "Поиск ИИ-инструментов...",
+                all: "Все",
+                chatbot: "Чат ИИ",
+                code: "Помощник по коду",
+                image: "Генерация изображений",
+                video: "Создание видео",
+                audio: "Обработка аудио",
+                office: "Офис",
+                installGuide: "Руководство по установке",
+                official: "Официальный сайт",
+                install: "Установить",
+                langName: "Русский",
+                categories: {
+                    chatbot: "Чат ИИ",
+                    code: "Помощник по коду",
+                    image: "Генерация изображений",
+                    video: "Создание видео",
+                    audio: "Обработка аудио",
+                    office: "Офис"
+                }
+            },
+            ar: {
+                title: "متصفح أدوات الذكاء الاصطناعي",
+                subtitle: "اكتشف أحدث وأشهر أدوات الذكاء الاصطناعي",
+                search: "البحث عن أدوات الذكاء الاصطناعي...",
+                all: "الكل",
+                chatbot: "دردشة الذكاء الاصطناعي",
+                code: "مساعد البرمجة",
+                image: "توليد الصور",
+                video: "إنشاء الفيديو",
+                audio: "معالجة الصوت",
+                office: "المكتب",
+                installGuide: "دليل التثبيت",
+                official: "الموقع الرسمي",
+                install: "تثبيت",
+                langName: "العربية",
+                categories: {
+                    chatbot: "دردشة الذكاء الاصطناعي",
+                    code: "مساعد البرمجة",
+                    image: "توليد الصور",
+                    video: "إنشاء الفيديو",
+                    audio: "معالجة الصوت",
+                    office: "المكتب"
+                }
+            }
+        };
+
+        let currentLang = 'zh';
+
+        // 获取嵌套对象值
+        function getNestedValue(obj, key) {
+            if (!obj || !key) return null;
+            return key.split('.').reduce((o, k) => (o && o[k] !== undefined) ? o[k] : null, obj);
+        }
+
+        function setLang(lang) {
+            console.log('🌍 Language switch requested:', lang);
+            alert('语言切换到: ' + lang);
+            currentLang = lang;
+            localStorage.setItem('preferredLang', lang);
+            
+            // 更新下拉选择器
+            const selector = document.getElementById('langSelector');
+            if (selector) selector.value = lang;
+            
+            const t = translations[lang];
+            if (!t) {
+                console.error('❌ Translation object NOT FOUND for:', lang);
+                alert('❌ 翻译对象未找到: ' + lang);
+                return;
+            }
+            console.log('✅ Translation object found');
+
+            // 更新所有带 data-i18n 属性的元素
+            const elements = document.querySelectorAll('[data-i18n]');
+            console.log(`📝 Found ${elements.length} elements with data-i18n attribute`);
+            alert(`找到 ${elements.length} 个翻译元素`);
+
+            let successCount = 0;
+            let failCount = 0;
+
+            // 更新页面文本
+            elements.forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                const value = getNestedValue(t, key);
+                
+                if (value !== null && value !== undefined) {
+                    if (el.tagName === 'CODE') {
+                        el.innerHTML = value.replace(/\n/g, '<br>');
+                    } else {
+                        el.textContent = value;
+                    }
+                    successCount++;
+                } else {
+                    console.warn(`⚠️ Key not found: "${key}"`);
+                    failCount++;
+                }
+            });
+
+            console.log(`✅ Translation complete: ${successCount} success, ${failCount} failed`);
+            alert(`翻译完成: ${successCount} 成功, ${failCount} 失败`);
+
+            document.querySelectorAll('[data-i18n-static]').forEach(el => {
+                const key = el.getAttribute('data-i18n-static');
+                const value = getNestedValue(t, key);
+                if (value) el.textContent = value;
+            });
+            
+            // 更新标题和副标题
+            document.querySelectorAll('h1[data-i18n], h2[data-i18n], .subtitle[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (t[key]) el.textContent = t[key];
+            });
+            
+            // 更新搜索框placeholder
+            const searchInput = document.getElementById('searchInput');
+            if (searchInput && t.search) {
+                searchInput.placeholder = t.search;
+            }
+            
+            // 更新筛选标签
+            document.querySelectorAll('.filter-tab').forEach(tab => {
+                const cat = tab.getAttribute('onclick')?.match(/'([^']+)'/)?.[1];
+                if (cat && cat !== 'all' && t.categories && t.categories[cat]) {
+                    tab.textContent = t.categories[cat];
+                }
+            });
+            
+            // 重新渲染卡片
+            renderCards();
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('preferredLang') || 'zh';
+            setLang(savedLang);
+        });
+
+        const aiTools = [
+            // 聊天AI
+            {
+                id: 1,
+                name: "ChatGPT",
+                icon: "💬",
+                category: "chatbot",
+                badge: "最热门",
+                desc: "OpenAI开发的对话AI，能回答问题、写文章、写代码，是目前最火的AI聊天工具。",
+                tags: ["对话", "写作", "代码", "免费额度"],
+                accent1: "#10a37f",
+                accent2: "#1db954",
+                badgeBg: "rgba(16, 163, 127, 0.2)",
+                badgeColor: "#10a37f",
+                website: "https://chat.openai.com",
+                install: {
+                    windows: "直接访问官网使用，支持网页版和客户端下载",
+                    mac: "Mac App Store 下载 ChatGPT",
+                    mobile: "应用商店搜索 ChatGPT 下载"
+                }
+            },
+            {
+                id: 2,
+                name: "Claude",
+                icon: "🤖",
+                category: "chatbot",
+                badge: "长文本",
+                desc: "Anthropic公司开发的AI助手，擅长处理长文本，编程和写作能力出色。",
+                tags: ["对话", "长文本", "编程"],
+                accent1: "#cc785c",
+                accent2: "#ffd280",
+                badgeBg: "rgba(204, 120, 92, 0.2)",
+                badgeColor: "#cc785c",
+                website: "https://claude.ai",
+                install: {
+                    windows: "访问 claude.ai 下载桌面客户端",
+                    mac: "Mac App Store 下载 Claude",
+                    mobile: "应用商店搜索 Claude 下载"
+                }
+            },
+            {
+                id: 3,
+                name: "Gemini",
+                icon: "✨",
+                category: "chatbot",
+                badge: "Google",
+                desc: "Google推出的AI助手，整合了Google搜索能力，可以实时获取网络信息。",
+                tags: ["对话", "搜索", "多模态"],
+                accent1: "#4285f4",
+                accent2: "#34a853",
+                badgeBg: "rgba(66, 133, 244, 0.2)",
+                badgeColor: "#4285f4",
+                website: "https://gemini.google.com",
+                install: {
+                    windows: "访问 gemini.google.com 使用",
+                    mobile: "Google App 中使用 Gemini 功能"
+                }
+            },
+            {
+                id: 4,
+                name: "DeepSeek",
+                icon: "🔮",
+                category: "chatbot",
+                badge: "国产最强",
+                desc: "中国深度求索公司开发的AI大模型，编程能力强，性价比高。",
+                tags: ["对话", "编程", "免费"],
+                accent1: "#6366f1",
+                accent2: "#a855f7",
+                badgeBg: "rgba(99, 102, 241, 0.2)",
+                badgeColor: "#6366f1",
+                website: "https://chat.deepseek.com",
+                install: {
+                    windows: "访问 chat.deepseek.com 使用",
+                    mobile: "应用商店搜索 DeepSeek 下载"
+                }
+            },
+            {
+                id: 5,
+                name: "Kimi",
+                icon: "🌙",
+                category: "chatbot",
+                badge: "国产",
+                desc: "月之暗面公司开发的AI助手，支持超长上下文，擅长处理长文档。",
+                tags: ["对话", "长文本", "文档"],
+                accent1: "#6366f1",
+                accent2: "#ec4899",
+                badgeBg: "rgba(99, 102, 241, 0.2)",
+                badgeColor: "#6366f1",
+                website: "https://kimi.moonshot.cn",
+                install: {
+                    windows: "访问 kimi.moonshot.cn 使用",
+                    mobile: "应用商店搜索 Kimi 下载"
+                }
+            },
+            {
+                id: 6,
+                name: "文心一言",
+                icon: "📝",
+                category: "chatbot",
+                badge: "百度",
+                desc: "百度推出的国产大语言模型，中文理解能力强，支持多种创意场景。",
+                tags: ["对话", "中文", "创意"],
+                accent1: "#00c7fc",
+                accent2: "#a855f7",
+                badgeBg: "rgba(0, 199, 252, 0.2)",
+                badgeColor: "#00c7fc",
+                website: "https://yiyan.baidu.com",
+                install: {
+                    windows: "访问 yiyan.baidu.com 使用",
+                    mobile: "应用商店搜索 文心一言 下载"
+                }
+            },
+            {
+                id: 7,
+                name: "通义千问",
+                icon: "🎯",
+                category: "chatbot",
+                badge: "阿里",
+                desc: "阿里云推出的AI大模型，支持多轮对话和代码生成。",
+                tags: ["对话", "编程", "免费"],
+                accent1: "#ff6a00",
+                accent2: "#ffcc00",
+                badgeBg: "rgba(255, 106, 0, 0.2)",
+                badgeColor: "#ff6a00",
+                website: "https://tongyi.aliyun.com",
+                install: {
+                    windows: "访问 tongyi.aliyun.com 使用",
+                    mobile: "应用商店搜索 通义千问 下载"
+                }
+            },
+
+            // 编程AI
+            {
+                id: 8,
+                name: "Copilot",
+                icon: "💻",
+                category: "code",
+                badge: "微软",
+                desc: "微软和GitHub推出的AI编程助手，深度集成VS Code，写代码神器。",
+                tags: ["编程", "代码补全", "IDE插件"],
+                accent1: "#0078d4",
+                accent2: "#50aae8",
+                badgeBg: "rgba(0, 120, 212, 0.2)",
+                badgeColor: "#0078d4",
+                website: "https://github.com/features/copilot",
+                install: {
+                    windows: "VS Code 中安装 Copilot 插件",
+                    vscode: "Ctrl+Shift+X 搜索 GitHub Copilot 安装"
+                }
+            },
+            {
+                id: 9,
+                name: "Cursor",
+                icon: "🎯",
+                category: "code",
+                badge: "强烈推荐",
+                desc: "专为AI编程打造的编辑器，基于VS Code内核，支持多文件编辑和代码生成。",
+                tags: ["编程", "编辑器", "AI原生"],
+                accent1: "#7c3aed",
+                accent2: "#a855f7",
+                badgeBg: "rgba(124, 58, 237, 0.2)",
+                badgeColor: "#7c3aed",
+                website: "https://cursor.sh",
+                install: {
+                    windows: "访问 cursor.sh 下载安装包并安装"
+                }
+            },
+            {
+                id: 10,
+                name: "CodeBuddy",
+                icon: "🦞",
+                category: "code",
+                badge: "编程助手",
+                desc: "腾讯推出的AI编程助手，支持代码生成、补全、解释和调试。",
+                tags: ["编程", "代码补全", "中文"],
+                accent1: "#00c7fc",
+                accent2: "#00c7fc",
+                badgeBg: "rgba(0, 199, 252, 0.2)",
+                badgeColor: "#00c7fc",
+                website: "https://codebuddy.cn",
+                install: {
+                    windows: "访问官网下载 IDE 插件"
+                }
+            },
+            {
+                id: 11,
+                name: "通义灵码",
+                icon: "🔧",
+                category: "code",
+                badge: "免费",
+                desc: "阿里云推出的免费AI编程工具，支持代码补全、续写、解释等功能。",
+                tags: ["编程", "免费", "JetBrains"],
+                accent1: "#ff6a00",
+                accent2: "#ff6a00",
+                badgeBg: "rgba(255, 106, 0, 0.2)",
+                badgeColor: "#ff6a00",
+                website: "https://tongyi.aliyun.com/lingma",
+                install: {
+                    windows: "JetBrains 插件市场搜索 通义灵码"
+                }
+            },
+
+            // 图片AI
+            {
+                id: 12,
+                name: "Midjourney",
+                icon: "🎨",
+                category: "image",
+                badge: "最强绘图",
+                desc: "目前最强AI绘图工具之一，生成图片质量极高，艺术感强。",
+                tags: ["绘图", "艺术", "Discord"],
+                accent1: "#5865f2",
+                accent2: "#99aab5",
+                badgeBg: "rgba(88, 101, 242, 0.2)",
+                badgeColor: "#5865f2",
+                website: "https://midjourney.com",
+                install: {
+                    discord: "加入 Midjourney Discord 服务器，使用 /imagine 命令生成图片"
+                }
+            },
+            {
+                id: 13,
+                name: "Stable Diffusion",
+                icon: "🌈",
+                category: "image",
+                badge: "开源免费",
+                desc: "开源免费的AI绘图模型，可以本地部署，完全免费使用。",
+                tags: ["绘图", "开源", "本地"],
+                accent1: "#9b59b6",
+                accent2: "#3498db",
+                badgeBg: "rgba(155, 89, 182, 0.2)",
+                badgeColor: "#9b59b6",
+                website: "https://stability.ai",
+                install: {
+                    windows: "下载 Stable Diffusion WebUI (AUTOMATIC1111) 本地部署",
+                    note: "需要显卡支持，推荐NVIDIA 6GB显存以上"
+                }
+            },
+            {
+                id: 14,
+                name: "DALL-E",
+                icon: "🖼️",
+                category: "image",
+                badge: "OpenAI",
+                desc: "OpenAI开发的AI绘图工具，集成在ChatGPT中使用。",
+                tags: ["绘图", "OpenAI"],
+                accent1: "#10a37f",
+                accent2: "#1db954",
+                badgeBg: "rgba(16, 163, 127, 0.2)",
+                badgeColor: "#10a37f",
+                website: "https://chat.openai.com",
+                install: {
+                    chatgpt: "ChatGPT Plus 用户可直接在 ChatGPT 中使用 DALL-E"
+                }
+            },
+            {
+                id: 15,
+                name: "Stable Diffusion XL",
+                icon: "⚡",
+                category: "image",
+                badge: "本地部署",
+                desc: "Stability AI最新一代开源绘图模型，图片质量大幅提升。",
+                tags: ["绘图", "开源", "高质量"],
+                accent1: "#e74c3c",
+                accent2: "#9b59b6",
+                badgeBg: "rgba(231, 76, 60, 0.2)",
+                badgeColor: "#e74c3c",
+                website: "https://clipdrop.co",
+                install: {
+                    windows: "ComfyUI 或 Stable Diffusion WebUI"
+                }
+            },
+
+            // 视频AI
+            {
+                id: 16,
+                name: "Sora",
+                icon: "🎬",
+                category: "video",
+                badge: "OpenAI",
+                desc: "OpenAI开发的AI视频生成工具，可以根据文字描述生成高质量视频。",
+                tags: ["视频生成", "AI"],
+                accent1: "#10a37f",
+                accent2: "#10a37f",
+                badgeBg: "rgba(16, 163, 127, 0.2)",
+                badgeColor: "#10a37f",
+                website: "https://openai.com/sora",
+                install: {
+                    note: "目前仅向部分用户开放，需要等待排队"
+                }
+            },
+            {
+                id: 17,
+                name: "Runway",
+                icon: "🎥",
+                category: "video",
+                badge: "视频编辑",
+                desc: "AI驱动的视频编辑和生成平台，支持文字转视频、图片转视频等。",
+                tags: ["视频编辑", "AI生成"],
+                accent1: "#00d4aa",
+                accent2: "#00a8ff",
+                badgeBg: "rgba(0, 212, 170, 0.2)",
+                badgeColor: "#00d4aa",
+                website: "https://runwayml.com",
+                install: {
+                    web: "直接访问 runwayml.com 网页版使用"
+                }
+            },
+            {
+                id: 18,
+                name: "Pika",
+                icon: "📽️",
+                category: "video",
+                badge: "免费可用",
+                desc: "新兴的AI视频生成工具，操作简单，有免费额度。",
+                tags: ["视频生成", "免费"],
+                accent1: "#ff6b6b",
+                accent2: "#ffd93d",
+                badgeBg: "rgba(255, 107, 107, 0.2)",
+                badgeColor: "#ff6b6b",
+                website: "https://pika.art",
+                install: {
+                    web: "访问 pika.art 注册即可使用"
+                }
+            },
+
+            // 办公AI
+            {
+                id: 19,
+                name: "WPS AI",
+                icon: "📄",
+                category: "office",
+                badge: "办公",
+                desc: "WPS办公软件的AI助手，支持文档写作、润色、总结等功能。",
+                tags: ["文档", "办公", "中文"],
+                accent1: "#ff6b6b",
+                accent2: "#ff6b6b",
+                badgeBg: "rgba(255, 107, 107, 0.2)",
+                badgeColor: "#ff6b6b",
+                website: "https://ai.wps.cn",
+                install: {
+                    windows: "更新WPS到最新版本，开启AI功能"
+                }
+            },
+            {
+                id: 20,
+                name: "Notion AI",
+                icon: "📓",
+                category: "office",
+                badge: "笔记",
+                desc: "Notion笔记的AI助手，可以帮你写文章、总结、翻译等。",
+                tags: ["笔记", "写作", "总结"],
+                accent1: "#1a1a1a",
+                accent2: "#888888",
+                badgeBg: "rgba(26, 26, 26, 0.5)",
+                badgeColor: "#888888",
+                website: "https://notion.so/ai",
+                install: {
+                    web: "Notion 账户中开启 Notion AI 功能"
+                }
+            },
+            {
+                id: 21,
+                name: "Gamma",
+                icon: "📊",
+                category: "office",
+                badge: "PPT",
+                desc: "AI驱动的PPT制作工具，输入文字自动生成精美演示文稿。",
+                tags: ["PPT", "演示", "设计"],
+                accent1: "#7c3aed",
+                accent2: "#ec4899",
+                badgeBg: "rgba(124, 58, 237, 0.2)",
+                badgeColor: "#7c3aed",
+                website: "https://gamma.app",
+                install: {
+                    web: "访问 gamma.app 注册使用"
+                }
+            },
+            {
+                id: 22,
+                name: "Canva AI",
+                icon: "🎨",
+                category: "office",
+                badge: "设计",
+                desc: "Canva的AI设计助手，可以快速生成海报、社交媒体图片等。",
+                tags: ["设计", "图片", "海报"],
+                accent1: "#00c4cc",
+                accent2: "#7d2ae8",
+                badgeBg: "rgba(0, 196, 204, 0.2)",
+                badgeColor: "#00c4cc",
+                website: "https://canva.com",
+                install: {
+                    web: "访问 canva.com 使用，支持 App"
+                }
+            },
+
+            // 助手
+            {
+                id: 23,
+                name: "Siri",
+                icon: "🎙️",
+                category: "assistant",
+                badge: "苹果",
+                desc: "苹果的语音助手，可以帮你完成各种日常任务和查询。",
+                tags: ["语音", "助手", "iOS"],
+                accent1: "#007aff",
+                accent2: "#5856d6",
+                badgeBg: "rgba(0, 122, 255, 0.2)",
+                badgeColor: "#007aff",
+                website: "https://apple.com/siri",
+                install: {
+                    ios: "iPhone 自带，Hey Siri 唤醒"
+                }
+            },
+            {
+                id: 24,
+                name: "小爱同学",
+                icon: "💫",
+                category: "assistant",
+                badge: "小米",
+                desc: "小米开发的智能语音助手，支持家居控制、信息查询等。",
+                tags: ["语音", "助手", "IoT"],
+                accent1: "#ff9f00",
+                accent2: "#ff6b6b",
+                badgeBg: "rgba(255, 159, 0, 0.2)",
+                badgeColor: "#ff9f00",
+                website: "https://xiaoai.mi.com",
+                install: {
+                    mobile: "小米手机自带，其他手机下载小爱音箱App"
+                }
+            },
+            {
+                id: 25,
+                name: "New Bing",
+                icon: "🔍",
+                category: "assistant",
+                badge: "微软",
+                desc: "微软必应搜索的AI版本，结合GPT-4，可以实时联网搜索。",
+                tags: ["搜索", "AI", "微软"],
+                accent1: "#0078d4",
+                accent2: "#00a8ff",
+                badgeBg: "rgba(0, 120, 212, 0.2)",
+                badgeColor: "#0078d4",
+                website: "https://bing.com/new",
+                install: {
+                    edge: "Microsoft Edge 浏览器侧边栏使用"
+                }
+            }
+        ];
+
+        let currentCategory = 'all';
+        let searchTerm = '';
+
+        function renderCards() {
+            const container = document.getElementById('cardsContainer');
+            const filtered = aiTools.filter(tool => {
+                const matchCategory = currentCategory === 'all' || tool.category === currentCategory;
+                const matchSearch = tool.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                                   tool.desc.toLowerCase().includes(searchTerm.toLowerCase());
+                return matchCategory && matchSearch;
+            });
+
+            document.getElementById('totalCount').textContent = filtered.length;
+
+            const t = translations[currentLang] || translations['zh'];
+            const btnOfficial = t.official || '官网';
+            const btnInstall = t.install || '安装';
+
+            container.innerHTML = filtered.map(tool => `
+                <div class="ai-card" style="--accent1: ${tool.accent1}; --accent2: ${tool.accent2}; --badge-bg: ${tool.badgeBg}; --badge-color: ${tool.badgeColor}">
+                    <div class="card-header">
+                        <div class="card-icon">${tool.icon}</div>
+                        <div class="card-title">
+                            <h3>${tool.name}</h3>
+                            <span class="badge">${tool.badge}</span>
+                        </div>
+                    </div>
+                    <p class="card-desc">${tool.desc}</p>
+                    <div class="card-tags">
+                        ${tool.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                    </div>
+                    <div class="card-buttons">
+                        <a href="${tool.website}" target="_blank" class="btn btn-primary" data-i18n-static="official">${btnOfficial}</a>
+                        <button class="btn btn-secondary" onclick="showInstall('${tool.name}', ${tool.id})" data-i18n-static="install">${btnInstall}</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function setCategory(cat) {
+            currentCategory = cat;
+            document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+            document.querySelector(`[onclick="setCategory('${cat}')"]`).classList.add('active');
+            renderCards();
+        }
+
+        function filterCards() {
+            searchTerm = document.getElementById('searchInput').value;
+            renderCards();
+        }
+
+        function showInstall(name, id) {
+            const tool = aiTools.find(t => t.id === id);
+            const t = translations[currentLang];
+            document.getElementById('modalTitle').innerHTML = `${tool.icon} ${name} ${t.installGuide}`;
+            
+            const videoDemos = getVideoDemo(tool.id, name);
+            
+            let content = `<p style="color:#888;margin-bottom:20px">${tool.desc}</p>`;
+            content += videoDemos;
+            
+            content += `<h3 style="color:#a5b4fc;margin:25px 0 15px">${t.installGuide}：</h3>`;
+            
+            if (tool.install.windows) {
+                content += `<div style="margin:15px 0"><h4 style="color:#6366f1">${t.install.windows}</h4><pre><code>${tool.install.windows}</code></pre></div>`;
+            }
+            if (tool.install.mac) {
+                content += `<div style="margin:15px 0"><h4 style="color:#a855f7">${t.install.mac}</h4><pre><code>${tool.install.mac}</code></pre></div>`;
+            }
+            if (tool.install.mobile) {
+                content += `<div style="margin:15px 0"><h4 style="color:#ec4899">${t.install.mobile}</h4><pre><code>${tool.install.mobile}</code></pre></div>`;
+            }
+            if (tool.install.web) {
+                content += `<div style="margin:15px 0"><h4 style="color:#10a37f">${t.install.web}</h4><pre><code>${tool.install.web}</code></pre></div>`;
+            }
+            if (tool.install.note) {
+                content += `<div style="margin:15px 0;padding:15px;background:rgba(255,107,107,0.1);border-radius:10px"><h4 style="color:#ff6b6b">${t.install.note}</h4><p>${tool.install.note}</p></div>`;
+            }
+
+            document.getElementById('modalContent').innerHTML = content;
+            document.getElementById('installModal').classList.add('active');
+            
+            // 初始化演示
+            setTimeout(() => initDemo(), 100);
+        }
+        
+        function getVideoDemo(id, name) {
+            const demoData = {
+                1: { title: 'ChatGPT 使用演示', steps: ['打开官网', '点击登录', '开始对话'] },
+                2: { title: 'Claude 客户端安装', steps: ['下载客户端', '双击安装', '登录账号'] },
+                3: { title: 'Gemini 使用指南', steps: ['访问网站', '开始使用', '输入问题'] },
+                8: { title: 'Copilot VS Code 插件安装', steps: ['打开VS Code', '搜索插件', '点击安装'] },
+                9: { title: 'Cursor 编辑器安装', steps: ['访问官网', '下载安装包', '启动使用'] },
+                12: { title: 'Midjourney Discord 使用', steps: ['加入服务器', '输入命令', '生成图片'] },
+                19: { title: 'WPS AI 功能开启', steps: ['打开WPS', '找到AI入口', '开始使用'] },
+            };
+            
+            const demo = demoData[id] || { title: name + ' 使用演示', steps: ['打开应用', '开始操作', '完成使用'] };
+            
+            return `
+                <div class="video-demo" id="demo-container-${id}">
+                    <div class="demo-system-tabs">
+                        <button class="demo-system-btn active" onclick="switchDemo(this, 'win', '${id}')">🪟 Windows</button>
+                        <button class="demo-system-btn" onclick="switchDemo(this, 'mac', '${id}')">🍎 macOS</button>
+                    </div>
+                    <div class="demo-screen" id="demo-screen-${id}">
+                        <!-- Windows 11 演示 -->
+                        <div id="win-demo-${id}" class="win-demo-container active">
+                            <div class="win11-desktop">
+                                <div class="win11-wallpaper"></div>
+                                <div class="win11-explorer-window">
+                                    <div class="win11-explorer-titlebar">
+                                        <div class="win11-explorer-dots">
+                                            <div class="win11-explorer-dot red"></div>
+                                            <div class="win11-explorer-dot yellow"></div>
+                                            <div class="win11-explorer-dot green"></div>
+                                        </div>
+                                        <div class="win11-explorer-breadcrumb">📁 ${getBrowserUrl(id)}</div>
+                                    </div>
+                                    <div class="win11-explorer-content">
+                                        ${getWinBrowserContent(id, name)}
+                                    </div>
+                                </div>
+                                <div class="win11-taskbar">
+                                    <div class="win11-start-btn">🪟</div>
+                                    <div class="win11-search-box">
+                                        <span>🔍 输入搜索内容</span>
+                                    </div>
+                                    <div class="win11-taskbar-icons">
+                                        <div class="win11-taskbar-icon active">🌐</div>
+                                        <div class="win11-taskbar-icon">📁</div>
+                                        <div class="win11-taskbar-icon">⚙️</div>
+                                    </div>
+                                    <div class="win11-time">
+                                        <span class="win11-time-main">11:51</span>
+                                        <span class="win11-time-date">2024/4/19</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- macOS 演示 -->
+                        <div id="mac-demo-${id}" class="mac-demo-container">
+                            <div class="macos-desktop">
+                                <div class="macos-wallpaper"></div>
+                                <div class="macos-menubar">
+                                    <div class="macos-menubar-left">
+                                        <span class="macos-menubar-item apple">🍎</span>
+                                        <span class="macos-menubar-item">访达</span>
+                                        <span class="macos-menubar-item">文件</span>
+                                        <span class="macos-menubar-item">编辑</span>
+                                    </div>
+                                    <div class="macos-menubar-center">Finder</div>
+                                    <div class="macos-menubar-right">
+                                        <span class="macos-menubar-icon">🔒</span>
+                                        <span class="macos-menubar-icon">📶</span>
+                                        <span class="macos-menubar-time">下午 11:51</span>
+                                    </div>
+                                </div>
+                                <div class="macos-finder-window">
+                                    <div class="macos-finder-titlebar">
+                                        <div class="macos-finder-dots">
+                                            <div class="macos-finder-dot red"></div>
+                                            <div class="macos-finder-dot yellow"></div>
+                                            <div class="macos-finder-dot green"></div>
+                                        </div>
+                                        <div class="macos-finder-nav">
+                                            <div class="macos-finder-nav-btn disabled">◀</div>
+                                            <div class="macos-finder-nav-btn">▶</div>
+                                        </div>
+                                        <div class="macos-finder-title">${name} - Applications</div>
+                                    </div>
+                                    <div class="macos-finder-content">
+                                        ${getMacFinderContent(id, name)}
+                                    </div>
+                                </div>
+                                <div class="macos-dock">
+                                    <div class="macos-dock-icon" data-name="Finder">📁</div>
+                                    <div class="macos-dock-icon" data-name="Safari">🌐</div>
+                                    <div class="macos-dock-icon" data-name="${name}" data-tool="${id}">${getToolIcon(id)}</div>
+                                    <div class="macos-dock-separator"></div>
+                                    <div class="macos-dock-icon" data-name="设置">⚙️</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <span class="demo-label">📹 动态演示</span>
+                        <span>${demo.title}</span>
+                    </div>
+                    <div class="demo-steps" style="padding:15px 20px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;">
+                        ${demo.steps.map((s, i) => `<span style="background:rgba(99,102,241,0.2);color:#a5b4fc;padding:8px 15px;border-radius:20px;font-size:13px;animation:pulse 2s infinite;animation-delay:${i*0.3}s">${i+1}. ${s}</span>`).join('')}
+                    </div>
+                </div>
+            `;
+        }
+        
+        function getToolIcon(id) {
+            const icons = {1:'💬',2:'🤖',3:'✨',8:'💻',9:'🎯',12:'🎨',19:'📄'};
+            return icons[id] || '🚀';
+        }
+        
+        function getBrowserUrl(id) {
+            const urls = {
+                1: 'chat.openai.com', 2: 'claude.ai/download', 3: 'gemini.google.com',
+                8: 'marketplace.visualstudio.com', 9: 'cursor.sh/download',
+                12: 'discord.gg/midjourney', 19: 'ai.wps.cn',
+            };
+            return urls[id] || 'example.com';
+        }
+        
+        function getWinBrowserContent(id, name) {
+            const icons = {1:'💬',2:'🤖',3:'✨',8:'💻',9:'🎯',12:'🎨',19:'📄'};
+            const icon = icons[id] || '🚀';
+            return `
+                <div class="win11-explorer-item">
+                    <div class="win11-explorer-item-icon">${icon}</div>
+                    <div class="win11-explorer-item-name">${name}</div>
+                </div>
+                <div class="win11-explorer-item">
+                    <div class="win11-explorer-item-icon">📥</div>
+                    <div class="win11-explorer-item-name">下载</div>
+                </div>
+            `;
+        }
+        
+        function getMacFinderContent(id, name) {
+            const icons = {1:'💬',2:'🤖',3:'✨',8:'💻',9:'🎯',12:'🎨',19:'📄'};
+            const icon = icons[id] || '🚀';
+            return `
+                <div class="macos-finder-item">
+                    <div class="macos-finder-item-icon">${icon}</div>
+                    <div class="macos-finder-item-name">${name}</div>
+                </div>
+            `;
+        }
+        
+        function switchDemo(btn, system, id) {
+            btn.parentElement.querySelectorAll('.demo-system-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            
+            if (system === 'win') {
+                document.getElementById('win-demo-' + id).classList.add('active');
+                document.getElementById('mac-demo-' + id).classList.remove('active');
+            } else {
+                document.getElementById('win-demo-' + id).classList.remove('active');
+                document.getElementById('mac-demo-' + id).classList.add('active');
+            }
+        }
+        
+        // 演示自动化
+        let demoRunning = false;
+        let cursorEl = null;
+        let demoInterval = null;
+        
+        function initDemo() {
+            // 初始化光标
+            cursorEl = document.createElement('div');
+            cursorEl.className = 'real-cursor';
+            cursorEl.style.left = '50%';
+            cursorEl.style.top = '50%';
+        }
+        
+        function createRipple(x, y) {
+            const ripple = document.createElement('div');
+            ripple.className = 'click-ripple';
+            ripple.style.left = x + 'px';
+            ripple.style.top = y + 'px';
+            return ripple;
+        }
+        
+        function createHighlight(x, y) {
+            const highlight = document.createElement('div');
+            highlight.className = 'click-highlight';
+            highlight.style.left = x + 'px';
+            highlight.style.top = y + 'px';
+            return highlight;
+        }
+
+        function closeModal() {
+            document.getElementById('installModal').classList.remove('active');
+            if (demoInterval) clearInterval(demoInterval);
+        }
+
+        renderCards();
+
+        document.getElementById('installModal').addEventListener('click', (e) => {
+            if (e.target.id === 'installModal') closeModal();
+        });
+
+        // ========== 弹幕滑落特效系统 ==========
+        let barrageCount = 0;
+        
+        function triggerEffect(type) {
+            const container = document.getElementById('barrageContainer');
+            const items = type === 'stars' ? ['⭐', '✨', '🌟', '💫', '🌠'] :
+                         type === 'hearts' ? ['💕', '❤️', '💖', '💗', '💓', '♥️'] :
+                         ['🎉', '🎊', '🥳', '🎈', '🎁', '🎀', '✨'];
+            
+            // 生成3-5个弹幕
+            const count = 3 + Math.floor(Math.random() * 3);
+            
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    createBarrageItem(container, items);
+                }, i * 200);
+            }
+        }
+
+        function createBarrageItem(container, items) {
+            const item = document.createElement('div');
+            item.className = 'barrage-item lane-' + (barrageCount % 6);
+            barrageCount++;
+            
+            // 随机选择表情
+            item.textContent = items[Math.floor(Math.random() * items.length)];
+            
+            // 随机大小变化
+            const scale = 0.8 + Math.random() * 0.6;
+            item.style.fontSize = (32 * scale) + 'px';
+            
+            // 随机延迟
+            item.style.animationDelay = (Math.random() * 0.3) + 's';
+            
+            // 随机动画时长
+            const duration = 2.5 + Math.random() * 1.5;
+            item.style.animationDuration = duration + 's';
+            
+            container.appendChild(item);
+            
+            // 动画结束后移除
+            setTimeout(() => {
+                item.remove();
+            }, duration * 1000 + 500);
+        }
+
+        // 原有的 createConfetti 函数改为弹幕效果
+        function createConfetti(x, y) {
+            const container = document.getElementById('barrageContainer');
+            const items = ['🎉', '🎊', '🥳', '🎈', '🎁', '🎀', '✨'];
+            
+            for (let i = 0; i < 8; i++) {
+                setTimeout(() => {
+                    const item = document.createElement('div');
+                    item.className = 'barrage-item lane-' + (barrageCount % 6);
+                    barrageCount++;
+                    item.textContent = items[Math.floor(Math.random() * items.length)];
+                    const scale = 0.6 + Math.random() * 0.5;
+                    item.style.fontSize = (28 * scale) + 'px';
+                    item.style.animationDelay = (Math.random() * 0.3) + 's';
+                    const duration = 2 + Math.random() * 1;
+                    item.style.animationDuration = duration + 's';
+                    container.appendChild(item);
+                    setTimeout(() => item.remove(), duration * 1000 + 500);
+                }, i * 150);
+            }
+        }
+
+        // ========== 复制命令功能 ==========
+        function copyCommand(cmd) {
+            navigator.clipboard.writeText(cmd).then(() => {
+                showToast('命令已复制到剪贴板！');
+            }).catch(() => {
+                prompt('请手动复制命令：', cmd);
+            });
+        }
+
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                position: fixed;
+                bottom: 30px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: linear-gradient(135deg, #6366f1, #a855f7);
+                color: white;
+                padding: 15px 30px;
+                border-radius: 30px;
+                font-size: 14px;
+                z-index: 10000;
+                animation: toastAppear 0.3s ease-out;
+                box-shadow: 0 5px 20px rgba(99, 102, 241, 0.5);
+            `;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.animation = 'toastDisappear 0.3s ease-out forwards';
+                setTimeout(() => toast.remove(), 300);
+            }, 2000);
+        }
+
+        // ========== 安装成功演示 ==========
+        function showInstallSuccess() {
+            const demo = document.getElementById('installSuccessDemo');
+            demo.style.display = 'block';
+            demo.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+            // 触发彩带特效
+            const rect = demo.getBoundingClientRect();
+            createConfetti(rect.left + rect.width / 2, rect.top);
+
+            setTimeout(() => {
+                demo.style.display = 'none';
+            }, 3000);
+        }
+
+        // 添加Toast动画样式
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes toastAppear {
+                from { transform: translateX(-50%) translateY(20px); opacity: 0; }
+                to { transform: translateX(-50%) translateY(0); opacity: 1; }
+            }
+            @keyframes toastDisappear {
+                from { transform: translateX(-50%) translateY(0); opacity: 1; }
+                to { transform: translateX(-50%) translateY(20px); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // 页面加载时播放终端动画
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                const terminal = document.getElementById('aiTerminal');
+                if (terminal) {
+                    const lines = terminal.querySelectorAll('.terminal-line');
+                    lines.forEach((line, i) => {
+                        line.style.animationDelay = (i * 0.8) + 's';
+                    });
+                }
+
+                // 卡片入场动画
+                const cards = document.querySelectorAll('.ai-card');
+                cards.forEach((card, i) => {
+                    card.style.animationDelay = (i * 0.1) + 's';
+                });
+            }, 500);
+        });
+    </script>
+</body>
+</html>

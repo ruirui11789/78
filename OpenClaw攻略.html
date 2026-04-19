@@ -1,0 +1,2978 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenClaw 详细攻略</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', -apple-system, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: #e4e4e4;
+            min-height: 100vh;
+            line-height: 1.8;
+        }
+        .container { max-width: 1000px; margin: 0 auto; padding: 40px 20px; }
+        
+        /* 导航栏 */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(233, 69, 96, 0.3);
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        nav .lang-switch {
+            position: absolute;
+            right: 30px;
+            display: flex;
+            gap: 8px;
+        }
+        nav .lang-btn {
+            padding: 5px 12px;
+            border-radius: 15px;
+            border: 1px solid rgba(233,69,96,0.3);
+            background: transparent;
+            color: #888;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s;
+        }
+        nav .lang-btn:hover, nav .lang-btn.active {
+            background: rgba(233, 69, 96, 0.3);
+            color: #ff6b6b;
+            border-color: #e94560;
+        }
+        nav a {
+            color: #e4e4e4;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+        nav a:hover, nav a.active {
+            background: #e94560;
+            color: white;
+        }
+
+        /* 头部 */
+        header {
+            text-align: center;
+            padding: 100px 20px 60px;
+        }
+        .logo {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+        h1 {
+            font-size: 48px;
+            background: linear-gradient(135deg, #e94560, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+        .subtitle {
+            font-size: 20px;
+            color: #888;
+            margin-bottom: 30px;
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(233, 69, 96, 0.2);
+            border: 1px solid #e94560;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            color: #e94560;
+        }
+
+        /* 卡片 */
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #e94560;
+            box-shadow: 0 20px 40px rgba(233, 69, 96, 0.2);
+        }
+        .card h2 {
+            color: #e94560;
+            margin-bottom: 20px;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .card h3 {
+            color: #ff6b6b;
+            margin: 20px 0 10px;
+            font-size: 18px;
+        }
+        .card p { color: #aaa; }
+        
+        /* 步骤列表 */
+        .steps {
+            counter-reset: step;
+        }
+        .step {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            transition: all 0.3s;
+        }
+        .step:hover {
+            background: rgba(233, 69, 96, 0.1);
+            transform: translateX(5px);
+        }
+        .step::before {
+            counter-increment: step;
+            content: counter(step);
+            min-width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #e94560, #ff6b6b);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            flex-shrink: 0;
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .step:hover::before {
+            transform: scale(1.1);
+        }
+        .step-content h4 {
+            color: white;
+            margin-bottom: 5px;
+        }
+        .step-content p { color: #888; font-size: 14px; }
+
+        /* 代码块 */
+        code {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-family: 'Consolas', monospace;
+            color: #ff6b6b;
+        }
+        pre {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+            margin: 15px 0;
+            border-left: 4px solid #e94560;
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            color: #e4e4e4;
+        }
+
+        /* 特性网格 */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .feature {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            cursor: pointer;
+        }
+        .feature:hover {
+            background: rgba(233, 69, 96, 0.15);
+            transform: scale(1.03) translateY(-5px);
+            box-shadow: 0 10px 30px rgba(233, 69, 96, 0.2);
+        }
+        .feature-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .feature:hover .feature-icon {
+            transform: scale(1.2) rotate(-10deg);
+        }
+        .feature h4 {
+            color: white;
+            margin-bottom: 10px;
+        }
+        .feature p { color: #888; font-size: 14px; }
+
+        /* 技巧卡片 */
+        .tip-box {
+            background: linear-gradient(135deg, rgba(233, 69, 96, 0.1), rgba(255, 107, 107, 0.1));
+            border-left: 4px solid #e94560;
+            padding: 20px;
+            border-radius: 0 15px 15px 0;
+            margin: 20px 0;
+            transition: all 0.3s;
+        }
+        .tip-box:hover {
+            box-shadow: 0 5px 20px rgba(233, 69, 96, 0.2);
+        }
+        .tip-box h4 {
+            color: #e94560;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* 快捷键 */
+        .shortcuts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+        }
+        .shortcut {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .shortcut:hover {
+            background: rgba(233, 69, 96, 0.2);
+            transform: translateX(5px);
+        }
+        .shortcut kbd {
+            background: #e94560;
+            padding: 3px 10px;
+            border-radius: 5px;
+            font-family: inherit;
+            color: white;
+            transition: all 0.2s;
+        }
+        .shortcut:hover kbd {
+            transform: scale(1.1);
+            box-shadow: 0 2px 10px rgba(233, 69, 96, 0.4);
+        }
+
+        /* 常见问题 */
+        .faq-item {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 20px 0;
+            transition: all 0.3s;
+        }
+        .faq-item:last-child { border: none; }
+        .faq-item:hover {
+            padding-left: 10px;
+            background: rgba(233, 69, 96, 0.05);
+        }
+        .faq-item h4 {
+            color: white;
+            margin-bottom: 10px;
+            transition: color 0.2s;
+        }
+        .faq-item:hover h4 {
+            color: #ff6b6b;
+        }
+        .faq-item p { color: #888; }
+
+        /* 页脚 */
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 60px;
+        }
+
+        /* 滚动动画 */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* 动态效果演示区域 */
+        .step-demo {
+            margin: 20px 0;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(233, 69, 96, 0.3);
+        }
+        
+        /* 系统切换器 */
+        .system-tabs {
+            display: flex;
+            background: rgba(0,0,0,0.3);
+            border-radius: 10px;
+            padding: 3px;
+            margin-bottom: 15px;
+            width: fit-content;
+        }
+        .system-tab {
+            padding: 8px 20px;
+            border-radius: 8px;
+            border: none;
+            background: transparent;
+            color: #888;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .system-tab.active {
+            background: #e94560;
+            color: white;
+            box-shadow: 0 4px 15px rgba(233, 69, 96, 0.4);
+        }
+        .system-tab:hover:not(.active) {
+            background: rgba(233,69,96,0.2);
+            color: #ff6b6b;
+        }
+        
+        /* ========== Windows 11 真实界面 ========== */
+        .win11-desktop {
+            height: 100%;
+            background: linear-gradient(180deg, #0078d4 0%, #005a9e 100%);
+            border-radius: 0;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .win11-wallpaper {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 52px;
+            background: 
+                linear-gradient(135deg, rgba(0,120,212,0.4) 0%, transparent 50%),
+                linear-gradient(225deg, rgba(0,180,216,0.3) 0%, transparent 50%);
+        }
+        
+        .win11-wallpaper-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+        
+        /* Windows 11 任务栏 */
+        .win11-taskbar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 52px;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            padding: 0 10px;
+            gap: 5px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+        }
+        
+        .win11-start-btn {
+            width: 50px;
+            height: 46px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.15s;
+            font-size: 24px;
+        }
+        .win11-start-btn:hover {
+            background: rgba(255,255,255,0.12);
+        }
+        .win11-start-btn:active {
+            background: rgba(255,255,255,0.2);
+            transform: scale(0.95);
+        }
+        
+        .win11-search-box {
+            flex: 1;
+            max-width: 380px;
+            height: 36px;
+            background: rgba(255,255,255,0.06);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            padding: 0 16px;
+            gap: 12px;
+            cursor: pointer;
+            margin: 0 12px;
+            transition: all 0.2s;
+        }
+        .win11-search-box:hover {
+            background: rgba(255,255,255,0.1);
+        }
+        .win11-search-box span {
+            color: rgba(255,255,255,0.55);
+            font-size: 15px;
+        }
+        
+        .win11-taskbar-center {
+            display: flex;
+            gap: 4px;
+        }
+        .win11-taskbar-icon {
+            width: 50px;
+            height: 46px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.15s;
+            font-size: 22px;
+            position: relative;
+        }
+        .win11-taskbar-icon:hover {
+            background: rgba(255,255,255,0.1);
+        }
+        .win11-taskbar-icon.active {
+            background: rgba(255,255,255,0.12);
+        }
+        .win11-taskbar-icon.active::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 26px;
+            height: 3px;
+            background: #fff;
+            border-radius: 2px;
+        }
+        
+        .win11-taskbar-right {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .win11-taskbar-show-desktop {
+            width: 8px;
+            height: 52px;
+            cursor: pointer;
+            border-left: 1px solid rgba(255,255,255,0.1);
+        }
+        .win11-taskbar-show-desktop:hover {
+            background: rgba(255,255,255,0.1);
+        }
+        
+        .win11-time {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            padding: 0 14px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        .win11-time:hover {
+            background: rgba(255,255,255,0.1);
+        }
+        .win11-time-main {
+            font-size: 15px;
+            color: white;
+        }
+        .win11-time-date {
+            font-size: 13px;
+            color: rgba(255,255,255,0.7);
+        }
+        
+        /* Windows 11 安装向导窗口 */
+        .win11-setup-window {
+            position: absolute;
+            top: 22px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 85%;
+            max-width: 580px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 12px 50px rgba(0,0,0,0.5);
+            overflow: hidden;
+            animation: windowAppear 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        @keyframes windowAppear {
+            from { opacity: 0; transform: translateX(-50%) scale(0.85); }
+            to { opacity: 1; transform: translateX(-50%) scale(1); }
+        }
+        
+        .win11-setup-titlebar {
+            height: 40px;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+            border-bottom: 1px solid #e5e5e5;
+        }
+        .win11-setup-icon {
+            width: 22px;
+            height: 22px;
+            margin-right: 12px;
+        }
+        .win11-setup-title {
+            flex: 1;
+            font-size: 15px;
+            color: #333;
+            font-weight: 500;
+        }
+        .win11-setup-controls {
+            display: flex;
+        }
+        .win11-setup-control {
+            width: 50px;
+            height: 40px;
+            border: none;
+            background: transparent;
+            color: #333;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            transition: all 0.15s;
+        }
+        .win11-setup-control:hover {
+            background: #e5e5e5;
+        }
+        .win11-setup-control.close:hover {
+            background: #e81123;
+            color: white;
+        }
+        
+        .win11-setup-content {
+            padding: 30px;
+            background: #f9f9f9;
+        }
+        .win11-setup-header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+        .win11-setup-header h3 {
+            color: #0078d4;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        .win11-setup-header p {
+            color: #666;
+            font-size: 16px;
+        }
+        
+        .win11-progress {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 28px 0;
+        }
+        .win11-progress-step {
+            width: 48px;
+            height: 6px;
+            background: #e0e0e0;
+            border-radius: 3px;
+            transition: all 0.3s;
+        }
+        .win11-progress-step.active {
+            background: #0078d4;
+        }
+        .win11-progress-step.done {
+            background: #107c10;
+        }
+        
+        .win11-setup-text {
+            text-align: center;
+            color: #666;
+            font-size: 15px;
+            margin-bottom: 24px;
+        }
+        
+        .win11-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            margin-bottom: 24px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .win11-checkbox:hover {
+            border-color: #0078d4;
+            background: rgba(0,120,212,0.05);
+        }
+        .win11-checkbox-box {
+            width: 22px;
+            height: 22px;
+            border: 2px solid #888;
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        .win11-checkbox.checked .win11-checkbox-box {
+            background: #0078d4;
+            border-color: #0078d4;
+        }
+        .win11-checkbox-label {
+            font-size: 15px;
+            color: #333;
+        }
+        
+        .win11-setup-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+        .win11-btn {
+            padding: 12px 28px;
+            border-radius: 4px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+        }
+        .win11-btn.primary {
+            background: #0078d4;
+            color: white;
+        }
+        .win11-btn.primary:hover {
+            background: #106ebe;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0,120,212,0.4);
+        }
+        .win11-btn.secondary {
+            background: #f3f3f3;
+            color: #333;
+            border: 1px solid #ccc;
+        }
+        .win11-btn.secondary:hover {
+            background: #e5e5e5;
+        }
+        
+        /* ========== macOS 真实界面 ========== */
+        .macos-desktop {
+            height: 100%;
+            background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 100%);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+        }
+        
+        .macos-wallpaper {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 70px;
+            background: 
+                radial-gradient(ellipse at 30% 20%, rgba(255,255,255,0.12) 0%, transparent 50%),
+                linear-gradient(135deg, #1e3a5f 0%, #2d5a87 100%);
+        }
+        
+        /* macOS 菜单栏 */
+        .macos-menubar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 28px;
+            background: rgba(45,45,45,0.88);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            padding: 0 14px;
+            gap: 14px;
+            z-index: 10;
+        }
+        .macos-menubar-left {
+            display: flex;
+            gap: 15px;
+        }
+        .macos-menubar-item {
+            font-size: 13px;
+            color: rgba(255,255,255,0.9);
+            cursor: pointer;
+            padding: 2px 8px;
+            border-radius: 4px;
+            transition: all 0.15s;
+        }
+        .macos-menubar-item:hover {
+            background: rgba(255,255,255,0.1);
+        }
+        .macos-menubar-item.apple {
+            font-size: 15px;
+        }
+        .macos-menubar-center {
+            flex: 1;
+            text-align: center;
+            font-size: 13px;
+            color: rgba(255,255,255,0.9);
+            font-weight: 500;
+        }
+        .macos-menubar-right {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        .macos-menubar-icon {
+            font-size: 14px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .macos-menubar-icon:hover {
+            transform: scale(1.15);
+        }
+        .macos-menubar-time {
+            font-size: 13px;
+            color: rgba(255,255,255,0.9);
+        }
+        
+        /* macOS Dock */
+        .macos-dock {
+            position: absolute;
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 5px;
+            background: rgba(255,255,255,0.18);
+            backdrop-filter: blur(12px);
+            padding: 5px 9px;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.12);
+        }
+        .macos-dock-separator {
+            width: 1px;
+            height: 52px;
+            background: rgba(255,255,255,0.25);
+            margin: 0 5px;
+            align-self: center;
+        }
+        .macos-dock-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+        }
+        .macos-dock-icon:hover {
+            transform: scale(1.35) translateY(-14px);
+        }
+        .macos-dock-icon.bounce {
+            animation: dockBounce 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        @keyframes dockBounce {
+            0% { transform: scale(1.35) translateY(-14px); }
+            45% { transform: scale(1.45) translateY(-20px); }
+            70% { transform: scale(1.3) translateY(-12px); }
+            100% { transform: scale(1) translateY(0); }
+        }
+        
+        /* macOS DMG 窗口 */
+        .macos-dmg-window {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 88%;
+            max-width: 500px;
+            animation: windowAppear 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        
+        .macos-dmg {
+            background: linear-gradient(145deg, #e8e8e8 0%, #ffffff 50%, #e8e8e8 100%);
+            border-radius: 14px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+        }
+        .macos-dmg-icon {
+            font-size: 80px;
+            margin-bottom: 12px;
+            transition: transform 0.3s;
+        }
+        .macos-dmg:hover .macos-dmg-icon {
+            transform: scale(1.1) rotate(-5deg);
+        }
+        .macos-dmg-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 4px;
+        }
+        .macos-dmg-type {
+            font-size: 12px;
+            color: #888;
+            margin-bottom: 20px;
+        }
+        .macos-dmg-arrow {
+            margin: 15px 0;
+            font-size: 30px;
+            animation: bounceArrow 1.2s ease-in-out infinite;
+        }
+        @keyframes bounceArrow {
+            0%, 100% { transform: translateY(0); opacity: 0.7; }
+            50% { transform: translateY(8px); opacity: 1; }
+        }
+        
+        .macos-dmg-hint {
+            background: rgba(0,0,0,0.06);
+            padding: 10px 16px;
+            border-radius: 6px;
+            display: inline-block;
+        }
+        .macos-dmg-hint span {
+            color: #666;
+            font-size: 12px;
+        }
+        
+        /* macOS 应用安装窗口 */
+        .macos-app-window {
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.5);
+            margin-top: 15px;
+            animation: windowAppear 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both;
+        }
+        
+        .macos-app-titlebar {
+            height: 30px;
+            background: linear-gradient(180deg, #505050, #3a3a3a);
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+            gap: 10px;
+        }
+        .macos-app-dots {
+            display: flex;
+            gap: 6px;
+        }
+        .macos-app-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .macos-app-dot:hover {
+            transform: scale(1.1);
+        }
+        .macos-app-dot.red { background: #ff5f57; }
+        .macos-app-dot.yellow { background: #febc2e; }
+        .macos-app-dot.green { background: #28c840; }
+        
+        .macos-app-icon-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .macos-app-icon {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+        .macos-app-name {
+            font-size: 13px;
+            color: #ddd;
+        }
+        
+        .macos-app-content {
+            padding: 30px;
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+        .macos-app-content-icon {
+            font-size: 70px;
+        }
+        .macos-app-content-info h4 {
+            color: #333;
+            font-size: 18px;
+            margin-bottom: 6px;
+        }
+        .macos-app-content-info p {
+            color: #666;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+        .macos-progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #e5e5e5;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        .macos-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #007aff, #5856d6);
+            border-radius: 3px;
+            animation: progressFill 3s ease-in-out infinite;
+        }
+        @keyframes progressFill {
+            0% { width: 0%; }
+            50% { width: 75%; }
+            100% { width: 100%; }
+        }
+        .macos-progress-text {
+            font-size: 12px;
+            color: #888;
+        }
+        
+        /* ========== 真实光标动画 ========== */
+        .real-cursor {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-top: 20px solid #fff;
+            filter: drop-shadow(1px 1px 2px rgba(0,0,0,0.5));
+            z-index: 1000;
+            pointer-events: none;
+            transition: left 0.4s ease-out, top 0.4s ease-out;
+        }
+        .real-cursor::after {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: -5px;
+            width: 9px;
+            height: 9px;
+            background: #333;
+            border-radius: 50%;
+        }
+        
+        /* 点击涟漪效果 */
+        .click-ripple {
+            position: absolute;
+            width: 35px;
+            height: 35px;
+            border: 2px solid rgba(233, 69, 96, 0.8);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999;
+            transform: translate(-50%, -50%);
+            animation: rippleEffect 0.5s ease-out forwards;
+        }
+        @keyframes rippleEffect {
+            0% { transform: translate(-50%, -50%) scale(0); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(1.8); opacity: 0; }
+        }
+        
+        /* 功能演示区域 */
+        .demo-screen {
+            position: relative;
+            width: 100%;
+            height: 380px;
+            background: linear-gradient(180deg, #1a1a2e 0%, #0f0f23 100%);
+            overflow: hidden;
+            border: 2px solid rgba(233, 69, 96, 0.3);
+            border-radius: 12px;
+        }
+        .demo-window {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 82%;
+            max-width: 500px;
+            background: #1a1a2e;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+        .demo-titlebar {
+            height: 40px;
+            background: #2a2a4e;
+            display: flex;
+            align-items: center;
+            padding: 0 14px;
+            gap: 8px;
+        }
+        .demo-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+        }
+        .demo-dot.red { background: #ff5f56; }
+        .demo-dot.yellow { background: #ffbd2e; }
+        .demo-dot.green { background: #27ca40; }
+        .demo-content {
+            padding: 25px;
+            min-height: 160px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+            justify-content: center;
+        }
+        .demo-typing-area {
+            width: 100%;
+            max-width: 380px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            padding: 15px;
+        }
+        .demo-typing-text {
+            color: #a5b4fc;
+            font-size: 14px;
+            overflow: hidden;
+            white-space: nowrap;
+            animation: typingText 3s steps(30) infinite;
+        }
+        @keyframes typingText {
+            0% { width: 0; }
+            50% { width: 100%; }
+            100% { width: 0; }
+        }
+        .demo-response {
+            background: rgba(233, 69, 96, 0.15);
+            border-radius: 10px;
+            padding: 14px 18px;
+            max-width: 88%;
+        }
+        .demo-response-text {
+            color: #ff6b6b;
+            font-size: 13px;
+            animation: fadeIn 0.5s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .demo-cursor {
+            position: absolute;
+            bottom: 45px;
+            left: 35%;
+            width: 10px;
+            height: 20px;
+            background: #e94560;
+            animation: blinkCursor 1s infinite;
+            box-shadow: 0 0 12px #e94560;
+        }
+        @keyframes blinkCursor {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        .demo-info {
+            padding: 18px 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(233, 69, 96, 0.1);
+            border-top: 1px solid rgba(233, 69, 96, 0.2);
+        }
+        .demo-label {
+            background: rgba(233, 69, 96, 0.3);
+            color: #ff6b6b;
+            padding: 6px 14px;
+            border-radius: 18px;
+            font-size: 13px;
+        }
+        .demo-text {
+            color: #888;
+            font-size: 14px;
+        }
+        .demo-actions {
+            padding: 18px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .demo-action {
+            background: rgba(233, 69, 96, 0.2);
+            color: #ff6b6b;
+            padding: 10px 18px;
+            border-radius: 22px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            animation: fadeInUp 0.5s forwards;
+            opacity: 0;
+        }
+        .demo-action:nth-child(1) { animation-delay: 0.3s; }
+        .demo-action:nth-child(2) { animation-delay: 0.5s; }
+        .demo-action:nth-child(3) { animation-delay: 0.7s; }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 32px; }
+            nav ul { gap: 10px; }
+            nav a { padding: 6px 12px; font-size: 14px; }
+            .demo-screen { height: 320px; }
+        }
+
+        /* ========== 可点击贴纸特效 - 弹幕滑落效果 ========== */
+        .sticker-container {
+            position: fixed;
+            top: 80px;
+            left: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            z-index: 999;
+        }
+        .sticker {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            position: relative;
+            animation: stickerFloat 3s ease-in-out infinite;
+        }
+        .sticker:nth-child(2) { animation-delay: 0.5s; }
+        .sticker:nth-child(3) { animation-delay: 1s; }
+        @keyframes stickerFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-5px) rotate(3deg); }
+        }
+        .sticker:hover {
+            transform: scale(1.2) rotate(-5deg);
+            box-shadow: 0 8px 25px rgba(233, 69, 96, 0.5);
+        }
+        .sticker:active {
+            transform: scale(0.9);
+        }
+        .sticker-tooltip {
+            position: absolute;
+            left: 60px;
+            background: rgba(0,0,0,0.9);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s;
+        }
+        .sticker:hover .sticker-tooltip {
+            opacity: 1;
+            left: 65px;
+        }
+        
+        /* 弹幕滑落效果 */
+        .barrage-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            overflow: hidden;
+        }
+        .barrage-item {
+            position: absolute;
+            font-size: 40px;
+            white-space: nowrap;
+            animation: barrageSlide 3s ease-in-out forwards;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+            filter: drop-shadow(0 0 10px rgba(255,255,255,0.5));
+        }
+        @keyframes barrageSlide {
+            0% {
+                transform: translateY(-100px) scale(0.5);
+                opacity: 0;
+            }
+            10% {
+                transform: translateY(20px) scale(1.2);
+                opacity: 1;
+            }
+            20% {
+                transform: translateY(50px) scale(1);
+            }
+            80% {
+                transform: translateY(calc(100vh - 150px)) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(calc(100vh + 50px)) scale(0.8);
+                opacity: 0;
+            }
+        }
+        
+        /* 弹幕轨道 */
+        .barrage-item.lane-0 { left: 10%; animation-delay: 0s; }
+        .barrage-item.lane-1 { left: 25%; animation-delay: 0.3s; }
+        .barrage-item.lane-2 { left: 40%; animation-delay: 0.1s; }
+        .barrage-item.lane-3 { left: 55%; animation-delay: 0.5s; }
+        .barrage-item.lane-4 { left: 70%; animation-delay: 0.2s; }
+        .barrage-item.lane-5 { left: 85%; animation-delay: 0.4s; }
+
+        /* 彩虹文字特效 */
+        .rainbow-text {
+            background: linear-gradient(90deg, #ff6b6b, #ffd93d, #10b981, #667eea, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: rainbowShift 3s linear infinite;
+        }
+        @keyframes rainbowShift {
+            to { background-position: 200% center; }
+        }
+
+        /* ========== 代码分析彩蛋样式 ========== */
+        .feature-easter-egg {
+            cursor: pointer;
+            position: relative;
+        }
+        .feature-easter-egg .egg-trigger {
+            animation: eggPulse 2s ease-in-out infinite;
+        }
+        .feature-easter-egg:hover .egg-trigger {
+            animation: eggSpin 0.8s ease-in-out;
+            filter: drop-shadow(0 0 15px rgba(102, 126, 234, 0.8));
+        }
+        @keyframes eggPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        @keyframes eggSpin {
+            0% { transform: rotate(0deg) scale(1.2); }
+            50% { transform: rotate(180deg) scale(1.4); }
+            100% { transform: rotate(360deg) scale(1.2); }
+        }
+        .code-analysis-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            border: 3px solid #667eea;
+            border-radius: 20px;
+            padding: 40px;
+            z-index: 10000;
+            text-align: center;
+            box-shadow: 0 0 60px rgba(102, 126, 234, 0.6);
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            max-width: 500px;
+            width: 90%;
+        }
+        .code-analysis-popup.show {
+            transform: translate(-50%, -50%) scale(1);
+        }
+        .code-analysis-popup h3 {
+            color: #667eea;
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+        .code-analysis-popup .secret-code {
+            background: rgba(102, 126, 234, 0.2);
+            border: 1px dashed #667eea;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+            font-family: monospace;
+            color: #a78bfa;
+            font-size: 16px;
+        }
+        .code-analysis-popup .egg-mascot {
+            font-size: 80px;
+            margin-bottom: 15px;
+            animation: mascotBounce 1s ease-in-out infinite;
+        }
+        @keyframes mascotBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .code-analysis-popup button {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        .code-analysis-popup button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.5);
+        }
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+        .popup-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* ========== 终端指令教导区域 ========== */
+        .terminal-section {
+            margin: 20px 0;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 2px solid rgba(233, 69, 96, 0.4);
+        }
+        .terminal-header {
+            background: linear-gradient(135deg, #e94560, #ff6b6b);
+            padding: 12px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .terminal-title {
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .terminal-dots {
+            display: flex;
+            gap: 6px;
+        }
+        .terminal-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        .terminal-dot.red { background: #ff5f57; }
+        .terminal-dot.yellow { background: #febc2e; }
+        .terminal-dot.green { background: #28c840; }
+        .terminal-body {
+            padding: 20px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            min-height: 200px;
+        }
+        .terminal-line {
+            display: flex;
+            margin: 8px 0;
+            animation: lineAppear 0.3s ease-out forwards;
+            opacity: 0;
+        }
+        @keyframes lineAppear {
+            from { opacity: 0; transform: translateX(-10px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .terminal-prompt {
+            color: #10b981;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        .terminal-command {
+            color: #e4e4e4;
+        }
+        .terminal-output {
+            color: #888;
+            padding-left: 20px;
+            font-size: 13px;
+        }
+        .terminal-success {
+            color: #10b981;
+            padding-left: 20px;
+        }
+        .terminal-cursor {
+            display: inline-block;
+            width: 10px;
+            height: 18px;
+            background: #e94560;
+            animation: blink 0.8s infinite;
+            vertical-align: middle;
+            margin-left: 2px;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* 命令卡片 */
+        .command-card {
+            background: rgba(0,0,0,0.4);
+            border: 1px solid rgba(233, 69, 96, 0.3);
+            border-radius: 10px;
+            padding: 15px 20px;
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .command-card:hover {
+            background: rgba(233, 69, 96, 0.2);
+            border-color: #e94560;
+            transform: translateX(5px);
+        }
+        .command-icon {
+            font-size: 24px;
+        }
+        .command-info {
+            flex: 1;
+        }
+        .command-title {
+            color: white;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+        .command-desc {
+            color: #888;
+            font-size: 12px;
+        }
+        .command-code {
+            background: rgba(233, 69, 96, 0.3);
+            color: #ff6b6b;
+            padding: 5px 12px;
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: 12px;
+        }
+        .command-copy {
+            background: transparent;
+            border: none;
+            color: #e94560;
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 5px;
+            transition: all 0.2s;
+        }
+        .command-copy:hover {
+            background: rgba(233, 69, 96, 0.3);
+        }
+
+        /* 指令执行动画 */
+        .exec-animation {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            background: rgba(16,185,129,0.1);
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+        .exec-spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(16,185,129,0.3);
+            border-top-color: #10b981;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .exec-text {
+            color: #10b981;
+            font-size: 14px;
+        }
+
+        /* OpenClaw使用成功特效 */
+        .usage-success {
+            background: linear-gradient(135deg, rgba(233, 69, 96, 0.2), rgba(255, 107, 107, 0.1));
+            border: 2px solid #e94560;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            margin: 30px 0;
+            animation: successPulse 2s ease-in-out infinite;
+        }
+        @keyframes successPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(233, 69, 96, 0.4); }
+            50% { box-shadow: 0 0 20px 10px rgba(233, 69, 96, 0); }
+        }
+        .usage-icon {
+            font-size: 80px;
+            margin-bottom: 15px;
+            animation: clawWave 1s ease-in-out infinite;
+        }
+        @keyframes clawWave {
+            0%, 100% { transform: rotate(-5deg) scale(1); }
+            50% { transform: rotate(5deg) scale(1.1); }
+        }
+        .usage-text {
+            color: #ff6b6b;
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .usage-sub {
+            color: #888;
+            font-size: 16px;
+        }
+
+        /* 下载完成动画 */
+        .download-complete {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            animation: completePop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        @keyframes completePop {
+            0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        }
+        .complete-icon {
+            font-size: 80px;
+            margin-bottom: 15px;
+            animation: completeBounce 0.6s ease-out;
+        }
+        @keyframes completeBounce {
+            0% { transform: scale(0) rotate(-180deg); }
+            60% { transform: scale(1.2) rotate(10deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+        .complete-text {
+            color: #10b981;
+            font-size: 24px;
+            font-weight: bold;
+            text-shadow: 0 0 20px rgba(16, 185, 129, 0.5);
+        }
+
+        /* 进度环动画 */
+        .progress-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        .progress-ring-circle {
+            fill: none;
+            stroke: #e94560;
+            stroke-width: 4;
+            stroke-linecap: round;
+            transform: rotate(-90deg);
+            transform-origin: center;
+            stroke-dasharray: 157;
+            stroke-dashoffset: 157;
+            animation: progressRing 2s ease-in-out forwards;
+        }
+        @keyframes progressRing {
+            to { stroke-dashoffset: 0; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 弹幕容器 -->
+    <div class="barrage-container" id="barrageContainer"></div>
+    
+    <!-- 可点击贴纸 -->
+    <div class="sticker-container">
+        <div class="sticker" style="background: linear-gradient(135deg, #e94560, #ff6b6b);" onclick="triggerEffect('stars')">
+            ⭐
+            <span class="sticker-tooltip">星星弹幕</span>
+        </div>
+        <div class="sticker" style="background: linear-gradient(135deg, #10b981, #059669);" onclick="triggerEffect('hearts')">
+            💕
+            <span class="sticker-tooltip">爱心弹幕</span>
+        </div>
+        <div class="sticker" style="background: linear-gradient(135deg, #667eea, #764ba2);" onclick="triggerEffect('confetti')">
+            🎉
+            <span class="sticker-tooltip">彩带弹幕</span>
+        </div>
+    </div>
+
+    <nav>
+        <ul>
+            <li><a href="#intro" class="active" data-i18n="nav.intro">介绍</a></li>
+            <li><a href="#install" data-i18n="nav.install">安装</a></li>
+            <li><a href="#features" data-i18n="nav.features">功能</a></li>
+            <li><a href="#guide" data-i18n="nav.guide">使用</a></li>
+            <li><a href="#tips" data-i18n="nav.tips">技巧</a></li>
+            <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
+        </ul>
+        <div class="lang-switch">
+            <select id="langSelector" class="lang-select" onchange="setLang(this.value)">
+                <option value="zh">简体中文</option>
+                <option value="en">English</option>
+                <option value="zh-TW">繁體中文</option>
+                <option value="ja">日本語</option>
+                <option value="ko">한국어</option>
+                <option value="de">Deutsch</option>
+                <option value="fr">Français</option>
+                <option value="es">Español</option>
+                <option value="ru">Русский</option>
+                <option value="ar">العربية</option>
+            </select>
+        </div>
+    </nav>
+
+    <header>
+        <div class="logo">🦞</div>
+        <h1 data-i18n="title">OpenClaw 详细攻略</h1>
+        <p class="subtitle" data-i18n="subtitle">新一代 AI 编程助手，让开发更高效</p>
+        <span class="badge">v1.0+ | Windows/macOS/Linux</span>
+    </header>
+
+    <div class="container">
+        <!-- 简介 -->
+        <section id="intro" class="card fade-in">
+            <h2 data-i18n="intro.title">🔮 什么是 OpenClaw？</h2>
+            <p data-i18n="intro.desc">OpenClaw 是一个强大的 AI 编程助手，它集成了先进的 AI 模型，可以帮助你：</p>
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">💻</div>
+                    <h4 data-i18n="intro.feature1.title">代码编写</h4>
+                    <p data-i18n="intro.feature1.desc">快速生成高质量代码，支持多种编程语言</p>
+                </div>
+                <div class="feature feature-easter-egg" onclick="triggerCodeAnalysisEgg(this)">
+                    <div class="feature-icon egg-trigger">🔍</div>
+                    <h4 data-i18n="intro.feature2.title">代码分析</h4>
+                    <p data-i18n="intro.feature2.desc">智能分析代码逻辑，快速定位问题</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">📝</div>
+                    <h4 data-i18n="intro.feature3.title">文档生成</h4>
+                    <p data-i18n="intro.feature3.desc">自动生成代码注释和文档</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🔄</div>
+                    <h4 data-i18n="intro.feature4.title">代码重构</h4>
+                    <p data-i18n="intro.feature4.desc">优化代码结构，提升性能</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 安装 -->
+        <section id="install" class="card fade-in">
+            <h2 data-i18n="installTitle">⚡ 安装指南</h2>
+            
+            <!-- Windows/macOS 切换演示 -->
+            <div class="step-demo">
+                <!-- 系统切换器 -->
+                <div style="padding: 15px 20px; background: rgba(0,0,0,0.2);">
+                    <div class="system-tabs">
+                        <button class="system-tab active" onclick="switchSystem(this, 'windows')">
+                            🪟 Windows 系统
+                        </button>
+                        <button class="system-tab" onclick="switchSystem(this, 'macos')">
+                            🍎 macOS 系统
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Windows 11 演示 -->
+                <div id="windows-demo" class="system-demo active">
+                    <div class="demo-screen" style="height: 260px; background: transparent; border-radius: 0;">
+                        <div class="win11-desktop">
+                            <div class="win11-wallpaper">
+                                <div class="win11-wallpaper-grid"></div>
+                            </div>
+                            
+                            <div class="win11-setup-window">
+                                <div class="win11-setup-titlebar">
+                                    <svg class="win11-setup-icon" viewBox="0 0 24 24" fill="#0078d4">
+                                        <path d="M3 12V6.75L9 5.43V11.91L3 12M20 3V11.75L10 11.9V5.21L20 3M3 13L9 13.09V19.9L3 18.75V13M20 13.25V22L10 20.09V13.1L20 13.25Z"/>
+                                    </svg>
+                                    <span class="win11-setup-title">OpenClaw Setup</span>
+                                    <div class="win11-setup-controls">
+                                        <button class="win11-setup-control">─</button>
+                                        <button class="win11-setup-control">□</button>
+                                        <button class="win11-setup-control close">✕</button>
+                                    </div>
+                                </div>
+                                <div class="win11-setup-content">
+                                    <div class="win11-setup-header">
+                                        <h3>🦞</h3>
+                                        <p>OpenClaw 安装向导</p>
+                                    </div>
+                                    <div class="win11-progress">
+                                        <div class="win11-progress-step done"></div>
+                                        <div class="win11-progress-step done"></div>
+                                        <div class="win11-progress-step active"></div>
+                                        <div class="win11-progress-step"></div>
+                                    </div>
+                                    <div class="win11-checkbox">
+                                        <div class="win11-checkbox-box">✓</div>
+                                        <span class="win11-checkbox-label">我同意许可协议条款</span>
+                                    </div>
+                                    <p class="win11-setup-text">点击"安装"继续在您的电脑上安装 OpenClaw</p>
+                                    <div class="win11-setup-actions">
+                                        <button class="win11-btn secondary">取消</button>
+                                        <button class="win11-btn primary">安装 →</button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="win11-taskbar">
+                                <div class="win11-start-btn">🪟</div>
+                                <div class="win11-search-box">
+                                    <span>🔍 输入搜索内容</span>
+                                </div>
+                                <div class="win11-taskbar-center">
+                                    <div class="win11-taskbar-icon active">📁</div>
+                                    <div class="win11-taskbar-icon">🌐</div>
+                                    <div class="win11-taskbar-icon">⚙️</div>
+                                </div>
+                                <div class="win11-taskbar-right">
+                                    <div class="win11-taskbar-show-desktop"></div>
+                                    <div class="win11-time">
+                                        <span class="win11-time-main">11:51</span>
+                                        <span class="win11-time-date">2024/4/19</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="padding: 12px 20px; background: rgba(0,120,212,0.1); border-top: 1px solid rgba(0,120,212,0.2);">
+                        <span style="color:#0078d4;font-size:12px;">💡 Windows 11 风格界面演示 - 双击 .exe 文件开始安装</span>
+                    </div>
+                </div>
+                
+                <!-- macOS 演示 -->
+                <div id="macos-demo" class="system-demo" style="display:none;">
+                    <div class="demo-screen" style="height: 420px; background: transparent; border-radius: 0; border: none;">
+                        <div class="macos-desktop">
+                            <div class="macos-wallpaper"></div>
+                            
+                            <div class="macos-menubar">
+                                <div class="macos-menubar-left">
+                                    <span class="macos-menubar-item apple">🍎</span>
+                                    <span class="macos-menubar-item">Finder</span>
+                                    <span class="macos-menubar-item">文件</span>
+                                    <span class="macos-menubar-item">编辑</span>
+                                </div>
+                                <div class="macos-menubar-center">OpenClaw</div>
+                                <div class="macos-menubar-right">
+                                    <span class="macos-menubar-icon">🔒</span>
+                                    <span class="macos-menubar-icon">📶</span>
+                                    <span class="macos-menubar-icon">🔋</span>
+                                    <span class="macos-menubar-time">下午 11:51</span>
+                                </div>
+                            </div>
+                            
+                            <div class="macos-dmg-window">
+                                <div class="macos-dmg">
+                                    <div class="macos-dmg-icon">🦞</div>
+                                    <div class="macos-dmg-name">OpenClaw</div>
+                                    <div class="macos-dmg-type">应用程序</div>
+                                    <div class="macos-dmg-arrow">⬇️</div>
+                                    <div class="macos-dmg-hint">
+                                        <span>拖动到"应用程序"文件夹以完成安装</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="macos-app-window">
+                                    <div class="macos-app-titlebar">
+                                        <div class="macos-app-dots">
+                                            <div class="macos-app-dot red"></div>
+                                            <div class="macos-app-dot yellow"></div>
+                                            <div class="macos-app-dot green"></div>
+                                        </div>
+                                        <div class="macos-app-icon-wrap">
+                                            <div class="macos-app-icon">🦞</div>
+                                            <span class="macos-app-name">正在安装 OpenClaw</span>
+                                        </div>
+                                    </div>
+                                    <div class="macos-app-content">
+                                        <div class="macos-app-content-icon">🦞</div>
+                                        <div class="macos-app-content-info">
+                                            <h4>正在安装 OpenClaw...</h4>
+                                            <p>已复制 128 MB</p>
+                                            <div class="macos-progress-bar">
+                                                <div class="macos-progress-fill"></div>
+                                            </div>
+                                            <span class="macos-progress-text">预计剩余时间：几秒钟</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="macos-dock">
+                                <div class="macos-dock-icon">🚀</div>
+                                <div class="macos-dock-icon">📁</div>
+                                <div class="macos-dock-icon">🌐</div>
+                                <div class="macos-dock-separator"></div>
+                                <div class="macos-dock-icon">🦞</div>
+                                <div class="macos-dock-icon">⚙️</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="padding: 12px 20px; background: rgba(0,0,0,0.2); border-top: 1px solid rgba(255,255,255,0.1);">
+                        <span style="color:#888;font-size:12px;">🍎 macOS 风格界面演示 - 将 .dmg 中的应用拖到应用程序</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="steps">
+                <div class="step">
+                    <div class="step-content">
+                        <h4>下载安装包</h4>
+                        <p>访问官网 openclaw.ai 下载对应系统的安装包</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-content">
+                        <h4>运行安装程序</h4>
+                        <p>双击安装包，按照提示完成安装</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-content">
+                        <h4>配置 API Key</h4>
+                        <p>在设置中填入你的 API Key</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-content">
+                        <h4>开始使用</h4>
+                        <p>打开客户端，开始你的 AI 编程之旅</p>
+                    </div>
+                </div>
+            </div>
+            <pre><code># Windows 安装命令（PowerShell）
+powershell -c "irm https://openclaw.ai/install.ps1 | iex"
+
+# 或者使用安装脚本
+iwr https://openclaw.ai/install.ps1 -UseBasicParsing | iex</code></pre>
+        </section>
+
+        <!-- 功能 -->
+        <section id="features" class="card fade-in">
+            <h2 data-i18n="featuresTitle">🚀 核心功能</h2>
+
+            <!-- 功能演示 -->
+            <div class="step-demo">
+                <div class="demo-screen">
+                    <div class="demo-window">
+                        <div class="demo-titlebar">
+                            <span class="demo-dot red"></span>
+                            <span class="demo-dot yellow"></span>
+                            <span class="demo-dot green"></span>
+                            <span style="margin-left:10px;color:#888;font-size:11px;">🦞</span>
+                        </div>
+                        <div class="demo-content">
+                            <div class="demo-typing-area">
+                                <span class="demo-typing-text" data-i18n="demo.typing">帮我写一个 Python 爬虫...</span>
+                            </div>
+                            <div class="demo-response">
+                                <div class="demo-response-text" data-i18n="demo.response">好的，我来帮你写一个 Python 爬虫。首先需要安装 requests 和 BeautifulSoup 库...</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="demo-cursor"></div>
+                </div>
+                <div class="demo-info">
+                    <span class="demo-label">🎬 功能演示</span>
+                    <span class="demo-text" data-i18n="demo.info">AI 智能对话交互 - 实时代码生成</span>
+                </div>
+                <div class="demo-actions">
+                    <span class="demo-action" data-i18n="features.chat">💬 智能对话</span>
+                    <span class="demo-action" data-i18n="features.desktop">🖥️ 桌面控制</span>
+                    <span class="demo-action" data-i18n="features.data">📊 数据分析</span>
+                    <span class="demo-action" data-i18n="features.web">🌐 联网搜索</span>
+                </div>
+            </div>
+
+            <h3 data-i18n="features.chat">💬 智能对话</h3>
+            <p data-i18n="features.chatDesc">支持自然语言交互，可以像和人对话一样描述你的需求</p>
+
+            <h3 data-i18n="features.desktop">🖥️ 桌面控制</h3>
+            <p data-i18n="features.desktopDesc">可以通过对话控制电脑，执行各种操作</p>
+            <ul>
+                <li data-i18n="desktop.app">打开/关闭应用程序</li>
+                <li data-i18n="desktop.file">文件管理</li>
+                <li data-i18n="desktop.system">系统设置</li>
+                <li data-i18n="desktop.network">网络操作</li>
+            </ul>
+
+            <h3 data-i18n="features.data">📊 数据分析</h3>
+            <p data-i18n="features.dataDesc">快速分析数据，生成可视化图表</p>
+
+            <h3 data-i18n="features.web">🌐 联网搜索</h3>
+            <p data-i18n="features.webDesc">实时联网获取最新信息</p>
+        </section>
+
+        <!-- 使用指南 -->
+        <section id="guide" class="card fade-in">
+            <h2 data-i18n="guideTitle">📖 详细使用指南</h2>
+
+            <h3 data-i18n="guide.basic">基础操作</h3>
+            <div class="tip-box">
+                <h4 data-i18n="guide.tip">💡 提示</h4>
+                <p data-i18n="guide.tipDesc">清晰具体的问题描述能获得更准确的回答</p>
+            </div>
+
+            <h3 data-i18n="guide.shortcuts">快捷命令</h3>
+            <div class="shortcuts">
+                <div class="shortcut">
+                    <span data-i18n="shortcut.main">打开主界面</span>
+                    <kbd>Ctrl + Shift + O</kbd>
+                </div>
+                <div class="shortcut">
+                    <span data-i18n="shortcut.new">新建对话</span>
+                    <kbd>Ctrl + N</kbd>
+                </div>
+                <div class="shortcut">
+                    <span data-i18n="shortcut.search">搜索</span>
+                    <kbd>Ctrl + K</kbd>
+                </div>
+                <div class="shortcut">
+                    <span data-i18n="shortcut.settings">设置</span>
+                    <kbd>Ctrl + ,</kbd>
+                </div>
+            </div>
+
+            <h3 data-i18n="guide.examples">常用场景</h3>
+            <pre><code data-i18n="guide.examplesCode"># 编写代码
+帮我写一个 Python 爬虫
+
+# 解释代码
+解释这段代码的作用
+
+# 修复bug
+这段代码报错了帮我看看
+
+# 生成文档
+为这个函数生成注释</code></pre>
+
+            <!-- 终端指令教导 -->
+            <div class="terminal-section">
+                <div class="terminal-header">
+                    <div class="terminal-title" data-i18n="terminal.title">💻 OpenClaw 常用命令</div>
+                    <div class="terminal-dots">
+                        <span class="terminal-dot red"></span>
+                        <span class="terminal-dot yellow"></span>
+                        <span class="terminal-dot green"></span>
+                    </div>
+                </div>
+                <div class="terminal-body" id="openclawTerminal">
+                    <div class="terminal-line" style="animation-delay: 0s;">
+                        <span class="terminal-prompt">$</span>
+                        <span class="terminal-command" data-i18n="terminal.cmdComment"># OpenClaw 启动命令</span>
+                    </div>
+                    <div class="terminal-line" style="animation-delay: 0.5s;">
+                        <span class="terminal-prompt">></span>
+                        <span class="terminal-command">openclaw --start</span>
+                    </div>
+                    <div class="terminal-line exec-animation" style="animation-delay: 1s;">
+                        <div class="exec-spinner"></div>
+                        <span class="exec-text" data-i18n="terminal.starting">正在启动 OpenClaw...</span>
+                    </div>
+                    <div class="terminal-line" style="animation-delay: 2s;">
+                        <span class="terminal-success">✓</span>
+                        <span class="terminal-output" data-i18n="terminal.started">[INFO] OpenClaw 已启动</span>
+                    </div>
+                    <div class="terminal-line" style="animation-delay: 2.5s;">
+                        <span class="terminal-success">✓</span>
+                        <span class="terminal-output" data-i18n="terminal.connecting">[INFO] 连接到 AI 服务...</span>
+                    </div>
+                    <div class="terminal-line" style="animation-delay: 3s;">
+                        <span class="terminal-success" data-i18n="terminal.success">✓ 连接成功!</span>
+                        <span class="terminal-cursor"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 命令卡片 -->
+            <div style="margin: 25px 0;">
+                <h4 style="color: white; margin-bottom: 15px;" data-i18n="commands.title">📌 常用命令速查</h4>
+                <div class="command-card" onclick="copyCommand('openclaw --start')">
+                    <span class="command-icon">🚀</span>
+                    <div class="command-info">
+                        <div class="command-title" data-i18n="commands.start">启动 OpenClaw</div>
+                        <div class="command-desc" data-i18n="commands.startDesc">启动 OpenClaw 应用程序</div>
+                    </div>
+                    <span class="command-code">--start</span>
+                    <button class="command-copy">📋</button>
+                </div>
+                <div class="command-card" onclick="copyCommand('openclaw --config')">
+                    <span class="command-icon">⚙️</span>
+                    <div class="command-info">
+                        <div class="command-title" data-i18n="commands.config">打开设置</div>
+                        <div class="command-desc" data-i18n="commands.configDesc">打开 OpenClaw 配置面板</div>
+                    </div>
+                    <span class="command-code">--config</span>
+                    <button class="command-copy">📋</button>
+                </div>
+                <div class="command-card" onclick="copyCommand('openclaw --new-chat')">
+                    <span class="command-icon">💬</span>
+                    <div class="command-info">
+                        <div class="command-title" data-i18n="commands.newChat">新建对话</div>
+                        <div class="command-desc" data-i18n="commands.newChatDesc">创建新的对话会话</div>
+                    </div>
+                    <span class="command-code">--new-chat</span>
+                    <button class="command-copy">📋</button>
+                </div>
+                <div class="command-card" onclick="copyCommand('openclaw --update')">
+                    <span class="command-icon">🔄</span>
+                    <div class="command-info">
+                        <div class="command-title" data-i18n="commands.update">检查更新</div>
+                        <div class="command-desc" data-i18n="commands.updateDesc">检查并更新 OpenClaw</div>
+                    </div>
+                    <span class="command-code">--update</span>
+                    <button class="command-copy">📋</button>
+                </div>
+                <div class="command-card" onclick="copyCommand('openclaw --help')">
+                    <span class="command-icon">❓</span>
+                    <div class="command-info">
+                        <div class="command-title" data-i18n="commands.help">查看帮助</div>
+                        <div class="command-desc" data-i18n="commands.helpDesc">显示所有可用命令</div>
+                    </div>
+                    <span class="command-code">--help</span>
+                    <button class="command-copy">📋</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 技巧 -->
+        <section id="tips" class="card fade-in">
+            <h2 data-i18n="tipsTitle">🎯 高级技巧</h2>
+
+            <div class="tip-box">
+                <h4 data-i18n="tips.tipTitle">🔥 进阶技巧</h4>
+                <p data-i18n="tips.tipDesc">掌握这些技巧，让你的效率翻倍！</p>
+            </div>
+
+            <h3 data-i18n="tips.ctx">1. 上下文引用</h3>
+            <p data-i18n="tips.ctxDesc">使用 @ 符号引用之前的对话内容，保持上下文连贯</p>
+
+            <h3 data-i18n="tips.file">2. 文件操作</h3>
+            <p data-i18n="tips.fileDesc">可以直接让 AI 读写文件、分析代码</p>
+
+            <h3 data-i18n="tips.multi">3. 多轮对话</h3>
+            <p data-i18n="tips.multiDesc">通过多轮对话逐步完善需求，获得更精确的结果</p>
+
+            <h3 data-i18n="tips.optimize">4. 代码优化</h3>
+            <p data-i18n="tips.optimizeDesc">让 AI 分析并优化现有代码，提升性能</p>
+        </section>
+
+        <!-- 下载完成效果演示 -->
+        <section id="download-demo" class="card fade-in">
+            <h2 data-i18n="download.title">🎊 下载与安装完成效果</h2>
+            <p style="color: #888; margin-bottom: 20px;" data-i18n="download.desc">点击下方按钮查看下载完成动画演示效果</p>
+
+            <div style="position: relative; width: 200px; height: 200px; margin: 0 auto; background: rgba(0,0,0,0.3); border-radius: 20px; display: flex; align-items: center; justify-content: center; overflow: hidden;">
+                <div class="progress-ring" id="progressRingDemo">
+                    <svg width="120" height="120">
+                        <circle class="progress-ring-circle" cx="60" cy="60" r="25"/>
+                    </svg>
+                </div>
+                <div class="download-complete" id="downloadCompleteDemo" style="display: none;">
+                    <div class="complete-icon">🎉</div>
+                    <div class="complete-text" data-i18n="download.complete">完成!</div>
+                </div>
+                <div style="font-size: 60px;" id="downloadIconDemo">📥</div>
+            </div>
+            <button class="copy-btn" onclick="playDownloadAnimation()" style="margin-top: 20px; display: block; margin-left: auto; margin-right: auto;" data-i18n="download.playBtn">
+                ▶️ 播放下载动画
+            </button>
+
+            <!-- OpenClaw 使用成功特效 -->
+            <div class="usage-success" id="usageSuccessDemo" style="margin-top: 40px; display: none;">
+                <div class="usage-icon">🦞</div>
+                <div class="usage-text" data-i18n="download.ready">OpenClaw 已就绪!</div>
+                <div class="usage-sub" data-i18n="download.journey">开始你的 AI 编程之旅吧 🚀</div>
+            </div>
+            <button class="copy-btn" onclick="showUsageSuccess()" style="margin-top: 20px; display: block; margin-left: auto; margin-right: auto;" data-i18n="download.demoBtn">
+                🎬 演示使用成功效果
+            </button>
+        </section>
+
+        <!-- FAQ -->
+        <section id="faq" class="card fade-in">
+            <h2>❓ 常见问题</h2>
+            
+            <div class="faq-item">
+                <h4>Q: 如何获取 API Key？</h4>
+                <p>A: 访问 OpenClaw 官网注册账号，在个人中心获取 API Key。</p>
+            </div>
+            
+            <div class="faq-item">
+                <h4>Q: 支持哪些编程语言？</h4>
+                <p>A: 支持 Python、JavaScript、TypeScript、Java、C++、Go 等主流语言。</p>
+            </div>
+            
+            <div class="faq-item">
+                <h4>Q: 如何解决连接问题？</h4>
+                <p>A: 检查网络连接，确保 API Key 正确，或尝试重启客户端。</p>
+            </div>
+            
+            <div class="faq-item">
+                <h4>Q: 是否支持离线使用？</h4>
+                <p>A: 部分功能支持离线，但 AI 对话需要网络连接。</p>
+            </div>
+
+            <div class="faq-item">
+                <h4>Q: 如何联系客服？</h4>
+                <p>A: 访问官网或加入官方群聊获取帮助。</p>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p data-i18n="footer">Made with ❤️ by ruirui | OpenClaw 攻略网站</p>
+        <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1);">
+            <p style="color: #ff6b6b; margin-bottom: 15px;" data-i18n="related">📚 相关链接</p>
+            <a href="AI导航.html" style="color: #6366f1; text-decoration: none; margin: 0 10px; padding: 8px 16px; background: rgba(99,102,241,0.1); border-radius: 20px; display: inline-block;">🤖 AI工具导航</a>
+            <a href="OpenClaw安装教程.html" style="color: #764ba2; text-decoration: none; margin: 0 10px; padding: 8px 16px; background: rgba(118,75,162,0.1); border-radius: 20px; display: inline-block;">🚀 OpenClaw安装教程</a>
+        </div>
+    </footer>
+
+    <script>
+        // 多语言支持
+        const translations = {
+            zh: {
+                title: "OpenClaw 详细攻略",
+                subtitle: "新一代 AI 编程助手，让开发更高效",
+                nav: { intro: "介绍", install: "安装", features: "功能", guide: "使用", tips: "技巧", faq: "FAQ" },
+                intro: {
+                    title: "🔮 什么是 OpenClaw？",
+                    desc: "OpenClaw 是一个强大的 AI 编程助手，它集成了先进的 AI 模型，可以帮助你：",
+                    feature1: { title: "代码编写", desc: "快速生成高质量代码，支持多种编程语言" },
+                    feature2: { title: "代码分析", desc: "智能分析代码逻辑，快速定位问题" },
+                    feature3: { title: "文档生成", desc: "自动生成代码注释和文档" },
+                    feature4: { title: "代码重构", desc: "优化代码结构，提升性能" }
+                },
+                installTitle: "⚡ 安装指南",
+                install: { download: "下载安装包", downloadDesc: "访问官网 openclaw.ai 下载对应系统的安装包", run: "运行安装程序", runDesc: "双击安装包，按照提示完成安装", apikey: "配置 API Key", apikeyDesc: "在设置中填入你的 API Key", start: "开始使用", startDesc: "打开客户端，开始你的 AI 编程之旅" },
+                featuresTitle: "🚀 核心功能",
+                features: {
+                    chat: "💬 智能对话", chatDesc: "支持自然语言交互，可以像和人对话一样描述你的需求",
+                    desktop: "🖥️ 桌面控制", desktopDesc: "可以通过对话控制电脑，执行各种操作",
+                    data: "📊 数据分析", dataDesc: "快速分析数据，生成可视化图表",
+                    web: "🌐 联网搜索", webDesc: "实时联网获取最新信息"
+                },
+                desktop: { app: "打开/关闭应用程序", file: "文件管理", system: "系统设置", network: "网络操作" },
+                shortcut: { main: "打开主界面", new: "新建对话", search: "搜索", settings: "设置" },
+                demo: { typing: "帮我写一个 Python 爬虫...", response: "好的，我来帮你写一个 Python 爬虫。首先需要安装 requests 和 BeautifulSoup 库...", info: "AI 智能对话交互 - 实时代码生成" },
+                terminal: { title: "💻 OpenClaw 常用命令", cmdComment: "# OpenClaw 启动命令", starting: "正在启动 OpenClaw...", started: "[INFO] OpenClaw 已启动", connecting: "[INFO] 连接到 AI 服务...", success: "✓ 连接成功!" },
+                commands: { title: "📌 常用命令速查", start: "启动 OpenClaw", startDesc: "启动 OpenClaw 应用程序", config: "打开设置", configDesc: "打开 OpenClaw 配置面板", newChat: "新建对话", newChatDesc: "创建新的对话会话", update: "检查更新", updateDesc: "检查并更新 OpenClaw", help: "查看帮助", helpDesc: "显示所有可用命令" },
+                guideTitle: "📖 详细使用指南",
+                guide: { basic: "基础操作", tip: "💡 提示", tipDesc: "清晰具体的问题描述能获得更准确的回答", shortcuts: "快捷命令", examples: "常用场景", examplesCode: "# 编写代码\n帮我写一个 Python 爬虫\n\n# 解释代码\n解释这段代码的作用\n\n# 修复bug\n这段代码报错了帮我看看\n\n# 生成文档\n为这个函数生成注释" },
+                tipsTitle: "🎯 高级技巧",
+                tips: { tipTitle: "🔥 进阶技巧", tipDesc: "掌握这些技巧，让你的效率翻倍！", ctx: "1. 上下文引用", ctxDesc: "使用 @ 符号引用之前的对话内容，保持上下文连贯", file: "2. 文件操作", fileDesc: "可以直接让 AI 读写文件、分析代码", multi: "3. 多轮对话", multiDesc: "通过多轮对话逐步完善需求，获得更精确的结果", optimize: "4. 代码优化", optimizeDesc: "让 AI 分析并优化现有代码，提升性能" },
+                download: { title: "🎊 下载与安装完成效果", desc: "点击下方按钮查看下载完成动画演示效果", complete: "完成!", playBtn: "▶️ 播放下载动画", ready: "OpenClaw 已就绪!", journey: "开始你的 AI 编程之旅吧 🚀", demoBtn: "🎬 演示使用成功效果" },
+                egg: { title: "🕵️ 秘密代码解析员", desc: "你发现了代码分析的隐藏彩蛋！", code1: "if (you.love_coding) {", code2: "OpenClaw.help();", code3: "// 输出: 快乐编程", code4: "}", wish: "祝你debug之旅充满乐趣！", btn: "太棒了！" },
+                faqTitle: "❓ 常见问题",
+                faqs: [
+                    { q: "🤔 如何获取 API Key？", a: "访问 OpenClaw 官网注册账号，在个人中心获取 API Key。如果没有看到，可能需要先完成实名认证或购买套餐。" },
+                    { q: "🤔 支持哪些编程语言？", a: "支持 Python、JavaScript、TypeScript、Java、C++、Go、Rust 等几乎所有主流编程语言。" },
+                    { q: "🤔 如何解决连接问题？", a: "检查网络连接，确保 API Key 正确，或尝试重启客户端。也可以检查防火墙设置。" },
+                    { q: "🤔 是否支持离线使用？", a: "部分功能支持离线，但 AI 对话功能需要网络连接才能正常工作。" },
+                    { q: "🤔 如何联系客服？", a: "访问官网的帮助中心或加入官方群聊获取帮助，也可以提交工单。" },
+                    { q: "🤔 回答太慢怎么办？", a: "可能是网络问题或服务器繁忙，尝试检查网络或换个时段使用。" },
+                    { q: "🤔 为什么提示API Key无效？", a: "可能 Key 已过期或被撤销，建议去官网重新生成一个新的。" },
+                    { q: "🤔 可以自定义AI的行为吗？", a: "可以在设置中调整AI的性格、回复长度等参数，定制化你的体验。" }
+                ],
+                footer: "Made with ❤️ by ruirui | OpenClaw 攻略网站",
+                related: "📚 相关链接",
+                langName: "简体中文"
+            },
+            en: {
+                title: "OpenClaw Complete Guide",
+                subtitle: "Next-gen AI Programming Assistant for Efficient Development",
+                nav: { intro: "Intro", install: "Install", features: "Features", guide: "Guide", tips: "Tips", faq: "FAQ" },
+                intro: {
+                    title: "🔮 What is OpenClaw?",
+                    desc: "OpenClaw is a powerful AI programming assistant that integrates advanced AI models to help you:",
+                    feature1: { title: "Code Writing", desc: "Generate high-quality code quickly, supporting multiple languages" },
+                    feature2: { title: "Code Analysis", desc: "Intelligently analyze code logic and quickly locate issues" },
+                    feature3: { title: "Documentation", desc: "Auto-generate code comments and documentation" },
+                    feature4: { title: "Refactoring", desc: "Optimize code structure and improve performance" }
+                },
+                installTitle: "⚡ Installation Guide",
+                install: { download: "Download Installer", downloadDesc: "Visit openclaw.ai to download the installer for your system", run: "Run Installer", runDesc: "Double-click the installer and follow the prompts", apikey: "Configure API Key", apikeyDesc: "Enter your API Key in settings", start: "Start Using", startDesc: "Open the client and begin your AI programming journey" },
+                featuresTitle: "🚀 Core Features",
+                features: {
+                    chat: "💬 Smart Chat", chatDesc: "Natural language interaction, describe your needs as you would to a person",
+                    desktop: "🖥️ Desktop Control", desktopDesc: "Control your computer through conversation",
+                    data: "📊 Data Analysis", dataDesc: "Quickly analyze data and generate visualizations",
+                    web: "🌐 Web Search", webDesc: "Get the latest information online"
+                },
+                desktop: { app: "Open/Close Applications", file: "File Management", system: "System Settings", network: "Network Operations" },
+                shortcut: { main: "Open Main Interface", new: "New Chat", search: "Search", settings: "Settings" },
+                demo: { typing: "Help me write a Python scraper...", response: "Sure, let me help you write a Python scraper. First, you need to install requests and BeautifulSoup...", info: "AI Smart Chat Interaction - Real-time Code Generation" },
+                terminal: { title: "💻 OpenClaw Common Commands", cmdComment: "# OpenClaw Start Command", starting: "Starting OpenClaw...", started: "[INFO] OpenClaw Started", connecting: "[INFO] Connecting to AI Service...", success: "✓ Connection Successful!" },
+                commands: { title: "📌 Common Commands", start: "Start OpenClaw", startDesc: "Start OpenClaw Application", config: "Open Settings", configDesc: "Open OpenClaw Configuration Panel", newChat: "New Chat", newChatDesc: "Create a new chat session", update: "Check Updates", updateDesc: "Check and Update OpenClaw", help: "View Help", helpDesc: "Show all available commands" },
+                guideTitle: "📖 Detailed Usage Guide",
+                guide: { basic: "Basic Operations", tip: "💡 Tip", tipDesc: "Clear and specific questions get more accurate answers", shortcuts: "Keyboard Shortcuts", examples: "Common Examples", examplesCode: "# Write Code\nHelp me write a Python scraper\n\n# Explain Code\nExplain what this code does\n\n# Fix Bug\nThis code has an error, please help\n\n# Generate Docs\nGenerate comments for this function" },
+                tipsTitle: "🎯 Advanced Tips",
+                tips: { tipTitle: "🔥 Pro Tips", tipDesc: "Master these tips to double your efficiency!", ctx: "1. Context Reference", ctxDesc: "Use @ to reference previous conversation content", file: "2. File Operations", fileDesc: "Let AI read/write files and analyze code", multi: "3. Multi-turn Dialogue", multiDesc: "Refine requirements through multiple conversations", optimize: "4. Code Optimization", optimizeDesc: "Let AI analyze and optimize your existing code" },
+                download: { title: "🎊 Download & Installation Complete", desc: "Click the button below to view the download complete animation demo", complete: "Complete!", playBtn: "▶️ Play Download Animation", ready: "OpenClaw Ready!", journey: "Start your AI programming journey 🚀", demoBtn: "🎬 Demo Success Effect" },
+                egg: { title: "🕵️ Secret Code Analyst", desc: "You found the hidden easter egg in code analysis!", code1: "if (you.love_coding) {", code2: "OpenClaw.help();", code3: "// Output: Happy Coding", code4: "}", wish: "Wishing you a fun debug journey!", btn: "Awesome!" },
+                faqTitle: "❓ FAQ",
+                faqs: [
+                    { q: "🤔 How to get API Key?", a: "Register at OpenClaw official website, get API Key from profile. May need identity verification or plan purchase first." },
+                    { q: "🤔 What programming languages are supported?", a: "Supports Python, JavaScript, TypeScript, Java, C++, Go, Rust and almost all mainstream languages." },
+                    { q: "🤔 How to fix connection issues?", a: "Check network connection, ensure API Key is correct, or restart the client. Also check firewall settings." },
+                    { q: "🤔 Offline support?", a: "Some features work offline, but AI chat requires internet connection." },
+                    { q: "🤔 How to contact support?", a: "Visit official website help center or join official group chat, you can also submit a ticket." },
+                    { q: "🤔 Responses too slow?", a: "Possible network issues or server load. Try checking network or use at different times." },
+                    { q: "🤔 Why API Key invalid?", a: "Key may be expired or revoked. Suggest regenerating a new one from the website." },
+                    { q: "🤔 Can customize AI behavior?", a: "You can adjust AI personality, response length and other parameters in settings." }
+                ],
+                footer: "Made with ❤️ by ruirui | OpenClaw Guide",
+                related: "📚 Related Links",
+                langName: "English"
+            },
+            ja: {
+                title: "OpenClaw 完全ガイド",
+                subtitle: "効率的な開発のための次世代AIプログラミングアシスタント",
+                nav: { intro: "紹介", install: "インストール", features: "機能", guide: "使い方", tips: "ヒント", faq: "FAQ" },
+                intro: {
+                    title: "🔮 OpenClawとは？",
+                    desc: "OpenClawは、先进的なAIモデルを統合した強力なAIプログラミングアシスタントです：",
+                    feature1: { title: "コード作成", desc: "複数の言語をサポートする高品質なコードを素早く生成" },
+                    feature2: { title: "コード分析", desc: "コードロジックをインテリジェントに分析し、問題を迅速に特定" },
+                    feature3: { title: "ドキュメント生成", desc: "コードコメントとドキュメントを自動生成" },
+                    feature4: { title: "リファクタリング", desc: "コード構造を最適化し、パフォーマンスを向上" }
+                },
+                installTitle: "⚡ インストールガイド",
+                install: { download: "ダウンロード", downloadDesc: "openclaw.aiからシステム用のインストーラーをダウンロード", run: "インストール実行", runDesc: "インストーラーをダブルクリックし、指示に従ってください", apikey: "API Key設定", apikeyDesc: "設定でAPI Keyを入力", start: "使用方法", startDesc: "クライアントを開き、AIプログラミングの旅を開始" },
+                featuresTitle: "🚀 コア機能",
+                features: {
+                    chat: "💬 スマートチャット", chatDesc: "自然な言語で対話のようにニーズを説明できます",
+                    desktop: "🖥️ デスクトップ制御", desktopDesc: "会話を介してコンピュータを制御",
+                    data: "📊 データ分析", dataDesc: "データを迅速に分析し、可視化を生成",
+                    web: "🌐 ウェブ検索", webDesc: "オンラインで最新情報を取得"
+                },
+                desktop: { app: "アプリの開始/終了", file: "ファイル管理", system: "システム設定", network: "ネットワーク操作" },
+                shortcut: { main: "メイン画面を開く", new: "新規チャット", search: "検索", settings: "設定" },
+                demo: { typing: "Pythonのスクレイパーを書いて...", response: "はい、Pythonのスクレイパーを書きましょう。まずrequestsとBeautifulSoupをインストールする必要があります...", info: "AIスマートチャット対談 - リアルタイムコード生成" },
+                terminal: { title: "💻 OpenClaw 共通コマンド", cmdComment: "# OpenClaw 起動コマンド", starting: "OpenClawを起動中...", started: "[INFO] OpenClaw起動完了", connecting: "[INFO] AIサービスに接続中...", success: "✓ 接続成功!" },
+                commands: { title: "📌 共通コマンド", start: "OpenClawを起動", startDesc: "OpenClawアプリケーションを起動", config: "設定を開く", configDesc: "OpenClaw設定パネルを開く", newChat: "新規チャット", newChatDesc: "新しいチャットセッションを作成", update: "アップデート確認", updateDesc: "OpenClawの確認と更新", help: "ヘルプを表示", helpDesc: "すべての利用可能なコマンドを表示" },
+                guideTitle: "📖 詳細な使い方ガイド",
+                guide: { basic: "基本操作", tip: "💡 ヒント", tipDesc: "明確で具体的な質問ほど正確な回答を得られます", shortcuts: "キーボードショートカット", examples: "一般的な例", examplesCode: "# コード作成\nPythonのスクレイパーを書いて\n\n# コード説明\nこのコードの機能を説明\n\n# バグ修正\nこのコードがエラーになりました\n\n# ドキュメント生成\nこの関数にコメントを追加" },
+                tipsTitle: "🎯 上級者向けヒント",
+                tips: { tipTitle: "🔥 プロヒント", tipDesc: "これらのヒントをマスターして効率を2倍に！", ctx: "1. コンテキスト参照", ctxDesc: "@を使用して以前的の会話を参照", file: "2. ファイル操作", fileDesc: "AIにファイルの読み書きとコード分析を依頼", multi: "3. マルチターン対話", multiDesc: "複数の会話で要件を洗練", optimize: "4. コード最適化", optimizeDesc: "AIに既存のコードを分析和最適化するよう依頼" },
+                download: { title: "🎊 ダウンロードとインストール完了", desc: "下のボタンをクリックしてダウンロード完了アニメーションを視聴", complete: "完了!", playBtn: "▶️ ダウンロードアニメ再生", ready: "OpenClaw準備完了!", journey: "AIプログラミングの旅を始めましょう 🚀", demoBtn: "🎬 成功エフェクトデモ" },
+                egg: { title: "🕵️ シークレットコードアナリスト", desc: "コード分析の隠しイースターエッグを発見!", code1: "if (you.love_coding) {", code2: "OpenClaw.help();", code3: "// 出力: 快乐コーディング", code4: "}", wish: "デバッグの旅が楽しくなることを祈ります!", btn: "素晴らしい!" },
+                faqTitle: "❓ よくある質問",
+                faqs: [
+                    { q: "🤔 API Keyの取得方法は？", a: "OpenClaw公式サイトで登録し、プロフィールからAPI Keyを取得。本人認証やプラン購入が必要な場合あり。" },
+                    { q: "🤔 対応プログラミング言語は？", a: "Python、JavaScript、TypeScript、Java、C++、Go、Rustなどほぼすべての主要言語をサポート。" },
+                    { q: "🤔 接続問題の解決方法は？", a: "ネットワーク接続を確認、API Keyが正しいか確認、客户端を再起動。ファイアウォール設定も確認。" },
+                    { q: "🤔 オフラインサポートは？", a: "一部の機能はオフラインで動作しますが、AIチャットはインターネット接続が必要です。" },
+                    { q: "🤔 サポートへの連絡方法は？", a: "公式サイトヘルプセンターにアクセスするか、公式グループチャットに参加。チケット提出も可能。" },
+                    { q: "🤔 応答がslow場合は？", a: "ネットワーク問題またはサーバー負荷の可能性があります。ネットワーク確認または時間帯を変えて使用してください。" },
+                    { q: "🤔 API Keyが無効な理由は？", a: "Keyが期限切れまたは取り消された可能性があります。公式サイトで新しいKeyを再生成してください。" },
+                    { q: "🤔 AIの動作をカスタマイズ可能？", a: "設定でAIの性格、応答長さなどのパラメータを調整でき、体験をカスタマイズできます。" }
+                ],
+                footer: "❤️ ruirui制作 | OpenClaw ガイド",
+                related: "📚 関連リンク",
+                langName: "日本語"
+            },
+            ko: {
+                title: "OpenClaw 완벽 가이드",
+                subtitle: "효율적인 개발을 위한 차세대 AI 프로그래밍 어시스턴트",
+                nav: { intro: "소개", install: "설치", features: "기능", guide: "사용법", tips: "팁", faq: "FAQ" },
+                intro: {
+                    title: "🔮 OpenClaw란?",
+                    desc: "OpenClaw는 고급 AI 모델을 통합한 강력한 AI 프로그래밍 어시스턴트입니다:",
+                    feature1: { title: "코드 작성", desc: "여러 언어를 지원하는 고품질 코드를 빠르게 생성" },
+                    feature2: { title: "코드 분석", desc: "코드 로직을 지능적으로 분석하고 문제를 신속히 파악" },
+                    feature3: { title: "문서 생성", desc: "코드 주석과 문서를 자동 생성" },
+                    feature4: { title: "리팩토링", desc: "코드 구조를 최적화하고 성능을 향상" }
+                },
+                installTitle: "⚡ 설치 가이드",
+                install: { download: "다운로드", downloadDesc: "openclaw.ai에서 시스템용 설치 프로그램을 다운로드", run: "설치 실행", runDesc: "설치 프로그램을 더블클릭하고 지시에 따르기", apikey: "API Key 설정", apikeyDesc: "설정에서 API Key 입력", start: "사용 시작", startDesc: "클라이언트를 열고 AI 프로그래밍 여정 시작" },
+                featuresTitle: "🚀 핵심 기능",
+                features: {
+                    chat: "💬 스마트 채팅", chatDesc: "자연어 대화처럼 필요를 설명",
+                    desktop: "🖥️ 데스크톱 제어", desktopDesc: "대화를 통해 컴퓨터 제어",
+                    data: "📊 데이터 분석", dataDesc: "데이터를 신속히 분석하고 시각화 생성",
+                    web: "🌐 웹 검색", webDesc: "온라인으로 최신 정보 얻기"
+                },
+                desktop: { app: "앱 열기/닫기", file: "파일 관리", system: "시스템 설정", network: "네트워크 작업" },
+                shortcut: { main: "메인 화면 열기", new: "새 채팅", search: "검색", settings: "설정" },
+                demo: { typing: "Python 스크래퍼를 작성해줘...", response: "네, Python 스크래퍼를 작성해 드리겠습니다. 먼저 requests와 BeautifulSoup 라이브러리를 설치해야 합니다...", info: "AI 스마트 채팅 인터랙션 - 실시간 코드 생성" },
+                terminal: { title: "💻 OpenClaw 공통 명령어", cmdComment: "# OpenClaw 시작 명령어", starting: "OpenClaw 시작 중...", started: "[INFO] OpenClaw 시작됨", connecting: "[INFO] AI 서비스 연결 중...", success: "✓ 연결 성공!" },
+                commands: { title: "📌 공통 명령어", start: "OpenClaw 시작", startDesc: "OpenClaw 애플리케이션 시작", config: "설정 열기", configDesc: "OpenClaw 설정 패널 열기", newChat: "새 채팅", newChatDesc: "새 채팅 세션 생성", update: "업데이트 확인", updateDesc: "OpenClaw 확인 및 업데이트", help: "도움말 보기", helpDesc: "모든 사용 가능한 명령어 표시" },
+                guideTitle: "📖 상세 사용 가이드",
+                guide: { basic: "기본 작업", tip: "💡 팁", tipDesc: "명확하고 구체적인 질문ほど 정확한 답변을 얻습니다", shortcuts: "단축키", examples: "일반적인 예시", examplesCode: "# 코드 작성\nPython 스크래퍼를 작성해줘\n\n# 코드 설명\n이 코드의 기능을 설명해줘\n\n# 버그 수정\n이 코드에서 에러가 발생했어\n\n# 문서 생성\n이 함수에 주석 추가해줘" },
+                tipsTitle: "🎯 고급 팁",
+                tips: { tipTitle: "🔥 고급 팁", tipDesc: "이 팁을 마스터하여 효율을 2배로!", ctx: "1. 컨텍스트 참조", ctxDesc: "@를 사용하여 이전 대화 내용 참조", file: "2. 파일 작업", fileDesc: "AI에 파일 읽기/쓰기 및 코드 분석 요청", multi: "3. 멀티턴 대화", multiDesc: "여러 대화를 통해 요구사항 세분화", optimize: "4. 코드 최적화", optimizeDesc: "AI에 기존 코드 분석 및 최적화 요청" },
+                download: { title: "🎊 다운로드 및 설치 완료", desc: "아래 버튼을 클릭하여 다운로드 완료 애니메이션 데모를 시청하세요", complete: "완료!", playBtn: "▶️ 다운로드 애니메이션 재생", ready: "OpenClaw 준비 완료!", journey: "AI 프로그래밍 여정을 시작하세요 🚀", demoBtn: "🎬 성공 효과 데모" },
+                egg: { title: "🕵️ 시크릿 코드 분석가", desc: "코드 분석의 숨겨진 이스터에그를 발견했습니다!", code1: "if (you.love_coding) {", code2: "OpenClaw.help();", code3: "// 출력: 해피 코딩", code4: "}", wish: "디버깅 여정이 즐거우시길 바랍니다!", btn: "정말 멋지다!" },
+                faqTitle: "❓ 자주 묻는 질문",
+                faqs: [
+                    { q: "🤔 API Key는 어떻게 얻나요?", a: "OpenClaw 공식 웹사이트에서 등록하고 프로필에서 API Key를 받으세요. 본인 인증이나 플랜 구매가 필요할 수 있습니다." },
+                    { q: "🤔 지원되는 프로그래밍 언어는?", a: "Python, JavaScript, TypeScript, Java, C++, Go, Rust 등 거의 모든 주요 언어를 지원합니다." },
+                    { q: "🤔 연결 문제는 어떻게 해결하나요?", a: "네트워크 연결을 확인하고 API Key가 정확한지 확인하거나 클라이언트를 재시작하세요. 방화벽 설정도 확인해 보세요." },
+                    { q: "🤔 오프라인 지원되나요?", a: "일부 기능은 오프라인에서 작동하지만 AI 채팅에는 인터넷 연결이 필요합니다." },
+                    { q: "🤔 지원에 연락하는 방법은?", a: "공식 웹사이트 도움말 센터에 방문하거나 공식 그룹 채팅에 참여하세요. 티켓 제출도 가능합니다." },
+                    { q: "🤔 응답이 너무 느린 경우는?", a: "네트워크 문제 또는 서버 부하일 수 있습니다. 네트워크를 확인하거나 다른 시간대에 사용해 보세요." },
+                    { q: "🤔 API Key가 유효하지 않은 이유는?", a: "Key가 만료되거나 취소되었을 수 있습니다. 공식 웹사이트에서 새로운 Key를 다시 생성해 보세요." },
+                    { q: "🤔 AI 동작을カスタマイズ할 수 있나요?", a: "설정에서 AI의 성격, 응답 길이 등의 매개변수를 조정하여 경험을カスタマイズ할 수 있습니다." }
+                ],
+                footer: "❤️ ruirui 제작 | OpenClaw 가이드",
+                related: "📚 관련 링크",
+                langName: "한국어"
+            },
+            "zh-TW": {
+                title: "OpenClaw 詳細攻略",
+                subtitle: "新一代 AI 程式設計助手，讓開發更高效",
+                nav: { intro: "介紹", install: "安裝", features: "功能", guide: "使用", tips: "技巧", faq: "FAQ" },
+                intro: {
+                    title: "🔮 什麼是 OpenClaw？",
+                    desc: "OpenClaw 是一個強大的 AI 程式設計助手，它整合了先進的 AI 模型，可以幫助你：",
+                    feature1: { title: "程式碼編寫", desc: "快速生成高質量程式碼，支援多種程式設計語言" },
+                    feature2: { title: "程式碼分析", desc: "智慧分析程式碼邏輯，快速定位問題" },
+                    feature3: { title: "文檔生成", desc: "自動生成程式碼註釋和文檔" },
+                    feature4: { title: "程式碼重構", desc: "優化程式碼結構，提升效能" }
+                },
+                installTitle: "⚡ 安裝指南",
+                install: { download: "下載安裝包", downloadDesc: "訪問官網 openclaw.ai 下載對應系統的安裝包", run: "執行安裝程式", runDesc: "雙擊安裝包，按照提示完成安裝", apikey: "設定 API Key", apikeyDesc: "在設定中填入你的 API Key", start: "開始使用", startDesc: "打開客戶端，開始你的 AI 程式設計之旅" },
+                featuresTitle: "🚀 核心功能",
+                features: {
+                    chat: "💬 智慧對話", chatDesc: "支援自然語言交互，可以像和人一樣描述你的需求",
+                    desktop: "🖥️ 桌面控制", desktopDesc: "可以通過對話控制電腦，執行各種操作",
+                    data: "📊 數據分析", dataDesc: "快速分析數據，生成視覺化圖表",
+                    web: "🌐 聯網搜索", webDesc: "即時聯網獲取最新資訊"
+                },
+                desktop: { app: "開啟/關閉應用程式", file: "檔案管理", system: "系統設定", network: "網路操作" },
+                shortcut: { main: "打開主介面", new: "新建對話", search: "搜尋", settings: "設定" },
+                demo: { typing: "幫我寫一個 Python 爬蟲...", response: "好的，我來幫你寫一個 Python 爬蟲。首先需要安裝 requests 和 BeautifulSoup 庫...", info: "AI 智慧對話交互 - 即時代碼生成" },
+                terminal: { title: "💻 OpenClaw 常用命令", cmdComment: "# OpenClaw 啟動命令", starting: "正在啟動 OpenClaw...", started: "[INFO] OpenClaw 已啟動", connecting: "[INFO] 連接到 AI 服務...", success: "✓ 連接成功!" },
+                commands: { title: "📌 常用命令速查", start: "啟動 OpenClaw", startDesc: "啟動 OpenClaw 應用程式", config: "打開設定", configDesc: "打開 OpenClaw 設定面板", newChat: "新建對話", newChatDesc: "創建新的對話工作階段", update: "檢查更新", updateDesc: "檢查並更新 OpenClaw", help: "查看幫助", helpDesc: "顯示所有可用命令" },
+                guideTitle: "📖 詳細使用指南",
+                guide: { basic: "基本操作", tip: "💡 提示", tipDesc: "清晰具體的問題描述能獲得更準確的回答", shortcuts: "快捷命令", examples: "常用場景", examplesCode: "# 編寫程式碼\n幫我寫一個 Python 爬蟲\n\n# 解釋程式碼\n解釋這段程式碼的作用\n\n# 修復bug\n這段程式碼報錯了幫我看看\n\n# 生成文檔\n為這個函數生成註釋" },
+                tipsTitle: "🎯 高級技巧",
+                tips: { tipTitle: "🔥 進階技巧", tipDesc: "掌握這些技巧，讓你的效率翻倍！", ctx: "1. 上下文引用", ctxDesc: "使用 @ 符號引用之前的對話內容，保持上下文連貫", file: "2. 文件操作", fileDesc: "可以直接讓 AI 讀寫文件、分析程式碼", multi: "3. 多輪對話", multiDesc: "通過多輪對話逐步完善需求，獲得更精確的結果", optimize: "4. 程式碼優化", optimizeDesc: "讓 AI 分析並優化現有程式碼，提升效能" },
+                download: { title: "🎊 下載與安裝完成效果", desc: "點擊下方按鈕查看下載完成動畫演示效果", complete: "完成!", playBtn: "▶️ 播放下載動畫", ready: "OpenClaw 已就緒!", journey: "開始你的 AI 程式設計之旅吧 🚀", demoBtn: "🎬 演示使用成功效果" },
+                egg: { title: "🕵️ 秘密程式碼解析員", desc: "你發現了程式碼分析的隱藏彩蛋！", code1: "if (you.love_coding) {", code2: "OpenClaw.help();", code3: "// 輸出: 快樂程式設計", code4: "}", wish: "祝你debug之旅充滿樂趣！", btn: "太棒了！" },
+                faqTitle: "❓ 常見問題",
+                faqs: [
+                    { q: "🤔 如何獲取 API Key？", a: "訪問 OpenClaw 官網註冊帳號，在個人中心獲取 API Key。如果沒有看到，可能需要先完成實名認證或購買套餐。" },
+                    { q: "🤔 支援哪些程式設計語言？", a: "支援 Python、JavaScript、TypeScript、Java、C++、Go、Rust 等幾乎所有主流程式設計語言。" },
+                    { q: "🤔 如何解決連線問題？", a: "檢查網路連線，確保 API Key 正確，或嘗試重啟客戶端。也可以檢查防火牆設定。" },
+                    { q: "🤔 是否支援離線使用？", a: "部分功能支援離線，但 AI 對話功能需要網路連線才能正常工作。" },
+                    { q: "🤔 如何聯繫客服？", a: "訪問官網的幫助中心或加入官方群聊獲取幫助，也可以提交工單。" },
+                    { q: "🤔 回應太慢怎麼辦？", a: "可能是網路問題或伺服器繁忙，嘗試檢查網路或換個時段使用。" },
+                    { q: "🤔 為什麼提示API Key無效？", a: "可能 Key 已過期或被撤銷，建議去官網重新生成一個新的。" },
+                    { q: "🤔 可以自訂AI的行為嗎？", a: "可以在設定中調整AI的性格、回覆長度等參數，定制化你的體驗。" }
+                ],
+                footer: "Made with ❤️ by ruirui | OpenClaw 攻略網站",
+                related: "📚 相關連結",
+                langName: "繁體中文"
+            },
+            de: {
+                title: "OpenClaw Komplettleitfaden",
+                subtitle: "KI-Programmierassistent der nächsten Generation für effiziente Entwicklung",
+                nav: { intro: "Intro", install: "Install", features: "Funktionen", guide: "Anleitung", tips: "Tipps", faq: "FAQ" },
+                intro: {
+                    title: "🔮 Was ist OpenClaw?",
+                    desc: "OpenClaw ist ein leistungsstarker KI-Programmierassistent, der fortschrittliche KI-Modelle integriert:",
+                    feature1: { title: "Code schreiben", desc: "Schnell qualitativ hochwertigen Code generieren" },
+                    feature2: { title: "Code analysieren", desc: "Codelogik intelligent analysieren" },
+                    feature3: { title: "Dokumentation", desc: "Automatisch Kommentare und Dokumentation generieren" },
+                    feature4: { title: "Refactoring", desc: "Codestruktur für bessere Leistung optimieren" }
+                },
+                installTitle: "⚡ Installationsanleitung",
+                install: { download: "Installer herunterladen", downloadDesc: "openclaw.ai besuchen und Installer herunterladen", run: "Installer ausführen", runDesc: "Doppelklick auf Installer, Anweisungen folgen", apikey: "API Key konfigurieren", apikeyDesc: "API Key in Einstellungen eingeben", start: "Verwendung starten", startDesc: "Client öffnen und KI-Programmier journey beginnen" },
+                featuresTitle: "🚀 Kernfunktionen",
+                features: {
+                    chat: "💬 Intelligenter Chat", chatDesc: "Natürliche Sprachinteraktion",
+                    desktop: "🖥️ Desktop-Steuerung", desktopDesc: "Computer durch Konversation steuern",
+                    data: "📊 Datenanalyse", dataDesc: "Daten schnell analysieren und Visualisierungen erstellen",
+                    web: "🌐 Websuche", webDesc: "Aktuelle Informationen online abrufen"
+                },
+                desktop: { app: "Apps öffnen/schließen", file: "Dateiverwaltung", system: "Systemeinstellungen", network: "Netzwerkoperationen" },
+                shortcut: { main: "Hauptfenster öffnen", new: "Neuer Chat", search: "Suchen", settings: "Einstellungen" },
+                demo: { typing: "Schreibe mir einen Python Scraper...", response: "Ja, ich helfe dir einen Python Scraper zu schreiben. Zuerst musst du requests und BeautifulSoup installieren...", info: "KI Intelligenter Chat - Echtzeit-Code-Generierung" },
+                terminal: { title: "💻 OpenClaw Allgemeine Befehle", cmdComment: "# OpenClaw Startbefehl", starting: "OpenClaw wird gestartet...", started: "[INFO] OpenClaw gestartet", connecting: "[INFO] Verbinde mit KI-Dienst...", success: "✓ Verbindung erfolgreich!" },
+                commands: { title: "📌 Allgemeine Befehle", start: "OpenClaw starten", startDesc: "OpenClaw Anwendung starten", config: "Einstellungen öffnen", configDesc: "OpenClaw Konfigurationspanel öffnen", newChat: "Neuer Chat", newChatDesc: "Neue Chatsitzung erstellen", update: "Updates prüfen", updateDesc: "OpenClaw prüfen und aktualisieren", help: "Hilfe anzeigen", helpDesc: "Alle verfügbaren Befehle anzeigen" },
+                guideTitle: "📖 Detaillierte Anleitung",
+                guide: { basic: "Grundoperationen", tip: "💡 Tipp", tipDesc: "Klare Fragen führen zu genaueren Antworten", shortcuts: "Tastenkürzel", examples: "Beispiele", examplesCode: "# Code schreiben\nSchreibe mir einen Python Scraper\n\n# Code erklären\nErkläre was dieser Code macht\n\n# Bug beheben\nDieser Code hat einen Fehler\n\n# Docs generieren\nGeneriere Kommentare für diese Funktion" },
+                tipsTitle: "🎯 Fortgeschrittene Tipps",
+                tips: { tipTitle: "🔥 Profi-Tipps", tipDesc: "Meistern Sie diese Tipps für doppelte Effizienz!", ctx: "1. Kontext-Referenz", ctxDesc: "@ verwenden um frühere Inhalte zu referenzieren", file: "2. Dateioperationen", fileDesc: "KI Dateien lesen/schreiben und Code analysieren lassen", multi: "3. Mehrfach-Dialog", multiDesc: "Anforderungen durch mehrere Gespräche verfeinern", optimize: "4. Code-Optimierung", optimizeDesc: "KI bestehenden Code analysieren und optimieren lassen" },
+                download: { title: "🎊 Download & Installation abgeschlossen", desc: "Klicken Sie auf den Button um die Download-Fertig-Animation zu sehen", complete: "Fertig!", playBtn: "▶️ Download-Animation abspielen", ready: "OpenClaw bereit!", journey: "Beginnen Sie Ihre KI-Programmier-Reise 🚀", demoBtn: "🎬 Erfolgs-Effekt Demo" },
+                egg: { title: "🕵️ Geheimer Code-Analytiker", desc: "Du hast das versteckte Osterei in der Code-Analyse gefunden!", code1: "if (you.love_coding) {", code2: "OpenClaw.help();", code3: "// Ausgabe: Fröhliches Programmieren", code4: "}", wish: "Viel Spaß beim Debuggen!", btn: "Fantastisch!" },
+                faqTitle: "❓ Häufig gestellte Fragen",
+                faqs: [
+                    { q: "🤔 Wie erhalte ich einen API-Schlüssel?", a: "Registrieren Sie sich auf openclaw.ai und erhalten Sie den API-Schlüssel aus Ihrem Profil." },
+                    { q: "🤔 Welche Programmiersprachen werden unterstützt?", a: "Unterstützt Python, JavaScript, TypeScript, Java, C++, Go, Rust und fast alle wichtigen Sprachen." },
+                    { q: "🤔 Wie behebe ich Verbindungsprobleme?", a: "Netzwerk überprüfen, API-Schlüssel prüfen, Client neu starten, Firewall-Einstellungen kontrollieren." },
+                    { q: "🤔 Offline-Nutzung möglich?", a: "Einige Funktionen funktionieren offline, aber KI-Chat erfordert Internetverbindung." },
+                    { q: "🤔 Wie kontaktiere ich den Support?", a: "Besuchen Sie das Help Center oder treten Sie der offiziellen Gruppe bei. Ticket-Einreichung möglich." },
+                    { q: "🤔 Antworten zu langsam?", a: "Netzwerkprobleme oder Serverlast möglich. Netzwerk prüfen oder zu anderen Zeiten verwenden." },
+                    { q: "🤔 Warum ist API-Schlüssel ungültig?", a: "Schlüssel könnte abgelaufen oder widerrufen sein. Auf der Website neuen Schlüssel generieren." },
+                    { q: "🤔 KI-Verhalten anpassbar?", a: "Sie können Persönlichkeit, Antwortlänge und andere Parameter in den Einstellungen anpassen." }
+                ],
+                footer: "Mit ❤️ von ruirui | OpenClaw Leitfaden",
+                related: "📚 Verwandte Links",
+                langName: "Deutsch"
+            },
+            fr: {
+                title: "Guide Complet OpenClaw",
+                subtitle: "Assistant de programmation IA de nouvelle génération pour un développement efficace",
+                nav: { intro: "Intro", install: "Installer", features: "Fonctionnalités", guide: "Guide", tips: "Astuces", faq: "FAQ" },
+                intro: {
+                    title: "🔮 Qu'est-ce qu'OpenClaw?",
+                    desc: "OpenClaw est un puissant assistant de programmation IA qui intègre des modèles IA avancés pour vous aider:",
+                    feature1: { title: "Écriture de code", desc: "Générez rapidement du code de haute qualité" },
+                    feature2: { title: "Analyse de code", desc: "Analysez intelligemment la logique du code" },
+                    feature3: { title: "Documentation", desc: "Générez automatiquement des commentaires et de la documentation" },
+                    feature4: { title: "Refactoring", desc: "Optimisez la structure du code pour de meilleures performances" }
+                },
+                installTitle: "⚡ Guide d'installation",
+                install: { download: "Télécharger l'installateur", downloadDesc: "Visitez openclaw.ai pour télécharger l'installateur", run: "Exécuter l'installateur", runDesc: "Double-cliquez et suivez les instructions", apikey: "Configurer la clé API", apikeyDesc: "Entrez votre clé API dans les paramètres", start: "Commencer", startDesc: "Ouvrez le client et beginz votre voyage de programmation IA" },
+                featuresTitle: "🚀 Fonctionnalités principales",
+                features: {
+                    chat: "💬 Chat intelligent", chatDesc: "Interaction en langage naturel",
+                    desktop: "🖥️ Contrôle du bureau", desktopDesc: "Contrôlez l'ordinateur par la conversation",
+                    data: "📊 Analyse de données", dataDesc: "Analysez rapidement les données et créez des visualisations",
+                    web: "🌐 Recherche web", webDesc: "Obtenez les dernières informations en ligne"
+                },
+                desktop: { app: "Ouvrir/Fermer applications", file: "Gestion de fichiers", system: "Paramètres système", network: "Opérations réseau" },
+                shortcut: { main: "Ouvrir l'interface principale", new: "Nouveau chat", search: "Rechercher", settings: "Paramètres" },
+                demo: { typing: "Écrivez-moi un scraper Python...", response: "Bien, laissez-moi vous écrire un scraper Python. D'abord, vous devez installer requests et BeautifulSoup...", info: "Chat intelligent IA - Génération de code en temps réel" },
+                terminal: { title: "💻 Commandes courantes OpenClaw", cmdComment: "# Commande de démarrage OpenClaw", starting: "Démarrage d'OpenClaw...", started: "[INFO] OpenClaw démarré", connecting: "[INFO] Connexion au service IA...", success: "✓ Connexion réussie!" },
+                commands: { title: "📌 Commandes courantes", start: "Démarrer OpenClaw", startDesc: "Démarrer l'application OpenClaw", config: "Ouvrir les paramètres", configDesc: "Ouvrir le panneau de configuration OpenClaw", newChat: "Nouveau chat", newChatDesc: "Créer une nouvelle session de chat", update: "Vérifier les mises à jour", updateDesc: "Vérifier et mettre à jour OpenClaw", help: "Voir l'aide", helpDesc: "Afficher toutes les commandes disponibles" },
+                guideTitle: "📖 Guide détaillé",
+                guide: { basic: "Opérations de base", tip: "💡 Conseil", tipDesc: "Des questions claires obtenez des réponses plus précises", shortcuts: "Raccourcis clavier", examples: "Exemples", examplesCode: "# Écrire du code\nÉcrivez-moi un scraper Python\n\n# Expliquer le code\nExpliquez ce que fait ce code\n\n# Corriger le bug\nCe code a une erreur\n\n# Générer la doc\nGénérez des commentaires pour cette fonction" },
+                tipsTitle: "🎯 Astuces avancées",
+                tips: { tipTitle: "🔥 Astuces pro", tipDesc: "Maîtrisez ces astuces pour doubler votre efficacité!", ctx: "1. Référence contextuelle", ctxDesc: "Utilisez @ pour référencer le contenu de conversations précédentes", file: "2. Opérations fichiers", fileDesc: "Laissez l'IA lire/écrire des fichiers et analyser le code", multi: "3. Dialogue multi-tour", multiDesc: "Affinez les exigences à travers plusieurs conversations", optimize: "4. Optimisation du code", optimizeDesc: "Laissez l'IA analyser et optimiser votre code existant" },
+                download: { title: "🎊 Téléchargement et installation terminés", desc: "Cliquez sur le bouton ci-dessous pour voir la démo d'animation de téléchargement", complete: "Terminé!", playBtn: "▶️ Lire l'animation de téléchargement", ready: "OpenClaw prêt!", journey: "Commencez votre voyage de programmation IA 🚀", demoBtn: "🎬 Démo effet succès" },
+                egg: { title: "🕵️ Analyste de code secret", desc: "Tu as trouvé l'easter egg caché dans l'analyse de code!", code1: "if (you.love_coding) {", code2: "OpenClaw.help();", code3: "// Sortie: Programmation heureuse", code4: "}", wish: "Bon courage pour le débogage!", btn: "Génial!" },
+                tipsTitle: "🎯 Astuces avancées",
+                tips: { tipTitle: "🔥 Astuces Pro", tipDesc: "Maîtrisez ces astuces pour doubler votre efficacité!", ctx: "1. Référence contextuelle", ctxDesc: "Utilisez @ pour référencer le contenu précédent", file: "2. Opérations sur fichiers", fileDesc: "Laissez l'IA lire/écrire des fichiers et analyser le code", multi: "3. Dialogue multi-tours", multiDesc: "Affinez les exigences à travers plusieurs conversations", optimize: "4. Optimisation du code", optimizeDesc: "Laissez l'IA analyser et optimiser votre code existant" },
+                faqTitle: "❓ Foire aux questions",
+                faqs: [
+                    { q: "🤔 Comment obtenir une clé API?", a: "Inscrivez-vous sur openclaw.ai et obtenez la clé API depuis votre profil." },
+                    { q: "🤔 Quels langages de programmation sont pris en charge?", a: "Prend en charge Python, JavaScript, TypeScript, Java, C++, Go, Rust et presque tous les langages principaux." },
+                    { q: "🤔 Comment résoudre les problèmes de connexion?", a: "Vérifiez le réseau, la clé API, redémarrez le client, contrôlez les paramètres du pare-feu." },
+                    { q: "🤔 Utilisation hors ligne possible?", a: "Certaines fonctionnalités fonctionnent hors ligne, mais le chat IA nécessite une connexion internet." },
+                    { q: "🤔 Comment contacter le support?", a: "Visitez le centre d'aide ou rejoignez le groupe officiel. Vous pouvez également soumettre un ticket." },
+                    { q: "🤔 Réponses trop lentes?", a: "Problèmes réseau ou charge serveur possibles. Vérifiez le réseau ou utilisez à d'autres moments." },
+                    { q: "🤔 Pourquoi la clé API est-elle invalide?", a: "La clé pourrait être expirée ou révoquée. Générez une nouvelle clé sur le site web." },
+                    { q: "🤔 Comportement IA personnalisable?", a: "Vous pouvez ajuster la personnalité, la longueur des réponses et d'autres paramètres dans les paramètres." }
+                ],
+                footer: "Fait avec ❤️ par ruirui | Guide OpenClaw",
+                related: "📚 Liens connexes",
+                langName: "Français"
+            },
+            es: {
+                title: "Guía Completa de OpenClaw",
+                subtitle: "Asistente de programación IA de nueva generación para un desarrollo eficiente",
+                nav: { intro: "Intro", install: "Instalar", features: "Funciones", guide: "Guía", tips: "Trucos", faq: "FAQ" },
+                intro: {
+                    title: "🔮 ¿Qué es OpenClaw?",
+                    desc: "OpenClaw es un potente asistente de programación IA que integra modelos IA avanzados para ayudarte:",
+                    feature1: { title: "Escritura de código", desc: "Genera código de alta calidad rápidamente" },
+                    feature2: { title: "Análisis de código", desc: "Analiza inteligentemente la lógica del código" },
+                    feature3: { title: "Documentación", desc: "Genera automáticamente comentarios y documentación" },
+                    feature4: { title: "Refactorización", desc: "Optimiza la estructura del código para mejor rendimiento" }
+                },
+                installTitle: "⚡ Guía de instalación",
+                install: { download: "Descargar instalador", downloadDesc: "Visita openclaw.ai para descargar el instalador", run: "Ejecutar instalador", runDesc: "Doble clic y sigue las instrucciones", apikey: "Configurar clave API", apikeyDesc: "Ingresa tu clave API en configuración", start: "Comenzar", startDesc: "Abre el cliente y comienza tu viaje de programación IA" },
+                featuresTitle: "🚀 Funciones principales",
+                features: {
+                    chat: "💬 Chat inteligente", chatDesc: "Interacción en lenguaje natural",
+                    desktop: "🖥️ Control de escritorio", desktopDesc: "Controla el ordenador mediante conversación",
+                    data: "📊 Análisis de datos", dataDesc: "Analiza datos rápidamente y crea visualizaciones",
+                    web: "🌐 Búsqueda web", webDesc: "Obtén información actualizada en línea"
+                },
+                desktop: { app: "Abrir/Cerrar aplicaciones", file: "Gestión de archivos", system: "Configuración del sistema", network: "Operaciones de red" },
+                shortcut: { main: "Abrir interfaz principal", new: "Nuevo chat", search: "Buscar", settings: "Configuración" },
+                demo: { typing: "Escríbeme un scraper de Python...", response: "Sí, déjame escribirte un scraper de Python. Primero necesitas instalar requests y BeautifulSoup...", info: "Chat inteligente IA - Generación de código en tiempo real" },
+                terminal: { title: "💻 Comandos comunes de OpenClaw", cmdComment: "# Comando de inicio de OpenClaw", starting: "Iniciando OpenClaw...", started: "[INFO] OpenClaw iniciado", connecting: "[INFO] Conectando al servicio IA...", success: "✓ ¡Conexión exitosa!" },
+                commands: { title: "📌 Comandos comunes", start: "Iniciar OpenClaw", startDesc: "Iniciar aplicación OpenClaw", config: "Abrir configuración", configDesc: "Abrir panel de configuración de OpenClaw", newChat: "Nuevo chat", newChatDesc: "Crear nueva sesión de chat", update: "Verificar actualizaciones", updateDesc: "Verificar y actualizar OpenClaw", help: "Ver ayuda", helpDesc: "Mostrar todos los comandos disponibles" },
+                guideTitle: "📖 Guía detallada",
+                guide: { basic: "Operaciones básicas", tip: "💡 Consejo", tipDesc: "Preguntas claras obtienen respuestas más precisas", shortcuts: "Atajos de teclado", examples: "Ejemplos", examplesCode: "# Escribir código\nEscríbeme un scraper de Python\n\n# Explicar código\nExplica qué hace este código\n\n# Corregir bug\nEste código tiene un error\n\n# Generar docs\nGenera comentarios para esta función" },
+                tipsTitle: "🎯 Trucos avanzados",
+                tips: { tipTitle: "🔥 Trucos Pro", tipDesc: "¡Domina estos trucos para duplicar tu eficiencia!", ctx: "1. Referencia contextual", ctxDesc: "Usa @ para referenciar contenido previo", file: "2. Operaciones de archivo", fileDesc: "Deja que la IA lea/escriba archivos y analice código", multi: "3. Diálogo multi-turno", multiDesc: "Perfecciona requisitos a través de múltiples conversaciones", optimize: "4. Optimización de código", optimizeDesc: "Deja que la IA analice y optimice tu código existente" },
+                download: { title: "🎊 Descarga e instalación completadas", desc: "Haz clic en el botón de abajo para ver la demo de animación de descarga", complete: "¡Completado!", playBtn: "▶️ Reproducir animación de descarga", ready: "¡OpenClaw listo!", journey: "¡Comienza tu viaje de programación IA 🚀", demoBtn: "🎬 Demo de efecto éxito" },
+                egg: { title: "🕵️ Analista de código secreto", desc: "¡Encontraste el easter egg oculto en el análisis de código!", code1: "if (you.love_coding) {", code2: "OpenClaw.help();", code3: "// Salida: Programación feliz", code4: "}", wish: "¡Que tu viaje de depuración sea divertido!", btn: "¡Genial!" },
+                faqTitle: "❓ Preguntas frecuentes",
+                faqs: [
+                    { q: "🤔 ¿Cómo obtener una clave API?", a: "Regístrate en openclaw.ai y obtén la clave API desde tu perfil." },
+                    { q: "🤔 ¿Qué lenguajes de programación son compatibles?", a: "Admite Python, JavaScript, TypeScript, Java, C++, Go, Rust y casi todos los lenguajes principales." },
+                    { q: "🤔 ¿Cómo resolver problemas de conexión?", a: "Verifica red, clave API, reinicia el cliente, controla la configuración del firewall." },
+                    { q: "🤔 ¿Uso sin conexión posible?", a: "Algunas funciones funcionan sin conexión, pero el chat IA requiere conexión a internet." },
+                    { q: "🤔 ¿Cómo contactar soporte?", a: "Visita el centro de ayuda o únete al grupo oficial. También puedes enviar un ticket." },
+                    { q: "🤔 ¿Respuestas muy lentas?", a: "Problemas de red o carga del servidor posibles. Verifica red o usa en otros horarios." },
+                    { q: "🤔 ¿Por qué la clave API es inválida?", a: "La clave podría haber expirado o ser revocada. Genera una nueva clave en el sitio web." },
+                    { q: "🤔 ¿Comportamiento IA personalizable?", a: "Puedes ajustar personalidad, longitud de respuestas y otros parámetros en la configuración." }
+                ],
+                footer: "Hecho con ❤️ por ruirui | Guía OpenClaw",
+                related: "📚 Enlaces relacionados",
+                langName: "Español"
+            },
+            ru: {
+                title: "Полное руководство по OpenClaw",
+                subtitle: "Программный ИИ-ассистент нового поколения для эффективной разработки",
+                nav: { intro: "Введение", install: "Установка", features: "Функции", guide: "Руководство", tips: "Советы", faq: "FAQ" },
+                intro: {
+                    title: "🔮 Что такое OpenClaw?",
+                    desc: "OpenClaw — это мощный ИИ-ассистент по программированию, который объединяет передовые модели ИИ:",
+                    feature1: { title: "Написание кода", desc: "Быстро генерируйте качественный код" },
+                    feature2: { title: "Анализ кода", desc: "Интеллектуально анализируйте логику кода" },
+                    feature3: { title: "Документация", desc: "Автоматически генерируйте комментарии и документацию" },
+                    feature4: { title: "Рефакторинг", desc: "Оптимизируйте структуру кода для лучшей производительности" }
+                },
+                installTitle: "⚡ Руководство по установке",
+                install: { download: "Скачать установщик", downloadDesc: "Посетите openclaw.ai для скачивания установщика", run: "Запустить установщик", runDesc: "Дважды щелкните и следуйте инструкциям", apikey: "Настроить API-ключ", apikeyDesc: "Введите API-ключ в настройках", start: "Начать использование", startDesc: "Откройте клиент и начните свой путь в ИИ-программировании" },
+                featuresTitle: "🚀 Основные функции",
+                features: {
+                    chat: "💬 Умный чат", chatDesc: "Взаимодействие на естественном языке",
+                    desktop: "🖥️ Управление рабочим столом", desktopDesc: "Управляйте компьютером через диалог",
+                    data: "📊 Анализ данных", dataDesc: "Быстро анализируйте данные и создавайте визуализации",
+                    web: "🌐 Веб-поиск", webDesc: "Получайте актуальную информацию онлайн"
+                },
+                desktop: { app: "Открыть/Закрыть приложения", file: "Управление файлами", system: "Системные настройки", network: "Сетевые операции" },
+                shortcut: { main: "Открыть главный интерфейс", new: "Новый чат", search: "Поиск", settings: "Настройки" },
+                demo: { typing: "Напиши мне парсер на Python...", response: "Да, давайте напишу вам парсер на Python. Сначала нужно установить requests и BeautifulSoup...", info: "ИИ Умный чат - Генерация кода в реальном времени" },
+                terminal: { title: "💻 Общие команды OpenClaw", cmdComment: "# Команда запуска OpenClaw", starting: "Запуск OpenClaw...", started: "[INFO] OpenClaw запущен", connecting: "[INFO] Подключение к ИИ-сервису...", success: "✓ Подключение успешно!" },
+                commands: { title: "📌 Общие команды", start: "Запустить OpenClaw", startDesc: "Запустить приложение OpenClaw", config: "Открыть настройки", configDesc: "Открыть панель настроек OpenClaw", newChat: "Новый чат", newChatDesc: "Создать новую сессию чата", update: "Проверить обновления", updateDesc: "Проверить и обновить OpenClaw", help: "Показать справку", helpDesc: "Показать все доступные команды" },
+                guideTitle: "📖 Подробное руководство",
+                guide: { basic: "Базовые операции", tip: "💡 Совет", tipDesc: "Четкие вопросы получают более точные ответы", shortcuts: "Горячие клавиши", examples: "Примеры", examplesCode: "# Написать код\nНапиши мне парсер на Python\n\n# Объяснить код\nОбъясни, что делает этот код\n\n# Исправить баг\nВ этом коде ошибка\n\n# Создать документы\nДобавь комментарии к этой функции" },
+                tipsTitle: "🎯 Продвинутые советы",
+                tips: { tipTitle: "🔥 Советы профи", tipDesc: "Освойте эти советы для удвоения эффективности!", ctx: "1. Контекстная ссылка", ctxDesc: "Используйте @ для ссылки на предыдущее содержимое", file: "2. Операции с файлами", fileDesc: "Позвольте ИИ читать/записывать файлы и анализировать код", multi: "3. Многоходовый диалог", multiDesc: "Уточняйте требования через несколько разговоров", optimize: "4. Оптимизация кода", optimizeDesc: "Позвольте ИИ анализировать и оптимизировать существующий код" },
+                download: { title: "🎊 Загрузка и установка завершены", desc: "Нажмите кнопку ниже, чтобы увидеть демо анимации загрузки", complete: "Готово!", playBtn: "▶️ Воспроизвести анимацию загрузки", ready: "OpenClaw готов!", journey: "Начните свое путешествие в ИИ-программировании 🚀", demoBtn: "🎬 Демо эффекта успеха" },
+                egg: { title: "🕵️ Секретный анализатор кода", desc: "Вы нашли пасхалку в анализе кода!", code1: "if (you.love_coding) {", code2: "OpenClaw.help();", code3: "// Вывод: Счастливое программирование", code4: "}", wish: "Удачи в отладке!", btn: "Отлично!" },
+                faqTitle: "❓ Часто задаваемые вопросы",
+                faqs: [
+                    { q: "🤔 Как получить API-ключ?", a: "Зарегистрируйтесь на openclaw.ai и получите API-ключ в профиле." },
+                    { q: "🤔 Какие языки программирования поддерживаются?", a: "Поддерживает Python, JavaScript, TypeScript, Java, C++, Go, Rust и практически все основные языки." },
+                    { q: "🤔 Как решить проблемы с подключением?", a: "Проверьте сеть, API-ключ, перезапустите клиент, проверьте настройки файрвола." },
+                    { q: "🤔 Возможна ли офлайн-работа?", a: "Некоторые функции работают офлайн, но ИИ-чат требует подключения к интернету." },
+                    { q: "🤔 Как связаться со службой поддержки?", a: "Посетите центр помощи или присоединитесь к официальной группе. Можно также отправить заявку." },
+                    { q: "🤔 Ответы слишком медленные?", a: "Возможны проблемы с сетью или нагрузка сервера. Проверьте сеть или используйте в другое время." },
+                    { q: "🤔 Почему API-ключ недействителен?", a: "Ключ мог истечь или быть отозван. Сгенерируйте новый ключ на сайте." },
+                    { q: "🤔 Можно настроить поведение ИИ?", a: "Вы можете настроить личность, длину ответов и другие параметры в настройках." }
+                ],
+                footer: "Сделано с ❤️ ruirui | Руководство OpenClaw",
+                related: "📚 Полезные ссылки",
+                langName: "Русский"
+            },
+            ar: {
+                title: "دليل OpenClaw الشامل",
+                subtitle: "مساعد برمجة الذكاء الاصطناعي من الجيل التالي لتطوير فعال",
+                nav: { intro: "مقدمة", install: "تثبيت", features: "الميزات", guide: "الدليل", tips: "نصائح", faq: "FAQ" },
+                intro: {
+                    title: "🔮 ما هو OpenClaw؟",
+                    desc: "OpenClaw هو مساعد برمجة ذكاء اصطناعي قوي يدمج نماذج ذكاء اصطناعي متقدمة لمساعدتك:",
+                    feature1: { title: "كتابة الكود", desc: "أنشئ كود عالي الجودة بسرعة" },
+                    feature2: { title: "تحليل الكود", desc: "حلل منطق الكود بذكاء" },
+                    feature3: { title: "التوثيق", desc: "أنشئ تعليقات وتوثيق تلقائياً" },
+                    feature4: { title: "إعادة الهيكلة", desc: "حسّن بنية الكود لأداء أفضل" }
+                },
+                installTitle: "⚡ دليل التثبيت",
+                install: { download: "تحميل المثبت", downloadDesc: "قم بزيارة openclaw.ai لتحميل المثبت", run: "تشغيل المثبت", runDesc: "انقر نقراً مزدوجاً واتبع التعليمات", apikey: "إعداد مفتاح API", apikeyDesc: "أدخل مفتاح API في الإعدادات", start: "ابدأ الاستخدام", startDesc: "افتح العميل وابدأ رحلة البرمجة بالذكاء الاصطناعي" },
+                featuresTitle: "🚀 الميزات الأساسية",
+                features: {
+                    chat: "💬 محادثة ذكية", chatDesc: "تفاعل باللغة الطبيعية",
+                    desktop: "🖥️ التحكم بالسطح", desktopDesc: "تحكم بالكمبيوتر من خلال المحادثة",
+                    data: "📊 تحليل البيانات", dataDesc: "حلل البيانات بسرعة وأنشئ تصورات",
+                    web: "🌐 البحث على الويب", webDesc: "احصل على أحدث المعلومات عبر الإنترنت"
+                },
+                desktop: { app: "فتح/إغلاق التطبيقات", file: "إدارة الملفات", system: "إعدادات النظام", network: "عمليات الشبكة" },
+                shortcut: { main: "فتح الواجهة الرئيسية", new: "محادثة جديدة", search: "بحث", settings: "إعدادات" },
+                demo: { typing: "اكتب لي أداة استخراج بيانات بلغة Python...", response: "نعم، دعني أكتب لك أداة استخراج بيانات. أولاً، تحتاج لتثبيت requests و BeautifulSoup...", info: "محادثة ذكية بالذكاء الاصطناعي - إنشاء الكود في الوقت الفعلي" },
+                terminal: { title: "💻 أوامر OpenClaw الشائعة", cmdComment: "# أمر بدء OpenClaw", starting: "جاري بدء OpenClaw...", started: "[INFO] تم بدء OpenClaw", connecting: "[INFO] جاري الاتصال بخدمة الذكاء الاصطناعي...", success: "✓ تم الاتصال بنجاح!" },
+                commands: { title: "📌 الأوامر الشائعة", start: "بدء OpenClaw", startDesc: "بدء تطبيق OpenClaw", config: "فتح الإعدادات", configDesc: "فتح لوحة إعدادات OpenClaw", newChat: "محادثة جديدة", newChatDesc: "إنشاء جلسة محادثة جديدة", update: "التحقق من التحديثات", updateDesc: "التحقق من تحديثات OpenClaw وتثبيتها", help: "عرض المساعدة", helpDesc: "عرض جميع الأوامر المتاحة" },
+                guideTitle: "📖 دليل مفصل",
+                guide: { basic: "العمليات الأساسية", tip: "💡 نصيحة", tipDesc: "الأسئلة الواضحة تحصل على إجابات أدق", shortcuts: "اختصارات لوحة المفاتيح", examples: "أمثلة", examplesCode: "# كتابة الكود\nاكتب لي أداة استخراج بيانات بلغة Python\n\n# شرح الكود\nاشرح ما يفعله هذا الكود\n\n# إصلاح الخطأ\nهذا الكود يحتوي على خطأ\n\n# إنشاء التوثيق\nأضف تعليقات لهذه الدالة" },
+                tipsTitle: "🎯 نصائح متقدمة",
+                tips: { tipTitle: "🔥 نصائح الخبراء", tipDesc: "أتقن هذه النصائح لمضاعفة كفاءتك!", ctx: "1. الإشارة السياقية", ctxDesc: "استخدم @ للإشارة إلى المحتوى السابق", file: "2. عمليات الملفات", fileDesc: "دع الذكاء الاصطناعي يقرأ/يكتب الملفات ويحلل الكود", multi: "3. محادثة متعددة الأدوار", multiDesc: "صفّي المتطلبات من خلال محادثات متعددة", optimize: "4. تحسين الكود", optimizeDesc: "دع الذكاء الاصطناعي يحلل ويحسّن الكود الموجود" },
+                download: { title: "🎊 تم التحميل والتثبيت", desc: "انقر على الزر أدناه لمشاهدة عرض التحميل", complete: "تم!", playBtn: "▶️ تشغيل رسوم التحميل", ready: "OpenClaw جاهز!", journey: "ابدأ رحلة البرمجة بالذكاء الاصطناعي 🚀", demoBtn: "🎬 عرض تأثير النجاح" },
+                egg: { title: "🕵️ محلل الكود السري", desc: "وجدت البيضة المخفية في تحليل الكود!", code1: "if (you.love_coding) {", code2: "OpenClaw.help();", code3: "// المخرجات: برمجة سعيدة", code4: "}", wish: "نتمنى لك رحلة ممتعة في إزالة الأخطاء!", btn: "رائع!" },
+                faqTitle: "❓ الأسئلة الشائعة",
+                faqs: [
+                    { q: "🤔 كيف أحصل على مفتاح API؟", a: "سجّل على openclaw.ai واحصل على مفتاح API من ملفك الشخصي." },
+                    { q: "🤔 ما هي لغات البرمجة المدعومة؟", a: "يدعم Python وJavaScript وTypeScript وJava وC++ وGo وRust وغيرها من اللغات الرئيسية." },
+                    { q: "🤔 كيف أحل مشاكل الاتصال؟", a: "تحقق من الشبكة ومفتاح API وأعد تشغيل العميل وتحقق من إعدادات الجدار الناري." },
+                    { q: "🤔 هل الاستخدام بدون اتصال ممكن؟", a: "بعض الميزات تعمل بدون اتصال لكن محادثة الذكاء الاصطناعي تتطلب اتصالاً بالإنترنت." },
+                    { q: "🤔 كيف أتصل بالدعم؟", a: "قم بزيارة مركز المساعدة أو انضم للمجموعة الرسمية. يمكنك أيضاً تقديم تذكرة." },
+                    { q: "🤔 الردود بطيئة جداً؟", a: "مشاكل محتملة في الشبكة أو تحميل الخادم. تحقق من الشبكة أو استخدم في أوقات أخرى." },
+                    { q: "🤔 لماذا مفتاح API غير صالح؟", a: "ربما انتهت صلاحية المفتاح أو تم إلغاؤه. أنشئ مفتاحاً جديداً على الموقع." },
+                    { q: "🤔 هل يمكن تخصيص سلوك الذكاء الاصطناعي؟", a: "يمكنك ضبط الشخصية وطول الردود ومعلمات أخرى في الإعدادات." }
+                ],
+                footer: "صنع بـ ❤️ بواسطة ruirui | دليل OpenClaw",
+                related: "📚 روابط ذات صلة",
+                langName: "العربية"
+            }
+        };
+
+        let currentLang = 'zh';
+
+        // 获取嵌套对象值
+        function getNestedValue(obj, key) {
+            if (!obj || !key) return null;
+            return key.split('.').reduce((o, k) => (o && o[k] !== undefined) ? o[k] : null, obj);
+        }
+
+        function setLang(lang) {
+            console.log('🌍 Language switch requested:', lang);
+            alert('语言切换到: ' + lang);
+            currentLang = lang;
+            localStorage.setItem('preferredLang', lang);
+            
+            // 更新下拉选择器
+            const selector = document.getElementById('langSelector');
+            if (selector) selector.value = lang;
+            
+            const t = translations[lang];
+            if (!t) {
+                console.error('❌ Translation object NOT FOUND for:', lang);
+                alert('❌ 翻译对象未找到: ' + lang);
+                return;
+            }
+            console.log('✅ Translation object found');
+            
+            // 更新所有带 data-i18n 属性的元素
+            const elements = document.querySelectorAll('[data-i18n]');
+            console.log(`📝 Found ${elements.length} elements with data-i18n attribute`);
+            alert(`找到 ${elements.length} 个翻译元素`);
+            
+            let successCount = 0;
+            let failCount = 0;
+            
+            elements.forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                const value = getNestedValue(t, key);
+                
+                if (value !== null && value !== undefined) {
+                    el.textContent = value;
+                    successCount++;
+                } else {
+                    console.warn(`⚠️ Key not found: "${key}"`);
+                    failCount++;
+                }
+            });
+            
+            console.log(`✅ Translation complete: ${successCount} success, ${failCount} failed`);
+            alert(`翻译完成: ${successCount} 成功, ${failCount} 失败`);
+            
+            // 更新FAQ
+            renderFAQs(lang);
+        }
+        
+        function renderFAQs(lang) {
+            const faqContainer = document.getElementById('faqContainer');
+            if (!faqContainer || !translations[lang]) return;
+            
+            const t = translations[lang];
+            if (t.faqs) {
+                faqContainer.innerHTML = t.faqs.map(faq => `
+                    <div class="faq-item">
+                        <h4>${faq.q}</h4>
+                        <p>${faq.a}</p>
+                    </div>
+                `).join('');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('preferredLang') || 'zh';
+            setLang(savedLang);
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const target = document.querySelector(link.getAttribute('href'));
+                target.scrollIntoView({ behavior: 'smooth' });
+                
+                // 更新导航状态
+                document.querySelectorAll('nav a').forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+            });
+        });
+
+        // 滚动动画
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+        
+        // 系统切换功能
+        function switchSystem(btn, system) {
+            // 更新按钮状态
+            document.querySelectorAll('.system-tab').forEach(t => t.classList.remove('active'));
+            btn.classList.add('active');
+
+            // 显示对应的演示
+            if (system === 'windows') {
+                document.getElementById('windows-demo').style.display = 'block';
+                document.getElementById('macos-demo').style.display = 'none';
+            } else {
+                document.getElementById('windows-demo').style.display = 'none';
+                document.getElementById('macos-demo').style.display = 'block';
+            }
+        }
+
+        // ========== 弹幕滑落特效系统 ==========
+        let barrageCount = 0;
+        
+        function triggerEffect(type) {
+            const container = document.getElementById('barrageContainer');
+            const items = type === 'stars' ? ['⭐', '✨', '🌟', '💫', '🌠'] :
+                         type === 'hearts' ? ['💕', '❤️', '💖', '💗', '💓', '♥️'] :
+                         ['🎉', '🎊', '🥳', '🎈', '🎁', '🎀', '✨'];
+            
+            // 生成3-5个弹幕
+            const count = 3 + Math.floor(Math.random() * 3);
+            
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    createBarrageItem(container, items);
+                }, i * 200);
+            }
+        }
+
+        function createBarrageItem(container, items) {
+            const item = document.createElement('div');
+            item.className = 'barrage-item lane-' + (barrageCount % 6);
+            barrageCount++;
+            
+            // 随机选择表情
+            item.textContent = items[Math.floor(Math.random() * items.length)];
+            
+            // 随机大小变化
+            const scale = 0.8 + Math.random() * 0.6;
+            item.style.fontSize = (32 * scale) + 'px';
+            
+            // 随机延迟
+            item.style.animationDelay = (Math.random() * 0.3) + 's';
+            
+            // 随机动画时长
+            const duration = 2.5 + Math.random() * 1.5;
+            item.style.animationDuration = duration + 's';
+            
+            container.appendChild(item);
+            
+            // 动画结束后移除
+            setTimeout(() => {
+                item.remove();
+            }, duration * 1000 + 500);
+        }
+
+        // ========== 复制命令功能 ==========
+        function copyCommand(cmd) {
+            navigator.clipboard.writeText(cmd).then(() => {
+                showToast('命令已复制到剪贴板！');
+            }).catch(() => {
+                prompt('请手动复制命令：', cmd);
+            });
+        }
+
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                position: fixed;
+                bottom: 30px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: linear-gradient(135deg, #e94560, #ff6b6b);
+                color: white;
+                padding: 15px 30px;
+                border-radius: 30px;
+                font-size: 14px;
+                z-index: 10000;
+                animation: toastAppear 0.3s ease-out;
+                box-shadow: 0 5px 20px rgba(233, 69, 96, 0.5);
+            `;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.animation = 'toastDisappear 0.3s ease-out forwards';
+                setTimeout(() => toast.remove(), 300);
+            }, 2000);
+        }
+
+        // 添加Toast动画样式
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes toastAppear {
+                from { transform: translateX(-50%) translateY(20px); opacity: 0; }
+                to { transform: translateX(-50%) translateY(0); opacity: 1; }
+            }
+            @keyframes toastDisappear {
+                from { transform: translateX(-50%) translateY(0); opacity: 1; }
+                to { transform: translateX(-50%) translateY(20px); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // ========== 下载动画 ==========
+        function playDownloadAnimation() {
+            const icon = document.getElementById('downloadIconDemo');
+            const complete = document.getElementById('downloadCompleteDemo');
+            const ring = document.getElementById('progressRingDemo');
+
+            icon.style.display = 'block';
+            complete.style.display = 'none';
+            ring.style.display = 'block';
+
+            // 重置进度环
+            const circle = ring.querySelector('.progress-ring-circle');
+            circle.style.animation = 'none';
+            circle.offsetHeight; // 触发重排
+            circle.style.animation = 'progressRing 2s ease-in-out forwards';
+
+            // 2秒后显示完成
+            setTimeout(() => {
+                icon.style.display = 'none';
+                complete.style.display = 'block';
+                createConfetti(
+                    document.getElementById('downloadCompleteDemo').getBoundingClientRect().left + 100,
+                    document.getElementById('downloadCompleteDemo').getBoundingClientRect().top
+                );
+            }, 2000);
+        }
+
+        // ========== 使用成功演示 ==========
+        function showUsageSuccess() {
+            const demo = document.getElementById('usageSuccessDemo');
+            demo.style.display = 'block';
+            demo.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+            // 触发彩带特效
+            const rect = demo.getBoundingClientRect();
+            createConfetti(rect.left + rect.width / 2, rect.top);
+            setTimeout(() => createConfetti(rect.left + 50, rect.top + 50), 200);
+            setTimeout(() => createConfetti(rect.right - 50, rect.top + 50), 400);
+        }
+
+        // 页面加载时播放终端动画
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                const terminal = document.getElementById('openclawTerminal');
+                if (terminal) {
+                    const lines = terminal.querySelectorAll('.terminal-line');
+                    lines.forEach((line, i) => {
+                        line.style.animationDelay = (i * 0.8) + 's';
+                    });
+                }
+            }, 500);
+        });
+
+        // ========== 代码分析彩蛋 ==========
+        let codeAnalysisClicks = 0;
+        function triggerCodeAnalysisEgg(el) {
+            codeAnalysisClicks++;
+
+            // 添加点击动画效果
+            const icon = el.querySelector('.egg-trigger');
+            icon.style.animation = 'eggSpin 0.8s ease-in-out';
+
+            // 触发小彩带特效
+            triggerEffect('confetti');
+
+            if (codeAnalysisClicks >= 3) {
+                codeAnalysisClicks = 0;
+                showCodeAnalysisPopup();
+            }
+
+            // 重置动画
+            setTimeout(() => {
+                icon.style.animation = 'eggPulse 2s ease-in-out infinite';
+            }, 800);
+        }
+
+        function showCodeAnalysisPopup() {
+            document.getElementById('codeAnalysisOverlay').classList.add('show');
+            document.getElementById('codeAnalysisPopup').classList.add('show');
+
+            // 显示更多彩带特效
+            for (let i = 0; i < 3; i++) {
+                setTimeout(() => triggerEffect('confetti'), i * 300);
+            }
+        }
+
+        function closeCodeAnalysisEgg() {
+            document.getElementById('codeAnalysisOverlay').classList.remove('show');
+            document.getElementById('codeAnalysisPopup').classList.remove('show');
+        }
+    </script>
+
+    <!-- 代码分析彩蛋弹窗 -->
+    <div class="popup-overlay" id="codeAnalysisOverlay" onclick="closeCodeAnalysisEgg()"></div>
+    <div class="code-analysis-popup" id="codeAnalysisPopup">
+        <div class="egg-mascot">🐛</div>
+        <h3 data-i18n="egg.title">🕵️ 秘密代码解析员</h3>
+        <p data-i18n="egg.desc">你发现了代码分析的隐藏彩蛋！</p>
+        <div class="secret-code">
+            <div data-i18n="egg.code1">if (you.love_coding) {</div>
+            <div style="padding-left: 20px;" data-i18n="egg.code2">OpenClaw.help();</div>
+            <div style="padding-left: 20px;" data-i18n="egg.code3">// 输出: 快乐编程</div>
+            <div data-i18n="egg.code4">}</div>
+        </div>
+        <p style="color: #a78bfa; font-size: 14px;" data-i18n="egg.wish">祝你debug之旅充满乐趣！</p>
+        <button onclick="closeCodeAnalysisEgg()" data-i18n="egg.btn">太棒了！</button>
+    </div>
+</body>
+</html>
